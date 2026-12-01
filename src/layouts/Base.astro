@@ -11,9 +11,10 @@ export interface Props {
   ogGorsel?: string;
   sema?: Record<string, unknown>[];
   ogTur?: 'website' | 'article';
+  canonicalYok?: boolean;
 }
 
-const { baslik, aciklama, yol = [], noindex = false, ogGorsel = '/og.png', sema = [], ogTur = 'website' } = Astro.props;
+const { baslik, aciklama, yol = [], noindex = false, ogGorsel = '/og.png', sema = [], ogTur = 'website', canonicalYok = false } = Astro.props;
 const yolAdi = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const canonical = Astro.props.canonical ?? new URL(yolAdi, SITE.url).href;
 const ogUrl = new URL(ogGorsel, SITE.url).href;
@@ -25,13 +26,13 @@ const kisi = {
   name: SITE.kisi,
   alternateName: SITE.ad,
   url: `${SITE.url}/hakkimda`,
-  image: `${SITE.url}/img/bugi-profil.svg`,
+  image: `${SITE.url}/img/bugi-profil-512.png`,
   jobTitle: 'Full-stack geliştirici',
   sameAs: HESAPLAR.map((h) => h.url),
 };
+const anaSayfa = yolAdi === '/';
 const genelSema: Record<string, unknown>[] = [
-  {
-    '@context': 'https://schema.org',
+  ...(anaSayfa ? [{
     '@type': 'WebSite',
     '@id': `${SITE.url}/#site`,
     name: SITE.ad,
@@ -39,12 +40,11 @@ const genelSema: Record<string, unknown>[] = [
     url: `${SITE.url}/`,
     inLanguage: SITE.dil,
     publisher: { '@id': `${SITE.url}/#kisi` },
-  },
-  { '@context': 'https://schema.org', ...kisi },
+  }] : []),
+  kisi,
 ];
 if (yol.length) {
   genelSema.push({
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [{ ad: 'Ana sayfa', url: '/' }, ...yol].map((o, i) => ({
       '@type': 'ListItem',
@@ -54,7 +54,10 @@ if (yol.length) {
     })),
   });
 }
-const tumSema = [...genelSema, ...sema];
+const tumSema = {
+  '@context': 'https://schema.org',
+  '@graph': [...genelSema, ...sema].map(({ '@context': _c, ...n }) => n),
+};
 const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
 ---
 <!doctype html>
@@ -64,7 +67,7 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{baslik}</title>
     <meta name="description" content={aciklama} />
-    <link rel="canonical" href={canonical} />
+    {!canonicalYok && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <style is:inline>
 /* Hallmark · custom · terminal-koyu · posture: restrained · hero: split, avatar right · nav: wordmark left, inline links, dizin as text link · footer: two rows, links + imza · job: DM'den gelen ziyaretçiyi aradığı araca tek dokunuşla götürmek */

@@ -11,11 +11,24 @@ const ogeler = liste.map((y) => ({
   yan: y.data.ucret.startsWith('Ücretsiz') ? 'ücretsiz' : y.data.ucret,
   taslak: y.data.taslak,
 }));
+// Yayında (taslak olmayan) yazı yoksa hub da noindex ve sitemap dışı kalır (boş kategori indekslenmez).
+const yayinda = liste.filter((y) => !y.data.taslak);
+const sema = [{
+  '@type': 'CollectionPage',
+  name: 'Ücretsiz site yazıları',
+  url: `https://bugra.site/siteler`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: yayinda.map((y, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://bugra.site/siteler/${y.id}`, name: y.data.baslik })),
+  },
+}];
 ---
 <Base
-  baslik="Ücretsiz web siteleri: ne işe yarar, nasıl kullanılır | bugralogs"
+  baslik="Ücretsiz faydalı web siteleri | bugralogs"
   aciklama="Site sahiplerine ve işletmelere iş gördüren ücretsiz web siteleri: hız ölçümü, Google görünürlüğü, görsel sıkıştırma. Adım adım kullanımı gör, hemen dene."
   yol={[{ ad: 'Siteler', url: '/siteler' }]}
+  noindex={yayinda.length === 0}
+  sema={sema}
 >
   <div class="dar bolum-giris">
     <h1>Siteler</h1>

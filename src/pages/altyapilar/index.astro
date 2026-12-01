@@ -12,14 +12,17 @@ const ogeler = liste.map((r) => ({
   yan: [r.dil, r.lisans].filter(Boolean).join(', '),
 }));
 const sema = [{
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
+  '@type': 'CollectionPage',
   name: 'bugralogs açık kaynak altyapılar',
-  itemListElement: liste.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/altyapilar/${r.slug}`, name: r.baslik })),
+  url: `${SITE.url}/altyapilar`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: liste.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/altyapilar/${r.slug}`, name: r.baslik })),
+  },
 }];
 ---
 <Base
-  baslik="Açık kaynak altyapılar: Node.js projeleri ve kaynak kodu | bugralogs"
+  baslik="Açık kaynak Node.js projeleri | bugralogs"
   aciklama="Kendi yazdığım açık kaynak Node.js projeleri: şifreli not, log izleme, uptime takibi ve besin verisi istemcisi. Ne yaptığını oku, kodu GitHub'dan al."
   yol={[{ ad: 'Altyapılar', url: '/altyapilar' }]}
   sema={sema}

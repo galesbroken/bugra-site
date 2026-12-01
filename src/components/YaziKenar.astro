@@ -1,0 +1,14 @@
+---
+// Geniş ekranda yazının yanındaki yapışkan sütun: bu sayfadaki bölümler + ana eylem.
+// 1100 px altında gizlenir (aynı eylem yazının içinde zaten var).
+export interface Props {
+  bolumler: { id: string; ad: string }[];
+}
+const { bolumler } = Astro.props;
+---
+<aside class="yazi-kenar" aria-label="Bu sayfada">
+  <p class="kenar-bas">Bu sayfada</p>
+  <ol>
+    {bolumler.map((b) => <li><a href={`#${b.id}`}>{b.ad}</a></li>)}
+  </ol>
+</aside>

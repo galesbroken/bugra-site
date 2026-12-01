@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const KULLANICI = 'bugrahvn';
 const DOSYA = new URL('../src/data/altyapilar.json', import.meta.url);
-const ELLE = ['slug', 'baslik', 'seoBaslik', 'ozet', 'aciklama', 'teknoloji', 'kurulum', 'video', 'demo', 'gizle'];
+const ELLE = ['slug', 'baslik', 'seoBaslik', 'seoAciklama', 'onkosul', 'programlamaDili', 'dilGoster', 'ozet', 'aciklama', 'teknoloji', 'kurulum', 'video', 'demo', 'gizle'];
 
 const yanit = await fetch(`https://api.github.com/users/${KULLANICI}/repos?per_page=100&sort=pushed`, {
   headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'bugra-site-build' },

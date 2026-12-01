@@ -1,12 +1,13 @@
 ---
 baslik: "claude-seo: Claude Code ile SEO denetimi"
-seoBaslik: "claude-seo skill seti: Claude Code ile SEO denetimi"
+seoBaslik: "claude-seo: Claude Code ile SEO denetimi"
 aciklama: "Claude Code'a teknik SEO, şema, site haritası ve yapay zekâ araması denetimi ekleyen açık kaynak skill seti. Kurulumu ve ilk denetimi gör."
 ozet: "Teknik SEO, şema, sitemap ve yapay zekâ araması denetimini Claude Code'a ekleyen açık kaynak skill seti."
 tarih: 2026-12-01
 taslak: true
 repo: https://github.com/AgriciDaniel/claude-seo
 lisans: "MIT"
+onkosul: "Bilgisayarında Claude Code kurulu olmalı. Aşağıdaki / ile başlayan komutlar terminale değil, Claude Code sohbet kutusuna yazılır."
 kurulum:
   - baslik: "Claude Code içinde eklenti pazarını ekle"
     komut: "/plugin marketplace add AgriciDaniel/claude-seo"

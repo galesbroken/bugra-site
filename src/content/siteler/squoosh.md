@@ -1,6 +1,6 @@
 ---
 baslik: "Squoosh: görseli kalite kaybetmeden küçült"
-seoBaslik: "Squoosh ile görsel sıkıştırma: WebP ve AVIF'e çevir"
+seoBaslik: "Squoosh ile görsel sıkıştırma: WebP, AVIF"
 aciklama: "Site görsellerini tarayıcıda, dosya cihazdan çıkmadan küçült ve WebP ya da AVIF'e çevir. Squoosh'u nasıl kullanacağını gör, sayfanı hızlandır."
 ozet: "Tarayıcıda görsel sıkıştırma ve WebP/AVIF dönüştürme; dosya cihazından çıkmaz."
 tarih: 2026-12-01

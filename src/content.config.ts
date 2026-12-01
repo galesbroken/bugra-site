@@ -24,6 +24,7 @@ const skiller = defineCollection({
     ...ortak,
     repo: z.string().url(),
     lisans: z.string(),
+    onkosul: z.string().optional(),
     kurulum: z.array(z.object({ baslik: z.string(), komut: z.string() })),
   }),
 });

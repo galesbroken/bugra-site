@@ -1,14 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Deneyim from '../../components/Deneyim.astro';
+import Kunye from '../../components/Kunye.astro';
+import YaziKenar from '../../components/YaziKenar.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE } from '../../site';
-import { tarihYaz } from '../../lib/veri';
 
 export async function getStaticPaths() {
   return (await getCollection('siteler')).map((y) => ({ params: { slug: y.id }, props: { y } }));
 }
 const { y } = Astro.props;
+const digerSiteler = (await getCollection('siteler')).filter((x) => x.id !== y.id);
 const d = y.data;
 const { Content } = await render(y);
 const url = `${SITE.url}/siteler/${y.id}`;
@@ -26,6 +28,14 @@ const sema = [{
   image: `${SITE.url}/og.png`,
   about: { '@type': 'WebApplication', name: ad, url: d.link, applicationCategory: 'UtilitiesApplication' },
 }];
+const bolumler = [
+  { id: 'ne', ad: 'Ne işe yarar' },
+  ...(d.adimlar.length ? [{ id: 'nasil', ad: 'Nasıl kullanılır' }] : []),
+  ...(d.neIseYaradi || d.taslak ? [{ id: 'd-yaradi', ad: 'Bende ne işe yaradı' }] : []),
+  ...(d.hata || d.taslak ? [{ id: 'd-hata', ad: 'Karşılaştığım hata' }] : []),
+  ...(d.ekranlar.length || d.taslak ? [{ id: 'd-ekran', ad: 'Ekran görüntüsü' }] : []),
+  ...(digerSiteler.length ? [{ id: 'diger', ad: 'Diğer siteler' }] : []),
+];
 ---
 <Base
   baslik={`${d.seoBaslik ?? d.baslik} | bugralogs`}
@@ -35,34 +45,40 @@ const sema = [{
   sema={sema}
   ogTur="article"
 >
-  <article class="yazi">
-    <h1>{d.baslik}</h1>
-    <p class="lede">{d.ozet}</p>
-    <ul class="kunye">
-      <li>Ücret: <strong>{d.ucret}</strong></li>
-      <li>Yayın: <time datetime={d.tarih.toISOString()}>{tarihYaz(d.tarih)}</time></li>
-      {d.taslak && <li class="taslak-not">Taslak: deneyim bölümleri yazılıyor</li>}
-    </ul>
-    <div class="eylemler ust-eylem">
-      <a class="dugme dugme-ana" href={d.link} rel="noopener">Siteye git</a>
-      {d.kelime && <span class="etiket">DM kelimesi: <a href={`/${d.kelime}`}>{d.kelime}</a></span>}
-    </div>
+  <div class="yazi-duzen">
+    <article class="yazi">
+      <h1>{d.baslik}</h1>
+      <p class="lede">{d.ozet}</p>
+      <Kunye yayin={d.tarih} guncelleme={d.guncelleme ?? d.tarih} ek={[{ ad: 'Ücret', deger: d.ucret }]} taslak={d.taslak} />
+      <div class="eylemler ust-eylem">
+        <a class="dugme dugme-ana" href={d.link} rel="noopener">Siteye git</a>
+        {d.kelime && <span class="etiket">Videodaki kısa link: <a href={`/${d.kelime}`}>bugra.site/{d.kelime}</a></span>}
+      </div>
 
-    <h2>Ne işe yarar</h2>
-    <Content />
+      <h2 id="ne">Ne işe yarar</h2>
+      <Content />
 
-    {d.adimlar.length > 0 && (
-      <>
-        <h2>Nasıl kullanılır</h2>
-        <ol>{d.adimlar.map((a) => <li>{a}</li>)}</ol>
-      </>
-    )}
+      {d.adimlar.length > 0 && (
+        <>
+          <h2 id="nasil">Nasıl kullanılır</h2>
+          <ol>{d.adimlar.map((a) => <li>{a}</li>)}</ol>
+        </>
+      )}
 
-    <Deneyim neIseYaradi={d.neIseYaradi} hata={d.hata} ekranlar={d.ekranlar} taslak={d.taslak} />
+      <Deneyim neIseYaradi={d.neIseYaradi} hata={d.hata} ekranlar={d.ekranlar} taslak={d.taslak} />
 
-    <div class="cta-blok">
-      <p>{ad} ücretsiz; hesap açmadan deneyebilirsin.</p>
-      <a class="dugme dugme-ikinci" href={d.link} rel="noopener">Siteyi aç</a>
-    </div>
-  </article>
+      <div class="cta-blok">
+        <p>{ad} ücretsiz; hesap açmadan deneyebilirsin.</p>
+        <a class="dugme dugme-ikinci" href={d.link} rel="noopener">Siteyi aç</a>
+      </div>
+      {digerSiteler.length > 0 && (
+        <section aria-labelledby="diger">
+          <h2 id="diger">Diğer siteler</h2>
+          <ul>{digerSiteler.map((x) => <li><a href={`/siteler/${x.id}`}>{x.data.baslik}</a></li>)}</ul>
+          <p>Hepsi <a href="/siteler">site yazıları</a> sayfasında, videolardaki diğer araçlar <a href="/araclar">dizinde</a>.</p>
+        </section>
+      )}
+    </article>
+    <YaziKenar bolumler={bolumler} />
+  </div>
 </Base>

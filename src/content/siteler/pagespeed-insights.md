@@ -1,6 +1,6 @@
 ---
 baslik: "PageSpeed Insights: siten ne kadar hızlı?"
-seoBaslik: "PageSpeed Insights nasıl kullanılır? LCP, INP, CLS rehberi"
+seoBaslik: "PageSpeed Insights: LCP, INP, CLS rehberi"
 aciklama: "Google'ın ücretsiz hız aracı PageSpeed Insights'ta hangi 3 değere bakmalısın? LCP, INP ve CLS'yi sade dille öğren, sitenin hızını şimdi ölç."
 ozet: "Google'ın ücretsiz hız ölçümü. Puandan önce bakılacak 3 değer: LCP, INP, CLS."
 tarih: 2026-12-01

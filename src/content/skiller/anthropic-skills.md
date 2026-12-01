@@ -1,6 +1,6 @@
 ---
 baslik: "anthropics/skills: Claude'un resmî skill deposu"
-seoBaslik: "Anthropic resmî Claude skill'leri: kurulum ve kullanım"
+seoBaslik: "Anthropic resmî Claude skill'leri: kurulum"
 aciklama: "Claude'a Word, PDF, Excel ve PowerPoint ürettiren resmî skill deposu. Hangi skill ne işe yarar, Claude Code'a nasıl kurulur, adım adım gör."
 ozet: "Claude'a belge, sunum ve tablo ürettiren resmî skill örnekleri; tek komutla kurulur."
 tarih: 2026-12-01
@@ -8,6 +8,7 @@ kelime: claude
 taslak: true
 repo: https://github.com/anthropics/skills
 lisans: "Skill başına ayrı (depodaki LICENSE dosyalarına bak)"
+onkosul: "Bilgisayarında Claude Code kurulu olmalı. Aşağıdaki / ile başlayan komutlar terminale değil, Claude Code sohbet kutusuna yazılır."
 kurulum:
   - baslik: "Claude Code içinde depoyu eklenti pazarı olarak ekle"
     komut: "/plugin marketplace add anthropics/skills"

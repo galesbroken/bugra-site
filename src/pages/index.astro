@@ -7,22 +7,15 @@ const kl = kelimeler();
 const yz = (await yazilar()).slice(0, 6);
 const ay = altyapilar();
 const kelimeYazi = new Map(kl.filter((k) => k.ic_yazi).map((k) => [k.ic_yazi, k.kelime]));
-const sema = [{
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  name: 'bugralogs',
-  url: `${SITE.url}/`,
-  mainEntity: { '@id': `${SITE.url}/#kisi` },
-}];
 ---
 <Base
   baslik="bugralogs: videolardaki skill, site ve açık kaynak araçlar"
   aciklama="Instagram ve TikTok'taki @bugralogs videolarında geçen Claude skill'leri, ücretsiz siteler ve açık kaynak araçlar tek yerde. Linki ve kurulumu bul, hemen dene."
-  sema={sema}
+
 >
   <section class="giris" aria-labelledby="giris-baslik">
     <div class="giris-metin">
-      <h1 id="giris-baslik">Videoda gördüğün araç burada.</h1>
+      <h1 id="giris-baslik">Videoda gördüğün yapay zekâ aracı burada.</h1>
       <p class="lede"><strong>@bugralogs</strong> videolarındaki skill’ler, ücretsiz siteler ve açık kaynak projelerim: link, kurulum, deneyim.</p>
       <form class="ara" action="/araclar" method="get" role="search">
         <label for="ara-kutu" class="ara-etiket">Araç ya da DM kelimesi ara</label>

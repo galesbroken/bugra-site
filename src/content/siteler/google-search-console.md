@@ -1,6 +1,6 @@
 ---
 baslik: "Google Search Console: siten Google'da var mı?"
-seoBaslik: "Google Search Console kurulumu: ilk gün yapılacak 4 ayar"
+seoBaslik: "Search Console kurulumu: ilk gün 4 ayar"
 aciklama: "Siten Google'da çıkıyor mu, hangi aramalarda görünüyor? Ücretsiz Google Search Console'u kur, ilk gün yapılacak 4 ayarı adım adım tamamla."
 ozet: "Sitenin Google'da nasıl göründüğünü gösteren ücretsiz panel. İlk gün yapılacak 4 ayar."
 tarih: 2026-12-01

@@ -1,0 +1,20 @@
+---
+// Yazı künyesi: yazar (hakkımda sayfasına bağlı), yayın ve güncelleme tarihi, ek bilgiler.
+import { SITE } from '../site';
+import { tarihYaz } from '../lib/veri';
+export interface Props {
+  yayin?: Date | string;
+  guncelleme: Date | string;
+  ek?: { ad: string; deger: string }[];
+  taslak?: boolean;
+}
+const { yayin, guncelleme, ek = [], taslak = false } = Astro.props;
+const iso = (t: Date | string) => new Date(t).toISOString();
+---
+<ul class="kunye">
+  <li>Yazan: <a href="/hakkimda" rel="author">{SITE.kisi}</a></li>
+  {yayin && <li>Yayın: <time datetime={iso(yayin)}>{tarihYaz(yayin)}</time></li>}
+  {(!yayin || tarihYaz(yayin) !== tarihYaz(guncelleme)) && <li>Güncelleme: <time datetime={iso(guncelleme)}>{tarihYaz(guncelleme)}</time></li>}
+  {ek.map((e) => <li>{e.ad}: <strong>{e.deger}</strong></li>)}
+  {taslak && <li class="taslak-not">Taslak: deneyim bölümleri yazılıyor</li>}
+</ul>

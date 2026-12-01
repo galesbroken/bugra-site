@@ -1,6 +1,6 @@
 ---
 baslik: "instagram-agent-skill: Instagram için 13 Claude skill'i"
-seoBaslik: "instagram-agent-skill: Claude ile Reels kancası ve açıklama"
+seoBaslik: "instagram-agent-skill: Reels için Claude"
 aciklama: "Reels kancası, açıklama, karusel, hikâye ve profil denetimi yapan 13 Claude skill'i. Kurulumu ve Türkçe hesapta nasıl kullanılacağını gör."
 ozet: "Reels kancası, açıklama, karusel, hikâye ve profil denetimi yapan 13 Claude skill'i."
 tarih: 2026-12-01
@@ -8,6 +8,7 @@ kelime: reels
 taslak: true
 repo: https://github.com/Jakeschincariol/instagram-agent-skill
 lisans: "MIT"
+onkosul: "Bilgisayarında Claude Code kurulu olmalı. Aşağıdaki / ile başlayan komutlar terminale değil, Claude Code sohbet kutusuna yazılır."
 kurulum:
   - baslik: "Claude Code içinde eklenti pazarını ekle"
     komut: "/plugin marketplace add Jakeschincariol/instagram-agent-skill"

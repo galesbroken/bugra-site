@@ -2,14 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import Komut from '../../components/Komut.astro';
 import Deneyim from '../../components/Deneyim.astro';
+import Kunye from '../../components/Kunye.astro';
+import YaziKenar from '../../components/YaziKenar.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE } from '../../site';
-import { tarihYaz } from '../../lib/veri';
 
 export async function getStaticPaths() {
   return (await getCollection('skiller')).map((y) => ({ params: { slug: y.id }, props: { y } }));
 }
 const { y } = Astro.props;
+const digerSkiller = (await getCollection('skiller')).filter((x) => x.id !== y.id);
 const d = y.data;
 const { Content } = await render(y);
 const url = `${SITE.url}/skiller/${y.id}`;
@@ -27,6 +29,14 @@ const sema = [{
   image: `${SITE.url}/og.png`,
   about: { '@type': 'SoftwareSourceCode', name: ad, codeRepository: d.repo },
 }];
+const bolumler = [
+  { id: 'ne', ad: 'Ne işe yarar' },
+  { id: 'kurulum', ad: 'Kurulum' },
+  ...(d.neIseYaradi || d.taslak ? [{ id: 'd-yaradi', ad: 'Bende ne işe yaradı' }] : []),
+  ...(d.hata || d.taslak ? [{ id: 'd-hata', ad: 'Karşılaştığım hata' }] : []),
+  ...(d.ekranlar.length || d.taslak ? [{ id: 'd-ekran', ad: 'Ekran görüntüsü' }] : []),
+  ...(digerSkiller.length ? [{ id: 'diger', ad: 'Diğer skill’ler' }] : []),
+];
 ---
 <Base
   baslik={`${d.seoBaslik ?? d.baslik} | bugralogs`}
@@ -36,30 +46,37 @@ const sema = [{
   sema={sema}
   ogTur="article"
 >
-  <article class="yazi">
-    <h1>{d.baslik}</h1>
-    <p class="lede">{d.ozet}</p>
-    <ul class="kunye">
-      <li>Lisans: <strong>{d.lisans}</strong></li>
-      <li>Yayın: <time datetime={d.tarih.toISOString()}>{tarihYaz(d.tarih)}</time></li>
-      {d.taslak && <li class="taslak-not">Taslak: deneyim bölümleri yazılıyor</li>}
-    </ul>
-    <div class="eylemler ust-eylem">
-      <a class="dugme dugme-ana" href={d.repo} rel="noopener">Skill'e git</a>
-      {d.kelime && <span class="etiket">DM kelimesi: <a href={`/${d.kelime}`}>{d.kelime}</a></span>}
-    </div>
+  <div class="yazi-duzen">
+    <article class="yazi">
+      <h1>{d.baslik}</h1>
+      <p class="lede">{d.ozet}</p>
+      <Kunye yayin={d.tarih} guncelleme={d.guncelleme ?? d.tarih} ek={[{ ad: 'Lisans', deger: d.lisans }]} taslak={d.taslak} />
+      <div class="eylemler ust-eylem">
+        <a class="dugme dugme-ana" href={d.repo} rel="noopener">Skill'e git (GitHub)</a>
+        {d.kelime && <span class="etiket">Videodaki kısa link: <a href={`/${d.kelime}`}>bugra.site/{d.kelime}</a></span>}
+      </div>
 
-    <h2>Ne işe yarar</h2>
-    <Content />
+      <h2 id="ne">Ne işe yarar</h2>
+      <Content />
 
-    <h2>Kurulum</h2>
-    {d.kurulum.map((k, i) => <Komut baslik={`${i + 1}. ${k.baslik}`} komut={k.komut} id={`kurulum-${i}`} />)}
+      <h2 id="kurulum">Kurulum</h2>
+      {d.onkosul && <p class="onkosul"><strong>Ön koşul:</strong> {d.onkosul} Kurulum için <a href="https://code.claude.com/docs/en/overview" rel="noopener">Claude Code belgeleri</a>.</p>}
+      {d.kurulum.map((k, i) => <Komut baslik={`${i + 1}. ${k.baslik}`} komut={k.komut} id={`kurulum-${i}`} />)}
 
-    <Deneyim neIseYaradi={d.neIseYaradi} hata={d.hata} ekranlar={d.ekranlar} taslak={d.taslak} />
+      <Deneyim neIseYaradi={d.neIseYaradi} hata={d.hata} ekranlar={d.ekranlar} taslak={d.taslak} />
 
-    <div class="cta-blok">
-      <p>Kaynak kodu, lisansı ve güncel kurulum notları depoda.</p>
-      <a class="dugme dugme-ikinci" href={d.repo} rel="noopener">GitHub'da aç</a>
-    </div>
-  </article>
+      <div class="cta-blok">
+        <p>Kaynak kodu, lisans dosyası ve güncel kurulum notları depoda.</p>
+        <a class="dugme dugme-ikinci" href={d.repo} rel="noopener">GitHub'da aç</a>
+      </div>
+      {digerSkiller.length > 0 && (
+        <section aria-labelledby="diger">
+          <h2 id="diger">Diğer skill’ler</h2>
+          <ul>{digerSkiller.map((x) => <li><a href={`/skiller/${x.id}`}>{x.data.baslik}</a></li>)}</ul>
+          <p>Hepsi <a href="/skiller">skill yazıları</a> sayfasında, videolardaki diğer araçlar <a href="/araclar">dizinde</a>.</p>
+        </section>
+      )}
+    </article>
+    <YaziKenar bolumler={bolumler} />
+  </div>
 </Base>

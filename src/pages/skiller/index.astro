@@ -11,11 +11,24 @@ const ogeler = liste.map((y) => ({
   yan: y.data.lisans.length < 12 ? y.data.lisans : 'lisans depoda',
   taslak: y.data.taslak,
 }));
+// Yayında (taslak olmayan) yazı yoksa hub da noindex ve sitemap dışı kalır (boş kategori indekslenmez).
+const yayinda = liste.filter((y) => !y.data.taslak);
+const sema = [{
+  '@type': 'CollectionPage',
+  name: 'Claude skill yazıları',
+  url: `https://bugra.site/skiller`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: yayinda.map((y, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://bugra.site/skiller/${y.id}`, name: y.data.baslik })),
+  },
+}];
 ---
 <Base
-  baslik="Claude skill'leri: kurulum ve deneyim yazıları | bugralogs"
+  baslik="Claude skill'leri: kurulum ve deneyim | bugralogs"
   aciklama="Claude Code ve yapay zekâ ajanları için skill'ler: ne işe yarar, nasıl kurulur, denerken hangi hatayla karşılaşılır. Komutu kopyala, skill'i hemen kur."
   yol={[{ ad: 'Skiller', url: '/skiller' }]}
+  noindex={yayinda.length === 0}
+  sema={sema}
 >
   <div class="dar bolum-giris">
     <h1>Skiller</h1>

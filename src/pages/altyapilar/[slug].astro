@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Komut from '../../components/Komut.astro';
-import { altyapilar, tarihYaz } from '../../lib/veri';
+import Kunye from '../../components/Kunye.astro';
+import YaziKenar from '../../components/YaziKenar.astro';
+import { altyapilar } from '../../lib/veri';
 import { SITE } from '../../site';
 
 export function getStaticPaths() {
@@ -9,61 +11,91 @@ export function getStaticPaths() {
   return altyapilar().filter((r) => r.aciklama).map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
 const { r } = Astro.props;
+const digerleri = altyapilar().filter((x) => x.aciklama && x.slug !== r.slug);
 const sema = [{
   '@context': 'https://schema.org',
   '@type': 'SoftwareSourceCode',
   name: r.baslik,
   description: r.ozet,
   codeRepository: r.github,
-  programmingLanguage: r.dil ?? undefined,
+  programmingLanguage: r.programlamaDili ?? r.dil ?? undefined,
   license: r.lisans ? `https://spdx.org/licenses/${r.lisans}.html` : undefined,
   author: { '@id': `${SITE.url}/#kisi` },
   dateModified: r.guncelleme,
   url: `${SITE.url}/altyapilar/${r.slug}`,
 }];
+const ek = [
+  ...(r.dilGoster || r.dil ? [{ ad: 'Dil', deger: (r.dilGoster ?? r.dil) as string }] : []),
+  ...(r.lisans ? [{ ad: 'Lisans', deger: r.lisans }] : []),
+];
+const bolumler = [
+  { id: 'ne', ad: 'Ne yapar' },
+  ...(r.teknoloji?.length ? [{ id: 'teknoloji', ad: 'Teknoloji' }] : []),
+  ...(r.onkosul?.length ? [{ id: 'onkosul', ad: 'Ön koşullar' }] : []),
+  ...(r.kurulum ? [{ id: 'kurulum', ad: 'Kurulum' }] : []),
+  ...(digerleri.length ? [{ id: 'diger', ad: 'Diğer projelerim' }] : []),
+];
 ---
 <Base
   baslik={`${r.seoBaslik ?? r.baslik} | bugralogs`}
-  aciklama={`${r.ozet} Ne yaptığını, hangi teknolojiyle yazıldığını ve nasıl kurulduğunu oku; kaynak kodunu GitHub'dan al.`.slice(0, 160)}
+  aciklama={r.seoAciklama ?? r.ozet}
   yol={[{ ad: 'Altyapılar', url: '/altyapilar' }, { ad: r.baslik, url: `/altyapilar/${r.slug}` }]}
   sema={sema}
 >
-  <article class="yazi">
-    <h1>{r.baslik}</h1>
-    <p class="lede">{r.ozet}</p>
-    <ul class="kunye">
-      {r.dil && <li>Dil: <strong>{r.dil}</strong></li>}
-      {r.lisans && <li>Lisans: <strong>{r.lisans}</strong></li>}
-      <li>Son güncelleme: <time datetime={r.guncelleme}>{tarihYaz(r.guncelleme)}</time></li>
-    </ul>
-    <div class="eylemler ust-eylem">
-      <a class="dugme dugme-ana" href={r.github} rel="noopener">GitHub'da gör</a>
-      {r.demo && <a class="dugme dugme-ikinci" href={r.demo}>Demoyu dene</a>}
-    </div>
+  <div class="yazi-duzen">
+    <article class="yazi">
+      <h1>{r.seoBaslik ?? r.baslik}</h1>
+      <p class="lede">{r.ozet}</p>
+      <Kunye guncelleme={r.guncelleme} ek={ek} />
+      <div class="eylemler ust-eylem">
+        <a class="dugme dugme-ana" href={r.github} rel="noopener">GitHub'da gör</a>
+        {r.demo && <a class="dugme dugme-ikinci" href={r.demo}>Demoyu dene</a>}
+      </div>
 
-    <h2>Ne yapar</h2>
-    <p>{r.aciklama}</p>
+      <h2 id="ne">Ne yapar</h2>
+      <p>{r.aciklama}</p>
 
-    {r.teknoloji?.length > 0 && (
-      <>
-        <h2>Teknoloji</h2>
-        <ul>{r.teknoloji.map((t) => <li>{t}</li>)}</ul>
-      </>
-    )}
+      {r.teknoloji?.length > 0 && (
+        <>
+          <h2 id="teknoloji">Teknoloji</h2>
+          <ul>{r.teknoloji.map((t) => <li>{t}</li>)}</ul>
+        </>
+      )}
 
-    {r.kurulum && (
-      <>
-        <h2>Kurulum</h2>
-        <Komut baslik="Depoyu indir ve çalıştır" komut={r.kurulum} id="kurulum" />
-        <p class="soluk">Ortam değişkenleri ve ayrıntılar deponun README dosyasında.</p>
-      </>
-    )}
+      {r.onkosul && r.onkosul.length > 0 && (
+        <>
+          <h2 id="onkosul">Ön koşullar</h2>
+          <ul>{r.onkosul.map((o) => <li>{o}</li>)}</ul>
+        </>
+      )}
 
-    {r.video && (
-      <>
-        <h2>Video</h2>
-        <p><a href={r.video} rel="noopener">Projeyi anlattığım video</a></p>
-      </>
-    )}
-  </article>
+      {r.kurulum && (
+        <>
+          <h2 id="kurulum">Kurulum</h2>
+          <Komut baslik="Depoyu indir ve çalıştır" komut={r.kurulum} id="kurulum-komut" />
+          <p class="soluk">Ortam değişkenleri ve ayrıntılar deponun <a href={`${r.github}#readme`} rel="noopener">README</a> dosyasında; lisans metni <a href={`${r.github}/blob/main/LICENSE`} rel="noopener">LICENSE</a> dosyasında.</p>
+        </>
+      )}
+
+      {r.video && (
+        <>
+          <h2>Video</h2>
+          <p><a href={r.video} rel="noopener">Projeyi anlattığım video</a></p>
+        </>
+      )}
+
+      <div class="cta-blok">
+        <p>Kodu indir, kendi sunucunda çalıştır; hata bulursan depoda issue aç.</p>
+        <a class="dugme dugme-ikinci" href={r.github} rel="noopener">GitHub'da aç</a>
+      </div>
+      {digerleri.length > 0 && (
+        <section aria-labelledby="diger">
+          <h2 id="diger">Diğer projelerim</h2>
+          <ul>{digerleri.map((x) => <li><a href={`/altyapilar/${x.slug}`}>{x.baslik}</a>: {x.ozet}</li>)}</ul>
+          <p>Tüm projeler <a href="/altyapilar">altyapılar</a> sayfasında, videolardaki diğer araçlar <a href="/araclar">dizinde</a>.</p>
+        </section>
+      )}
+    </article>
+    <YaziKenar bolumler={bolumler} />
+  </div>
 </Base>

@@ -3,14 +3,14 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 const sema = [{
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
+  '@type': 'ProfilePage',
   name: 'Hakkımda',
   url: `${SITE.url}/hakkimda`,
   mainEntity: { '@id': `${SITE.url}/#kisi` },
 }];
 ---
 <Base
-  baslik="Hakkımda: bugralogs kim, bu sitede ne var | bugralogs"
+  baslik="Hakkımda: Buğrahan Şimşek | bugralogs"
   aciklama="bugralogs, yazılım geliştirici Buğrahan Şimşek'in denediği yapay zekâ araçlarını ve açık kaynak projelerini anlattığı hesap. Ne paylaştığımı oku, takip et."
   yol={[{ ad: 'Hakkımda', url: '/hakkimda' }]}
   sema={sema}
