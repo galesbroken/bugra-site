@@ -1,7 +1,7 @@
 ---
-// "Bir ajansı 12 Claude oturumuyla nasıl yönetiyorum": ağaç diyagramı + adım adım mesaj akışı.
+// "Bir ajansı 12 Claude oturumuyla nasıl yönetiyorum": oturum ağacı + canlı mesaj günlüğü + adım düğmeleri.
 // Yalnız rol adları kullanılır; müşteri, marka, kişi adı ya da ticari veri yoktur.
-// JS yoksa: diyagram düz hâliyle, beş adım alt alta okunur.
+// JS yoksa: ağaç düz hâliyle görünür, beş adımın mesajları <noscript> içinde alt alta okunur.
 import { AVATAR } from '../site';
 
 type Dugum = { k: string; ad: string; sev: number; oturum?: boolean; not?: string };
@@ -9,7 +9,7 @@ const DUGUMLER: Dugum[] = [
   { k: 'sen', ad: 'sen', sev: 0 },
   { k: 'mudur', ad: 'genel müdür', sev: 1, oturum: true },
   { k: 'sef', ad: 'sosyal medya şefi', sev: 2, oturum: true },
-  { k: 'marka', ad: 'marka çalışanları', sev: 3, not: 'marka başına 1' },
+  { k: 'marka', ad: 'marka çalışanları', sev: 3 },
   { k: 'produksiyon', ad: 'prodüksiyon', sev: 2, oturum: true },
   { k: 'yazilim', ad: 'yazılım', sev: 2, oturum: true },
   { k: 'frontend', ad: 'frontend', sev: 3, oturum: true },
@@ -49,92 +49,92 @@ const izler = [
   { k: 'i5', d: `M${m.x} ${m.cy}H${s.x + 12}V${s.cy + KH / 2}`, rapor: true },
 ];
 
+// gunluk: adım oynarken sağdaki günlüğe düşen satırlar (kimden, kime, ne)
 const ADIMLAR = [
   {
     bas: 'Yalnız müdürle konuşurum',
-    metin: 'İşi tek oturuma, genel müdüre yazarım. Hangi oturumun yapacağını o seçer.',
     mesaj: 'sen > genel müdür\nİletişim formu gönderilince bana bildirim gelsin.',
+    gunluk: [['sen', 'genel müdür', 'görev verdi']],
     aktif: ['sen', 'mudur'], iz: ['i0'], rapor: false, poz: 'anlatiyor',
   },
   {
-    bas: 'Müdür işi tek mesajla devreder',
-    metin: 'Mesaj kendi başına yeter, konuşma geçmişi aktarılmaz. API işi backend oturumuna, arayüz işi frontend’e gider.',
+    bas: 'Müdür tek mesajla devreder',
     mesaj: 'genel müdür > backend\nPROJE: web sitesi\nGÖREV: form gönderilince bildirim\nİLGİLİ DOSYA: form işleyicisi\nBEKLENEN SONUÇ: test + rapor',
+    gunluk: [['genel müdür', 'backend', 'işi devretti'], ['backend', '', 'dosyayı açtı']],
     aktif: ['mudur', 'yazilim', 'backend'], iz: ['i1'], rapor: false, poz: 'isaret',
   },
   {
-    bas: 'Çalışan, okuma işini alt ajana verir',
-    metin: 'Depoyu taramak gibi tek seferlik işler geçici bir alt ajana gider. Temiz bağlamla açılır, işi bitince kapanır.',
-    mesaj: 'backend > alt ajan\nForm nerede işleniyor? Dosya yolu ve satır numarasıyla dön.',
+    bas: 'Okuma işi alt ajana gider',
+    mesaj: 'backend > geçici alt ajan\nForm nerede işleniyor? Dosya yolu ve satır numarasıyla dön.',
+    gunluk: [['backend', 'alt ajan', 'temiz bağlamla açtı'], ['alt ajan', '', 'depoyu taradı']],
     aktif: ['backend', 'altajan'], iz: ['i2'], rapor: false, poz: 'dusunceli',
   },
   {
     bas: 'Rapor aynı kalıpla döner',
-    metin: 'Alt ajan yalnız özeti döner. Çalışan işi bitirir, müdüre beş satırlık raporu yazar.',
     mesaj: 'backend > genel müdür\nDURUM: tamam\nYAPILAN İŞ: bildirim eklendi\nDEĞİŞEN DOSYALAR: 2\nTEST: geçti\nENGEL: yok',
+    gunluk: [['alt ajan', 'backend', 'özet döndü, kapandı'], ['backend', '', 'testi çalıştırdı'], ['backend', 'genel müdür', 'rapor yazdı']],
     aktif: ['altajan', 'backend', 'mudur'], iz: ['i3', 'i4'], rapor: true, poz: 'basparmak',
   },
   {
     bas: 'Müdür özetler, onay bende',
-    metin: 'Bana birkaç satırlık özet gelir. Paylaşım, bütçe, silme gibi geri alınamaz işlerde son söz bende kalır.',
     mesaj: 'genel müdür > sen\nBildirim hazır, test geçti. Yayına alayım mı?',
+    gunluk: [['genel müdür', 'sen', 'özetledi, onay bekliyor']],
     aktif: ['mudur', 'sen'], iz: ['i5'], rapor: true, poz: 'selam',
   },
 ];
 const pozlar = Object.fromEntries([...new Set(ADIMLAR.map((a) => a.poz))].map((p) => [p, AVATAR[p as keyof typeof AVATAR].kucuk]));
 ---
-<section class="bolum" id="ajans" aria-labelledby="ajans-baslik" data-ajans data-adimlar={JSON.stringify(ADIMLAR.map(({ aktif, iz, rapor, poz, mesaj }) => ({ aktif, iz, rapor, poz, mesaj })))} data-pozlar={JSON.stringify(pozlar)}>
+<section class="bolum" id="ajans" aria-labelledby="ajans-baslik" data-ajans data-adimlar={JSON.stringify(ADIMLAR.map(({ aktif, iz, rapor, poz, mesaj, gunluk }) => ({ aktif, iz, rapor, poz, mesaj, gunluk })))} data-pozlar={JSON.stringify(pozlar)}>
   <div class="bolum-bas">
     <h2 id="ajans-baslik">Bir ajansı {oturumSayisi} Claude oturumuyla nasıl yönetiyorum</h2>
   </div>
-  <p class="lede soluk dar">Uzun bir sohbet her adımda baştan okunur ve pahalıdır. İşi {oturumSayisi} kısa oturuma bölünce her biri yalnız kendi dosyasını bilir.</p>
   <div class="ajans">
     <div class="aj-sol">
+      <p class="soluk">İş kısa oturumlara bölünür; her biri yalnız kendi dosyasını bilir.</p>
       <ol class="aj-adimlar">
         {ADIMLAR.map((a, i) => (
           <li class:list={[{ aktif: i === 0, donus: a.rapor }]} data-adim-li={i}>
             <button class="aj-adim-btn" type="button" data-adim={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Adım ${i + 1}: ${a.bas}`}>
               <span class="aj-no" aria-hidden="true">{i + 1}</span><span class="aj-bas">{a.bas}</span>
             </button>
-            <div class="aj-detay" data-bas={a.bas}>
-              <p>{a.metin}</p>
-              <pre class="aj-mesaj">{a.mesaj}</pre>
-            </div>
+            <noscript><pre class="aj-mesaj">{a.mesaj}</pre></noscript>
           </li>
         ))}
       </ol>
-      <pre class="aj-mesaj aj-pano" data-js data-ajans-mesaj aria-live="polite">{ADIMLAR[0].mesaj}</pre>
-    </div>
-    <div class="aj-sag">
-      <div class="aj-avatar"><img src={AVATAR.anlatiyor.kucuk} width="256" height="256" alt="" loading="lazy" decoding="async" data-ajans-avatar /></div>
-      <svg class="dg" viewBox={`0 0 ${G} ${Y}`} role="img" aria-label={`Oturum ağacı: sen, genel müdür ve ona bağlı ${oturumSayisi - 1} oturum. Görev aşağı iner, rapor aynı yoldan yukarı çıkar.`}>
-        <g>
-          {hatlar.map((d) => <path class="dg-hat" d={d} pathLength="1" />)}
-          <path class="dg-hat" d={`M${b.x + b.w} ${b.cy}H${AA.x}`} pathLength="1" />
-        </g>
-        <g>
-          {izler.map((z) => <path class={`dg-iz${z.rapor ? ' rapor' : ''}`} id={`dg-${z.k}`} d={z.d} pathLength="1" />)}
-        </g>
-        {DUGUMLER.map((d, i) => (
-          <g class={`dg-dugum${d.sev < 2 ? ' kok' : ''}`} data-d={d.k}>
-            <rect class="dg-kutu" x={x(d.sev)} y={cy(i) - KH / 2} width={gen(d.ad)} height={KH} rx="6" />
-            <text class="dg-yazi" x={x(d.sev) + 9} y={cy(i) + 0.5}>{d.ad}</text>
-            {d.not && <text class="dg-not" x={x(d.sev) + gen(d.ad) + 8} y={cy(i) + 0.5}>{d.not}</text>}
-          </g>
-        ))}
-        <g class="dg-dugum gecici" data-d="altajan">
-          <rect class="dg-kutu" x={AA.x} y={b.cy - KH / 2} width={AA.w} height={KH} rx="6" />
-          <text class="dg-yazi" x={AA.x + 9} y={b.cy + 0.5}>geçici alt ajan</text>
-        </g>
-        <rect class="dg-paket" data-ajans-paket x="-7" y="-7" width="14" height="14" rx="3" />
-      </svg>
       <div class="aj-eylem" data-js>
         <button class="dugme dugme-ikinci" type="button" data-ajans-oynat>Oynat</button>
       </div>
     </div>
+    <div class="aj-sag">
+      <div class="aj-agac">
+        <div class="aj-avatar"><img src={AVATAR.anlatiyor.kucuk} width="256" height="256" alt="" loading="lazy" decoding="async" data-ajans-avatar /></div>
+        <svg class="dg" viewBox={`0 0 ${G} ${Y}`} role="img" aria-label={`Oturum ağacı: sen, genel müdür ve ona bağlı ${oturumSayisi - 1} oturum. Görev aşağı iner, rapor aynı yoldan yukarı çıkar.`}>
+          <g>
+            {hatlar.map((d) => <path class="dg-hat" d={d} pathLength="1" />)}
+            <path class="dg-hat" d={`M${b.x + b.w} ${b.cy}H${AA.x}`} pathLength="1" />
+          </g>
+          <g>
+            {izler.map((z) => <path class={`dg-iz${z.rapor ? ' rapor' : ''}`} id={`dg-${z.k}`} d={z.d} pathLength="1" />)}
+          </g>
+          {DUGUMLER.map((d, i) => (
+            <g class={`dg-dugum${d.sev < 2 ? ' kok' : ''}`} data-d={d.k}>
+              <rect class="dg-kutu" x={x(d.sev)} y={cy(i) - KH / 2} width={gen(d.ad)} height={KH} rx="6" />
+              <text class="dg-yazi" x={x(d.sev) + 9} y={cy(i) + 0.5}>{d.ad}</text>
+            </g>
+          ))}
+          <g class="dg-dugum gecici" data-d="altajan">
+            <rect class="dg-kutu" x={AA.x} y={b.cy - KH / 2} width={AA.w} height={KH} rx="6" />
+            <text class="dg-yazi" x={AA.x + 9} y={b.cy + 0.5}>geçici alt ajan</text>
+          </g>
+          <rect class="dg-paket" data-ajans-paket x="-7" y="-7" width="14" height="14" rx="3" />
+        </svg>
+      </div>
+      <div class="aj-yan" data-js>
+        <p class="aj-yan-bas guclu" data-ajans-baslik>1. {ADIMLAR[0].bas}</p>
+        <pre class="aj-mesaj aj-pano" data-ajans-mesaj aria-live="polite">{ADIMLAR[0].mesaj}</pre>
+        <p class="aj-yan-bas">günlük</p>
+        <ol class="aj-gunluk" data-ajans-gunluk aria-label="Oturum günlüğü"></ol>
+      </div>
+    </div>
   </div>
 </section>
-
-<script>
-  import '../scripts/ajans.ts';
-</script>

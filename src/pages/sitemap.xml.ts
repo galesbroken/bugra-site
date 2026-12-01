@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
   const yayindaSk = sk.filter((y) => !y.data.taslak);
   const yayindaSi = si.filter((y) => !y.data.taslak);
   const urller: { loc: string; lastmod?: string }[] = [
-    { loc: '/' }, { loc: '/araclar' },
+    { loc: '/' }, { loc: '/araclar' }, { loc: '/odev' },
     ...(yayindaSk.length ? [{ loc: '/skiller' }] : []),
     ...(yayindaSi.length ? [{ loc: '/siteler' }] : []),
     { loc: '/altyapilar' },

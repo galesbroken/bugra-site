@@ -10,6 +10,7 @@ type Veri = {
   kelimeler: { kelime: string; ad: string; yol: string }[];
   altyapilar: { id: string; ad: string; ozet: string; yol: string; github: string }[];
   siteler: { id: string; ad: string; ozet: string; yol: string }[];
+  odev: { adim: string; ad: string; link: string }[];
   sayilar: { kelime: number; skill: number; site: number; proje: number; teknoloji: number; yildiz: number };
   kisi: { ad: string; hesap: string; hesaplar: { ad: string; url: string }[] };
   avatar: Record<string, string>;
@@ -125,6 +126,7 @@ if (kok && cikti && form && girdi && hamVeri) {
         ['kur <ad>', 'kurulum komutunu kopyalar'],
         ['ac <ad>', 'sayfasına gider'],
         ['kelime, altyapi, site', 'listeler'],
+        ['odev', 'son gece kiti: 4 ücretsiz site'],
         ['ajans', '12 oturumluk düzen'],
         ['whoami', 'sen kimsin, ben kimim'],
         ['ara <kelime>', 'sitede arar'],
@@ -165,6 +167,12 @@ if (kok && cikti && form && girdi && hamVeri) {
       satir(`${veri.siteler.length} site yazısı`, 'ts-soluk');
       for (const s of veri.siteler) dugmeSatiri([baglanti(s.ad, s.yol), `  ${s.ozet}`]);
     } },
+    odev: { ac: 'son gece kiti', calis: () => {
+      satir('son gece kiti: sunum ve rapor için dört ücretsiz site', 'ts-soluk');
+      veri.odev.forEach((a, i) => dugmeSatiri([`${i + 1}  ${a.adim}: `, baglanti(a.ad, a.link)]));
+      dugmeSatiri([baglanti('ücretsiz sınırlarıyla tam sayfa', '/odev')], 'ts-eylem');
+      poz('basparmak');
+    } },
     ajans: { ac: '12 oturumluk düzen', calis: () => {
       const hedef = document.getElementById('ajans');
       satir('sen > genel müdür > çalışan > alt ajan > rapor', 'ts-sari');
@@ -200,7 +208,7 @@ if (kok && cikti && form && girdi && hamVeri) {
     } },
     cd: { ac: 'bölüme gider', calis: (arg) => {
       const ad = arg.replace(/^\/|\/$/g, '');
-      const yollar = ['skiller', 'siteler', 'altyapilar', 'araclar', 'demo', 'paket', 'hakkimda', 'iletisim', 'gizlilik'];
+      const yollar = ['skiller', 'siteler', 'altyapilar', 'araclar', 'odev', 'demo', 'paket', 'hakkimda', 'iletisim', 'gizlilik'];
       if (!ad || ad === '~' || ad === '..') { location.href = '/'; return; }
       if (!yollar.includes(ad)) { satir(`cd: böyle bir bölüm yok: ${arg}`, 'ts-hata'); return; }
       location.href = `/${ad}`;
@@ -208,8 +216,8 @@ if (kok && cikti && form && girdi && hamVeri) {
     sudo: { ac: '', calis: () => { satir('İzin yok. Bu oturumda yetkili yalnız genel müdür.', 'ts-hata'); poz('dusunceli'); } },
     exit: { ac: '', calis: () => { satir('Sekmeyi kapatmak sende. Ben buradayım.', 'ts-soluk'); poz('selam'); } },
   };
-  const TAKMA: Record<string, string> = { yardim: 'help', yardım: 'help', '?': 'help', temizle: 'clear', cls: 'clear', kelimeler: 'kelime', dm: 'kelime', altyapilar: 'altyapi', repo: 'altyapi', siteler: 'site', stats: 'say', sayilar: 'say', open: 'ac', aç: 'ac', install: 'kur', skills: 'skill', skiller: 'skill', kimim: 'whoami' };
-  const GORUNEN = ['help', 'skill', 'demo', 'kur', 'ac', 'kelime', 'altyapi', 'site', 'ajans', 'say', 'whoami', 'ara', 'clear', 'ls', 'cd'];
+  const TAKMA: Record<string, string> = { yardim: 'help', yardım: 'help', '?': 'help', temizle: 'clear', cls: 'clear', kelimeler: 'kelime', dm: 'kelime', altyapilar: 'altyapi', repo: 'altyapi', siteler: 'site', stats: 'say', sayilar: 'say', open: 'ac', aç: 'ac', install: 'kur', skills: 'skill', skiller: 'skill', kimim: 'whoami', ödev: 'odev', kit: 'odev' };
+  const GORUNEN = ['help', 'skill', 'demo', 'kur', 'ac', 'odev', 'kelime', 'altyapi', 'site', 'ajans', 'say', 'whoami', 'ara', 'clear', 'ls', 'cd'];
 
   function skillList() {
     satir(`${veri.ogeler.length} kayıt. Birine dokun, kartı açılsın.`, 'ts-soluk');

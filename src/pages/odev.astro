@@ -1,0 +1,57 @@
+---
+// "Son gece kiti": ilk videonun DM kelimesi (ÖDEV) sayfası. Dört ücretsiz site, sırayla.
+// İçerik src/data/odev.ts içinde; ücretsiz sınırları resmî sayfalardan okundu, kaynağı her kartta bağlı.
+import Base from '../layouts/Base.astro';
+import { ODEV, ODEV_DOGRULAMA } from '../data/odev';
+import { SITE, AVATAR } from '../site';
+import { tarihYaz } from '../lib/veri';
+
+const sema = [{
+  '@type': 'ItemList',
+  name: 'Son gece kiti: sunum ve rapor için dört ücretsiz site',
+  url: `${SITE.url}/odev`,
+  numberOfItems: ODEV.length,
+  itemListElement: ODEV.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.ad, url: a.link })),
+}];
+---
+<Base
+  baslik="Son gece kiti: sunum için 4 ücretsiz site | bugralogs"
+  aciklama="Sunumu ya da raporu son geceye bıraktıysan: Gemini Notebook, Google Akademik, Gamma ve Zotero. Ne işe yarar, ücretsiz sınırı ne, sırayla aç ve bitir."
+  yol={[{ ad: 'Son gece kiti', url: '/odev' }]}
+  sema={sema}
+>
+  <div class="odev-bas">
+    <div class="dar">
+      <h1>Son gece kiti: dört ücretsiz site</h1>
+      <p class="lede soluk">Sunumu ya da raporu son geceye bıraktıysan bu dört siteyi sırayla aç. Hepsinin ücretsiz kullanımı var.</p>
+      <p class="odev-fis" aria-label="Sıra">
+        {ODEV.map((a, i) => <a href={`#${a.id}`}><span class="odev-no">{i + 1}</span>{a.adim}</a>)}
+      </p>
+    </div>
+    <figure class="avatar-yan odev-avatar">
+      <img src={AVATAR.basparmak.kucuk} srcset={`${AVATAR.basparmak.kucuk} 256w, ${AVATAR.basparmak.src} 512w`} sizes="(min-width: 860px) 200px, 120px" width="256" height="256" alt={AVATAR.basparmak.alt} fetchpriority="high" />
+    </figure>
+  </div>
+
+  <ol class="odev-liste">
+    {ODEV.map((a, i) => (
+      <li class="odev-kart ac" id={a.id}>
+        <div class="odev-sol">
+          <span class="odev-no buyuk" aria-hidden="true">{i + 1}</span>
+          <p class="odev-adim">{a.adim}</p>
+        </div>
+        <div class="odev-govde">
+          <h2>{a.ad}</h2>
+          <p>{a.eskiAd && `Eski adı ${a.eskiAd}. `}{a.neYapar}</p>
+          <dl class="odev-dl">
+            <div><dt>Ne zaman</dt><dd>{a.neZaman}</dd></div>
+            <div><dt>Ücretsiz sınırı</dt><dd>{a.ucretsiz} <a href={a.kaynak.url} rel="noopener">Kaynak: {a.kaynak.ad}</a></dd></div>
+          </dl>
+          <a class="dugme dugme-ana" href={a.link} rel="noopener">{a.linkAd}</a>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <p class="soluk dar alt-not">Ücretsiz sınırları {tarihYaz(ODEV_DOGRULAMA)} tarihinde her sitenin kendi sayfasından okudum; değişmiş olabilir, kaynak bağlantısından kontrol et. Bağlantıların hiçbiri reklam ya da ortaklık bağlantısı değil. Videodaki diğer araçlar <a href="/araclar">dizinde</a>.</p>
+</Base>

@@ -1,9 +1,10 @@
 ---
-// Skill vitrini: her kartta "girdi, skill, çıktı" önizlemesi, tek tıkla kopyalanan kurulum komutu,
-// GitHub düğmesi; üstte kategori süzgeci ve arama. JS yoksa tüm kartlar ve akışlar düz hâliyle görünür.
+// Skill vitrini: her kartta "girdi, skill, çıktı" akışı (GSAP ile oynar), tek tıkla kopyalanan kurulum komutu,
+// GitHub düğmesi; üstte kategori süzgeci ve arama. JS yoksa ve hareket azaltılmışsa akış tamamlanmış son karede durur.
+// kisa: ana sayfa düzeni (özet ve komut kutusu yok; komut düğmeden kopyalanır). Tam düzen /skiller sayfasında.
 import type { VitrinOge } from '../lib/veri';
-export interface Props { ogeler: VitrinOge[]; terminalVar?: boolean; baslik?: 'h2' | 'h3' }
-const { ogeler, terminalVar = false, baslik: Baslik = 'h3' } = Astro.props;
+export interface Props { ogeler: VitrinOge[]; terminalVar?: boolean; baslik?: 'h2' | 'h3'; kisa?: boolean }
+const { ogeler, terminalVar = false, baslik: Baslik = 'h3', kisa = false } = Astro.props;
 const kategoriler = [...new Set(ogeler.map((o) => o.kategori))].sort((a, b) => a.localeCompare(b, 'tr'));
 const turSay = { skill: ogeler.filter((o) => o.tur === 'skill').length, arac: ogeler.filter((o) => o.tur === 'arac').length };
 const turAd = { skill: 'skill', arac: 'araç' } as const;
@@ -24,37 +25,35 @@ const parcala = (k: string) => {
       <input id="vitrin-ara" type="search" placeholder="ör. pdf, seo, reels" autocomplete="off" enterkeyhint="search" />
     </div>
     <ul class="suzgec" aria-label="Süzgeç">
-      <li><button type="button" data-suz="" aria-pressed="true">Hepsi ({ogeler.length})</button></li>
+      <li><button type="button" data-suz="" aria-pressed="true">Hepsi</button></li>
       {turSay.skill > 0 && turSay.arac > 0 && (
         <>
-          <li><button type="button" data-suz="tur:skill" aria-pressed="false">Claude skill’i ({turSay.skill})</button></li>
-          <li><button type="button" data-suz="tur:arac" aria-pressed="false">Açık kaynak araç ({turSay.arac})</button></li>
+          <li><button type="button" data-suz="tur:skill" aria-pressed="false">Skill</button></li>
+          <li><button type="button" data-suz="tur:arac" aria-pressed="false">Araç</button></li>
         </>
       )}
       {kategoriler.map((k) => <li><button type="button" data-suz={`kat:${k}`} aria-pressed="false">{k}</button></li>)}
     </ul>
   </div>
   <p class="vitrin-bos" data-vitrin-bos aria-live="polite">{ogeler.length} kayıt</p>
-  <ul class="vitrin">
+  <ul class:list={['vitrin', { kisa }]}>
     {ogeler.map((o) => (
       <li class="ac" data-tur={o.tur} data-kat={o.kategori} data-arama={`${o.ad} ${o.ozet} ${o.kategori} ${o.kelime} ${o.girdi} ${o.cikti} ${turAd[o.tur]}`.toLocaleLowerCase('tr')}>
         <article class="vk egim" id={`v-${o.id}`} data-egim>
           <div class="akis" data-akis>
-            <span class="akis-isin" data-a="isin" aria-hidden="true"></span>
+            <span class="akis-paket" data-a="paket" aria-hidden="true"></span>
             <button class="akis-oynat" type="button" data-js data-akis-oynat aria-label={`${o.ad} akışını yeniden oynat`} title="Yeniden oynat">↻</button>
-            <p class="akis-adim akis-girdi"><span class="akis-ad">girdi</span><span class="akis-deger" data-a="girdi">{o.girdi}</span></p>
-            <svg class="akis-hat" data-a="hat" viewBox="0 0 16 26" aria-hidden="true"><path d="M8 1V24M3 18.5 8 24l5-5.5" pathLength="1" /></svg>
-            <p class="akis-adim akis-islem"><span class="akis-ad">{turAd[o.tur]}</span><span class="akis-deger" data-a="islem">{o.islem}</span></p>
-            <svg class="akis-hat" data-a="hat" viewBox="0 0 16 26" aria-hidden="true"><path d="M8 1V24M3 18.5 8 24l5-5.5" pathLength="1" /></svg>
-            <p class="akis-adim akis-cikti"><span class="akis-ad">çıktı</span><span class="akis-deger" data-a="cikti">{o.cikti}</span></p>
+            <p class="akis-adim akis-girdi" data-a="adim"><span class="akis-ad">girdi</span><span class="akis-deger">{o.girdi}</span></p>
+            <p class="akis-adim akis-islem" data-a="adim"><span class="akis-ad">{turAd[o.tur]}</span><span class="akis-deger">{o.islem}</span></p>
+            <p class="akis-adim akis-cikti" data-a="adim"><span class="akis-ad">çıktı</span><span class="akis-deger">{o.cikti}</span><span class="akis-tik" data-a="tik" aria-hidden="true">✓</span></p>
           </div>
           <div class="vk-bas">
             <Baslik class="vk-ad"><a href={o.yol}>{o.ad}</a></Baslik>
             <span class="vk-yan">{o.kelime && <a class="k" href={`/${o.kelime}`} title="DM kelimesi">/{o.kelime}</a>}<span class={`vk-tur tur-${o.tur}`}>{turAd[o.tur]}</span></span>
           </div>
-          <p class="vk-ozet">{o.ozet}</p>
-          {!o.komut && <p class="vk-not">Tek satırlık kurulum yok; adımlar deponun README dosyasında.</p>}
-          {o.komut && (
+          {!kisa && <p class="vk-ozet">{o.ozet}</p>}
+          {!kisa && !o.komut && <p class="vk-not">Tek satırlık kurulum yok; adımlar deponun README dosyasında.</p>}
+          {!kisa && o.komut && (
             <div class="vk-komut">
               <div class="vk-komut-bas"><span>kurulum</span><button class="kopyala" type="button" data-hedef={`vk-komut-${o.id}`} hidden>Kopyala</button></div>
               <pre id={`vk-komut-${o.id}`}><code>{parcala(o.komut).map((p, i) => i ? <><wbr />{p}</> : p)}</code></pre>
@@ -62,6 +61,7 @@ const parcala = (k: string) => {
           )}
           <p class="vk-alt">
             <a class="vk-git" href={o.repo} rel="noopener">{o.tur === 'skill' ? 'Skill’e git (GitHub)' : 'GitHub’da aç'}</a>
+            {kisa && o.komut && <button class="kopyala vk-kopya" type="button" data-metin={o.komut} title={o.komut} aria-label={`${o.ad} kurulum komutunu kopyala`} hidden>Komutu kopyala</button>}
             {terminalVar && <button class="vk-term" type="button" data-js data-term-komut={`skill info ${o.id}`}>Terminalde aç</button>}
           </p>
         </article>
@@ -69,7 +69,3 @@ const parcala = (k: string) => {
     ))}
   </ul>
 </div>
-
-<script>
-  import '../scripts/vitrin.ts';
-</script>

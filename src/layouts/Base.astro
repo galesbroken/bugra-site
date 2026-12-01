@@ -132,6 +132,7 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
         <div class="alt-gruplar">
           <ul aria-label="Site">
             <li><a href="/araclar">Dizin</a></li>
+            <li><a href="/odev">Son gece kiti</a></li>
             <li><a href="/paket">Skill paketi</a></li>
             <li><a href="/iletisim">İletişim</a></li>
             <li><a href="/gizlilik">Gizlilik</a></li>
@@ -165,6 +166,13 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
       document.addEventListener('palet:ac', (e) => paletAc((e as CustomEvent<string>).detail ?? ''));
       if (/Mac|iPhone|iPad/.test(navigator.platform)) for (const k of document.querySelectorAll('.palet-ac kbd')) k.textContent = '⌘ K';
 
+      // Bölüm betikleri ilk boyamadan SONRA yüklenir (ilk boyamayı ve LCP'yi bekletmesinler).
+      requestAnimationFrame(() => setTimeout(() => {
+        if (document.querySelector('[data-term]')) void import('../scripts/terminal.ts');
+        if (document.querySelector('[data-vitrin]')) void import('../scripts/vitrin.ts');
+        if (document.querySelector('[data-ajans]')) void import('../scripts/ajans.ts');
+      }, 0));
+
       // Fare ışığı, kart eğimi, sayaçlar: sayfa boşta kalınca yüklenir.
       const bosta = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 600));
       bosta(() => { void import('../scripts/etkilesim.ts'); });
@@ -172,14 +180,16 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
       // Kopyala düğmeleri: JS yoksa düğme gizli kalır, komut yine seçilebilir.
       for (const b of document.querySelectorAll<HTMLButtonElement>('button.kopyala')) {
         b.hidden = false;
+        const etiket = b.textContent ?? 'Kopyala';
         b.addEventListener('click', async () => {
-          const pre = document.getElementById(b.dataset.hedef ?? '');
-          if (!pre) return;
+          // Metin ya düğmenin kendisinde (data-metin) ya da gösterdiği <pre> içinde
+          const metin = b.dataset.metin ?? document.getElementById(b.dataset.hedef ?? '')?.textContent;
+          if (!metin) return;
           try {
-            await navigator.clipboard.writeText(pre.textContent ?? '');
+            await navigator.clipboard.writeText(metin);
             b.dataset.durum = 'tamam';
             b.textContent = 'Kopyalandı';
-            setTimeout(() => { b.dataset.durum = ''; b.textContent = 'Kopyala'; }, 1800);
+            setTimeout(() => { b.dataset.durum = ''; b.textContent = etiket; }, 1800);
           } catch { b.textContent = 'Seçip kopyala'; }
         });
       }

@@ -11,7 +11,7 @@ export type Kelime = {
 
 // Kök yolda sayfa olan adlar: DM kelimesi bunlarla çakışamaz.
 export const AYRILMIS = new Set([
-  'araclar', 'skiller', 'siteler', 'altyapilar', 'hakkimda', 'iletisim', 'gizlilik', 'demo', 'paket', 'ara', 'surum', '404',
+  'araclar', 'skiller', 'siteler', 'altyapilar', 'hakkimda', 'iletisim', 'gizlilik', 'demo', 'paket', 'odev', 'ara', 'surum', '404',
   'sitemap', 'robots', 'fonts', 'img', '_astro', 'favicon', 'og', 'index',
 ]);
 
@@ -82,13 +82,16 @@ export async function vitrin(): Promise<VitrinOge[]> {
   return [...skiller, ...araclar];
 }
 
+// Kendi sayfası olan DM kelimeleri (kelimeler.csv dışında): /odev = "Son gece kiti"
+export const DM_SAYFALARI = [{ kelime: 'odev', ad: 'Son gece kiti' }];
+
 // Sitedeki gerçek sayılar (sayaçlar ve terminal). Hepsi içerik dosyalarından sayılır; elle yazılmaz.
 export async function sayilar() {
   const [sk, si] = await Promise.all([getCollection('skiller'), getCollection('siteler')]);
   const ay = altyapilar();
   const teknoloji = new Set(ay.flatMap((r) => r.teknoloji ?? []).map((t) => t.replace(/\s*\(.*\)$/, '').replace(/\s+[\d.]+\+?$/, '').trim()));
   return {
-    kelime: kelimeler().length,
+    kelime: kelimeler().length + DM_SAYFALARI.length,
     skill: sk.length,
     site: si.length,
     proje: ay.length,

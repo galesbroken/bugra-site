@@ -3,25 +3,24 @@ import Base from '../layouts/Base.astro';
 import Terminal from '../components/Terminal.astro';
 import Vitrin from '../components/Vitrin.astro';
 import Ajans from '../components/Ajans.astro';
-import { kelimeler, altyapilar, yazilar, vitrin, sayilar } from '../lib/veri';
+import { kelimeler, altyapilar, yazilar, vitrin, sayilar, DM_SAYFALARI } from '../lib/veri';
 import { SITE, AVATAR } from '../site';
 
-const kl = kelimeler();
-const yz = (await yazilar()).slice(0, 6);
+const kl = [...DM_SAYFALARI, ...kelimeler()];
+const yz = (await yazilar()).filter((y) => y.tur === 'site').slice(0, 3);
 const ay = altyapilar();
 const vt = await vitrin();
 const say = await sayilar();
-const kelimeYazi = new Map(kl.filter((k) => k.ic_yazi).map((k) => [k.ic_yazi, k.kelime]));
-// Hero zeminde süzülen kod parçaları (süs; ekran okuyucudan gizli)
+// Hero zeminde süzülen kod parçaları (süs; ekran okuyucudan gizli, metin CSS'ten gelir)
 const kodlar = [
   ['SKILL.md', 6, 12], ['/plugin install', 58, 4], ['{ }', 44, 78], ['.claude/skills', 2, 70],
-  ['--help', 88, 62], ['git clone', 30, 40], ['>_', 94, 18], ['ajan', 70, 92], ['npm start', 16, 94],
+  ['--help', 88, 62], ['git clone', 30, 40], ['>_', 94, 18],
 ] as const;
 const sayaclar = [
   { n: say.kelime, ad: 'DM kelimesi' },
-  { n: say.skill + say.site, ad: `yazı: ${say.skill} skill, ${say.site} site` },
+  { n: say.skill + say.site, ad: 'yazı' },
   { n: say.proje, ad: 'açık kaynak proje' },
-  { n: say.teknoloji, ad: 'projelerdeki teknoloji' },
+  { n: say.teknoloji, ad: 'teknoloji' },
   ...(say.yildiz > 0 ? [{ n: say.yildiz, ad: 'GitHub yıldızı' }] : []),
 ];
 ---
@@ -33,7 +32,7 @@ const sayaclar = [
     <div class="giris-fon" aria-hidden="true">
       <div class="giris-izgara"></div>
       <div class="giris-isik"></div>
-      {kodlar.map(([m, sol, ust], i) => <span class="giris-kod" style={`left:${sol}%;top:${ust}%;--i:${i}`}>{m}</span>)}
+      {kodlar.map(([m, sol, ust], i) => <span class="giris-kod" data-kod={m} style={`left:${sol}%;top:${ust}%;--i:${i}`}></span>)}
     </div>
     <div class="giris-metin">
       <h1 id="giris-baslik">Videoda gördüğün yapay zekâ aracı burada.</h1>
@@ -62,11 +61,10 @@ const sayaclar = [
 
   <section class="bolum" id="vitrin" aria-labelledby="vitrin-baslik">
     <div class="bolum-bas">
-      <h2 id="vitrin-baslik">Skill vitrini</h2>
-      <p><a class="tur-skill" href="/skiller">Skill yazıları</a>, <a href="/araclar">tüm dizin</a></p>
+      <h2 id="vitrin-baslik">Skill vitrini: ne verirsin, ne alırsın</h2>
+      <p><a class="tur-skill" href="/skiller">Skill yazıları</a></p>
     </div>
-    <p class="lede soluk dar">Her kart tek bir şeyi gösterir: ne verirsin, ne alırsın. Komutu kopyala, depoya git.</p>
-    <Vitrin ogeler={vt} terminalVar />
+    <Vitrin ogeler={vt} terminalVar kisa />
   </section>
 
   <Ajans />
@@ -74,27 +72,22 @@ const sayaclar = [
   <section class="bolum" aria-labelledby="altyapi-baslik">
     <div class="bolum-bas">
       <h2 id="altyapi-baslik">Kendi altyapılarım</h2>
-      <p>Açık kaynak, <a href={SITE.github} rel="me noopener">GitHub'da</a></p>
+      <p><a href={SITE.github} rel="me noopener">GitHub</a></p>
     </div>
     <ul class="projeler">
       {ay.map((r) => (
         <li class="ac">
           <a class="proje egim" href={`/altyapilar/${r.slug}`} data-egim>
             <span class="proje-yuva">
-              {r.onizleme ? (
-                <img src={r.onizleme.src} alt={r.onizleme.alt} loading="lazy" decoding="async" />
-              ) : (
-                <>
-                  {(r.kurulum?.[0]?.komut ?? '').split('\n').slice(0, 3).map((s) => <span class="py-satir">{s}</span>)}
-                </>
-              )}
+              {r.onizleme
+                ? <img src={r.onizleme.src} alt={r.onizleme.alt} loading="lazy" decoding="async" />
+                : (r.teknoloji ?? []).slice(0, 3).map((t, i) => <span class="py-tek" style={`--i:${i}`}>{t}</span>)}
             </span>
             <span class="proje-bas">
               <span class="proje-ad">{r.baslik}</span>
               <span class="proje-lisans">{r.lisans}{(r.yildiz ?? 0) > 0 && `, ${r.yildiz} yıldız`}</span>
             </span>
             <span class="proje-ozet">{r.ozet}</span>
-            <span class="proje-alt">{(r.teknoloji ?? []).slice(0, 3).map((t) => <span class="proje-tek">{t}</span>)}<span class="proje-git">Kurulumu gör</span></span>
           </a>
         </li>
       ))}
@@ -103,33 +96,27 @@ const sayaclar = [
 
   <section class="bolum" aria-labelledby="yazi-baslik">
     <div class="bolum-bas">
-      <h2 id="yazi-baslik">Son yazılar</h2>
-      <p><a class="tur-skill" href="/skiller">Skiller</a> ve <a class="tur-site" href="/siteler">siteler</a></p>
+      <h2 id="yazi-baslik">Ücretsiz siteler</h2>
+      <p><a class="tur-site" href="/siteler">Hepsi</a>, <a href="/araclar">dizin</a></p>
     </div>
     <ul class="satirlar">
-      {yz.map((y) => {
-        const kel = y.kelime ?? kelimeYazi.get(y.yol);
-        return (
-          <li class="satir">
-            <a class="satir-link" href={y.yol}>
-              <span class="satir-ad">{y.baslik}</span>
-              <span class="satir-ozet">{y.ozet}</span>
-              <span class="satir-yan"><span class={`tur tur-${y.tur}`}>{y.tur}</span>{kel && <span class="k">/{kel}</span>}</span>
-            </a>
-          </li>
-        );
-      })}
+      {yz.map((y) => (
+        <li class="satir">
+          <a class="satir-link" href={y.yol}>
+            <span class="satir-ad">{y.baslik}</span>
+            <span class="satir-yan"><span class={`tur tur-${y.tur}`}>{y.tur}</span></span>
+          </a>
+        </li>
+      ))}
     </ul>
-    <p class="devam"><a href="/araclar">Tüm araçlar ve yazılar dizinde</a></p>
   </section>
 
   <section class="bolum" aria-labelledby="paket-baslik">
     <div class="paket-kutu ac">
       <div>
         <h2 id="paket-baslik">Ücretsiz skill paketi</h2>
-        <p class="durum-satir">durum: hazırlanıyor</p>
-        <p>Kendi kullandığım skill’lerden bir paket hazırlıyorum. Dosya henüz yok; hazır olunca indirme sayfasında açılır. Kayıt ya da e-posta istemez.</p>
-        <a class="dugme dugme-ikinci" href="/paket">Paket sayfasına bak</a>
+        <p>Hazırlanıyor. Dosya çıkınca kayıt istemeden buradan iner.</p>
+        <a class="dugme dugme-ikinci" href="/paket">Paket sayfası</a>
       </div>
       <img src={AVATAR.dusunceli.kucuk} width="256" height="256" alt={AVATAR.dusunceli.alt} loading="lazy" decoding="async" />
     </div>

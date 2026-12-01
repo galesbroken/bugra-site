@@ -5,6 +5,7 @@
 import { kelimeler, altyapilar, vitrin, sayilar } from '../lib/veri';
 import { getCollection } from 'astro:content';
 import { SITE, AVATAR, HESAPLAR } from '../site';
+import { ODEV } from '../data/odev';
 
 const vt = await vitrin();
 const kl = kelimeler();
@@ -18,16 +19,16 @@ const veri = {
   altyapilar: ay.map((r) => ({ id: r.slug, ad: r.baslik, ozet: r.ozet, yol: `/altyapilar/${r.slug}`, github: r.github })),
   siteler,
   sayilar: say,
+  odev: ODEV.map((a) => ({ adim: a.adim, ad: a.ad, link: a.link })),
   kisi: { ad: SITE.kisi, hesap: '@bugralogs', hesaplar: HESAPLAR.map((h) => ({ ad: h.ad, url: h.url })) },
   avatar: Object.fromEntries(Object.entries(AVATAR).filter(([k]) => k !== 'profil').map(([k, v]) => [k, (v as { kucuk: string }).kucuk])),
 };
 const ilk = vt[0];
-const cipler = ['help', 'skill list', ...(ilk ? [`demo ${ilk.id}`] : []), 'kelime', 'ajans', 'whoami', 'clear'];
+const cipler = ['help', 'skill list', ...(ilk ? [`demo ${ilk.id}`] : []), 'odev', 'ajans', 'whoami'];
 const acilis = [
-  { m: `${say.kelime} DM kelimesi yüklendi`, s: 'ts-tamam' },
-  { m: `${say.skill} skill, ${say.site} site yazısı`, s: 'ts-tamam' },
+  { m: `${say.kelime} DM kelimesi, ${say.skill + say.site} yazı`, s: 'ts-tamam' },
   { m: `${say.proje} açık kaynak proje`, s: 'ts-tamam' },
-  { m: 'hazır. bir komut yaz ya da aşağıdakilerden birine dokun: help', s: 'ts-soluk' },
+  { m: 'hazır. komut yaz ya da bir çipe dokun', s: 'ts-soluk' },
 ];
 ---
 <div class="term" id="terminal" data-term>
@@ -41,11 +42,10 @@ const acilis = [
     </div>
     <div class="term-asagi" aria-hidden="true">devamı aşağıda</div>
     <form class="term-girdi" id="term-form" autocomplete="off">
-      <label class="term-istem" for="term-komut"><span class="gizli">Terminal komutu</span><span aria-hidden="true">&gt;_</span></label>
-      <input id="term-komut" name="komut" type="text" inputmode="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" placeholder="help" aria-describedby="term-ipucu" />
+      <label class="term-istem" for="term-komut"><span aria-hidden="true">&gt;_</span></label>
+      <input id="term-komut" aria-label="Terminal komutu" name="komut" type="text" inputmode="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" placeholder="help" title="Tab tamamlar, yukarı ve aşağı ok geçmişte gezer" />
       <button class="term-calistir" type="submit">Çalıştır</button>
     </form>
-    <p class="gizli" id="term-ipucu">Tab tuşu komutu tamamlar. Yukarı ve aşağı ok komut geçmişinde gezer.</p>
     <ul class="term-cipler" aria-label="Hazır komutlar">
       {cipler.map((c) => <li><button type="button" data-komut={c}>{c}</button></li>)}
     </ul>
@@ -53,6 +53,3 @@ const acilis = [
   <script type="application/json" id="term-veri" set:html={JSON.stringify(veri).replace(/</g, '\\u003c')} />
 </div>
 
-<script>
-  import '../scripts/terminal.ts';
-</script>

@@ -13,7 +13,7 @@ import { readFile } from 'node:fs/promises';
 const csv = await readFile(new URL('../src/data/kelimeler.csv', import.meta.url), 'utf8');
 const kelimeler = csv.replace(/^\uFEFF/, '').split(/\r?\n/).slice(1)
   .map((s) => s.split(',')[0].trim()).filter((k) => /^[a-z0-9-]+$/.test(k));
-const yollar = [...new Set(['araclar', 'skiller', 'siteler', 'altyapilar', 'hakkimda', 'iletisim', 'gizlilik', 'demo', 'paket', ...kelimeler])];
+const yollar = [...new Set(['araclar', 'skiller', 'siteler', 'altyapilar', 'hakkimda', 'iletisim', 'gizlilik', 'demo', 'paket', 'odev', ...kelimeler])];
 
 const satirlar = yollar.map((y) => `  "~*^/${y}/?$" /${y};`).join('\n');
 

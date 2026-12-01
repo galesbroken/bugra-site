@@ -2,6 +2,7 @@
 // b: başlık, o: özet, u: adres, t: tür, a: ek arama metni (görünmez)
 import type { APIRoute } from 'astro';
 import { kelimeler, altyapilar, yazilar } from '../lib/veri';
+import { ODEV } from '../data/odev';
 
 export const GET: APIRoute = async () => {
   const yz = await yazilar();
@@ -11,6 +12,7 @@ export const GET: APIRoute = async () => {
     { b: 'Skill vitrini', o: 'Girdi ve çıktısıyla skill ve araç kartları', u: '/#vitrin', t: 'bölüm' },
     { b: 'Skill terminali', o: 'Komut yazarak sitede gez', u: '/#terminal', t: 'bölüm' },
     { b: 'Ajans diyagramı', o: 'Bir ajansı 12 Claude oturumuyla yönetmek', u: '/#ajans', t: 'bölüm', a: 'oturum müdür alt ajan' },
+    { b: 'Son gece kiti', o: 'Sunum ve rapor için dört ücretsiz site', u: '/odev', t: 'sayfa', a: `ödev odev sunum rapor ${ODEV.map((a) => `${a.ad} ${a.eskiAd ?? ''}`).join(' ')}` },
     { b: 'Skiller', o: 'Claude skill yazıları, kurulumuyla', u: '/skiller', t: 'sayfa' },
     { b: 'Siteler', o: 'Kurulum gerektirmeyen ücretsiz siteler', u: '/siteler', t: 'sayfa' },
     { b: 'Altyapılar', o: 'Açık kaynak projelerim', u: '/altyapilar', t: 'sayfa', a: 'repo github' },

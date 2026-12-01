@@ -1,6 +1,6 @@
-// Ajans diyagramı: adım durumu vanilla (GSAP yüklenmese de çalışır); çizgi çizimi ve mesaj paketi GSAP ile.
+// Ajans diyagramı: adım durumu ve günlük vanilla (GSAP yüklenmese de çalışır); çizgi çizimi ve mesaj paketi GSAP ile.
 
-type Adim = { aktif: string[]; iz: string[]; rapor: boolean; poz: string; mesaj: string };
+type Adim = { aktif: string[]; iz: string[]; rapor: boolean; poz: string; mesaj: string; gunluk: [string, string, string][] };
 
 const kok = document.querySelector<HTMLElement>('[data-ajans]');
 if (kok) {
@@ -13,17 +13,22 @@ if (kok) {
   const paket = kok.querySelector<SVGRectElement>('[data-ajans-paket]');
   const avatar = kok.querySelector<HTMLImageElement>('[data-ajans-avatar]');
   const pano = kok.querySelector<HTMLElement>('[data-ajans-mesaj]');
+  const gunluk = kok.querySelector<HTMLOListElement>('[data-ajans-gunluk]');
+  const baslik = kok.querySelector<HTMLElement>('[data-ajans-baslik]');
   const oynatDugme = kok.querySelector<HTMLButtonElement>('[data-ajans-oynat]');
   const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ADIM_MS = 5200; // mesajı okuyup paketi izlemeye yetecek süre
+  const GUNLUK_EN_COK = 7;
 
   let gsapMod: typeof import('gsap') | null = null;
   let zaman: gsap.core.Timeline | null = null;
   let cizim: gsap.core.Tween | null = null;
   let goruldu = false;
   let otomatik: number | undefined;
+  let gunlukSayac: number[] = [];
   let oynuyor = false;
   let simdiki = 0;
+  let satirNo = 0;
   let dokunuldu = false; // ziyaretçi adım seçtiyse otomatik oynatma kendiliğinden başlamaz
 
   function oynatDurumu(acik: boolean) {
@@ -32,13 +37,38 @@ if (kok) {
     if (oynatDugme) oynatDugme.textContent = acik ? 'Duraklat' : simdiki >= adimlar.length - 1 ? 'Baştan oynat' : 'Devam et';
   }
 
-  function durum(i: number) {
+  // Günlük: adımın satırları aralıklı düşer; liste en çok GUNLUK_EN_COK satır tutar
+  function gunlukYaz(a: Adim, temizle: boolean) {
+    if (!gunluk) return;
+    for (const t of gunlukSayac) clearTimeout(t);
+    gunlukSayac = [];
+    if (temizle) { gunluk.replaceChildren(); satirNo = 0; }
+    a.gunluk.forEach(([kim, kime, ne], n) => {
+      const ekle = () => {
+        const li = document.createElement('li');
+        if (a.rapor) li.className = 'donus';
+        const no = document.createElement('span'); no.className = 'g-no'; no.textContent = String(++satirNo).padStart(2, '0');
+        const k = document.createElement('span'); k.className = 'g-kim'; k.textContent = kime ? `${kim} > ${kime}` : kim;
+        const m = document.createElement('span'); m.className = 'g-ne'; m.textContent = ne;
+        li.append(no, k, m);
+        gunluk.append(li);
+        while (gunluk.children.length > GUNLUK_EN_COK) gunluk.firstElementChild?.remove();
+      };
+      if (sakin || n === 0) ekle(); else gunlukSayac.push(window.setTimeout(ekle, n * 1300));
+    });
+  }
+
+  function durum(i: number, ilk = false) {
     const a = adimlar[i];
     if (!a) return;
+    const bastan = i <= simdiki;
     simdiki = i;
     liler.forEach((li, n) => {
       li.classList.remove('aktif');
-      if (n === i) { void li.offsetWidth; li.classList.add('aktif'); } // ilerleme çubuğu baştan başlasın
+      if (n === i) {
+        if (!ilk) void li.offsetWidth; // ilerleme çizgisi baştan başlasın (ilk yüklemede zorlanmış yerleşim yok)
+        li.classList.add('aktif');
+      }
     });
     dugmeler.forEach((d, n) => d.setAttribute('aria-pressed', String(n === i)));
     for (const g of dugumler) {
@@ -47,6 +77,8 @@ if (kok) {
       g.classList.toggle('rapor', on && a.rapor);
     }
     if (pano) { pano.textContent = a.mesaj; pano.classList.toggle('rapor', a.rapor); }
+    if (baslik) baslik.textContent = `${i + 1}. ${liler[i]?.querySelector('.aj-bas')?.textContent ?? ''}`;
+    gunlukYaz(a, bastan || ilk);
     if (avatar && pozlar[a.poz] && !avatar.src.endsWith(pozlar[a.poz])) avatar.src = pozlar[a.poz];
   }
 
@@ -72,6 +104,9 @@ if (kok) {
         .to(paket, { motionPath: { path: y, align: y, alignOrigin: [0.5, 0.5] }, duration: sure }, '<');
     }
     zaman.to(paket, { autoAlpha: 0, scale: 2, duration: 0.3, transformOrigin: '50% 50%' });
+    // Hedef düğüm paketi alınca kısa bir nabız atar
+    const hedef = kok!.querySelector(`.dg-dugum[data-d="${a.aktif[a.aktif.length - 1]}"] .dg-kutu`);
+    if (hedef) zaman.fromTo(hedef, { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, transformOrigin: '50% 50%' }, '<');
   }
 
   function git(i: number) { durum(i); hareket(i); }
@@ -109,7 +144,7 @@ if (kok) {
     else oynat(simdiki >= adimlar.length - 1 ? 0 : simdiki + 1);
   });
 
-  durum(0);
+  durum(0, true);
   if (oynatDugme) oynatDugme.textContent = 'Oynat';
 
   // Bölüm ekrana yaklaşınca GSAP'i yükle; görününce bir kez baştan oynat.
