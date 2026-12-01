@@ -406,7 +406,7 @@ if (kok && cikti && form && girdi && hamVeri) {
       await bekle(350);
       girdi.placeholder = 'help';
       if (!dokunuldu) void calistir(komut);
-    }, 3200);
+    }, 2000);
   }
 
   // Sayfanın başka yerinden komut çalıştırma (ör. vitrin kartındaki "terminalde aç")

@@ -10,7 +10,7 @@ export type OdevArac = {
 export const ODEV: OdevArac[] = [
   {
     id: 'gemini-notebook',
-    rozetler: ['Gmail ile ücretsiz','100 not defteri','defter başına 50 kaynak'],
+    rozetler: ['Gmail ile ücretsiz','100 not defteri','Defter başına 50 kaynak'],
     adim: 'Anla',
     ad: 'Gemini Notebook',
     eskiAd: 'NotebookLM',
@@ -23,7 +23,7 @@ export const ODEV: OdevArac[] = [
   },
   {
     id: 'google-akademik',
-    rozetler: ['ücretsiz arama','hazır atıf biçimleri'],
+    rozetler: ['Ücretsiz arama','Hazır atıf biçimleri'],
     adim: 'Kaynak bul',
     ad: 'Google Akademik',
     neYapar: 'Makale, tez ve kitap arar. Sonucun altındaki “Alıntı yap” bağlantısı kaynağı APA gibi biçimlerde hazır verir.',
@@ -35,19 +35,19 @@ export const ODEV: OdevArac[] = [
   },
   {
     id: 'gamma',
-    rozetler: ['400 kredi','komut başına 10 slayt','kredi kartı istemez'],
+    rozetler: ['400 kredi','Komut başına 10 slayt','Kredi kartı istemez'],
     adim: 'Sunumu çıkar',
     ad: 'Gamma',
     neYapar: 'Yapıştırdığın özeti ya da yüklediğin PDF’i slaytlara çevirir.',
     neZaman: 'İçerik hazır, tasarıma ayıracak vaktin yokken.',
-    ucretsiz: 'Ücretsiz planda kayıt olurken 400 kredi, komut başına en çok 10 slayt, PDF ve PPTX içe aktarma, PDF, PPTX, PNG ve Google Slaytlar olarak dışa aktarma var; kredi kartı istemiyor. Gamma markasını kaldırmak ücretli planda.',
+    ucretsiz: 'Ücretsiz planda PDF ve PPTX içe aktarılır; sunum PDF, PPTX, PNG ya da Google Slaytlar olarak dışa aktarılır. Gamma markasını kaldırmak ücretli planda.',
     kaynak: { ad: 'Gamma fiyat sayfası', url: 'https://gamma.app/pricing' },
     link: 'https://gamma.app/',
     linkAd: 'Gamma’yı aç',
   },
   {
     id: 'zotero',
-    rozetler: ['ücretsiz','açık kaynak','300 MB eşitleme'],
+    rozetler: ['Ücretsiz','Açık kaynak','300 MB eşitleme'],
     adim: 'Kaynakçayı düzelt',
     ad: 'Zotero',
     neYapar: 'Kaynaklarını toplar, düzenler ve kaynakçayı seçtiğin atıf biçiminde üretir.',

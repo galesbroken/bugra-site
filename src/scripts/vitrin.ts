@@ -26,16 +26,26 @@ if (kok) {
     const onceSuzuldu = liste?.classList.contains('suzuldu');
     liste?.classList.toggle('suzuldu', gorunen !== kartlar.length);
     liste?.classList.toggle('geri', !!onceSuzuldu && gorunen === kartlar.length);
-    oynatGorunenler?.();
   }
   for (const d of dugmeler) {
     d.addEventListener('click', () => {
       suz = d.dataset.suz ?? '';
       for (const x of dugmeler) x.setAttribute('aria-pressed', String(x.dataset.suz === suz));
-      uygula();
+      gecisle(uygula);
     });
   }
-  kutu?.addEventListener('input', uygula);
+  kutu?.addEventListener('input', () => gecisle(uygula));
+
+  // Süzgeçte kartlar zıplamasın: her karta geçici bir view-transition adı verilir, tarayıcı eski ve yeni yeri arasında kaydırır.
+  // Desteklenmiyorsa ya da hareket azaltılmışsa değişiklik doğrudan uygulanır.
+  function gecisle(degistir: () => void) {
+    const baslat = (document as Document & { startViewTransition?: (f: () => void) => { finished: Promise<void> } }).startViewTransition;
+    if (!baslat || sakin) { degistir(); return; }
+    kartlar.forEach((li, i) => { li.style.viewTransitionName = `vk-${i}`; });
+    document.documentElement.classList.add('vt-ic');
+    const temizle = () => { kartlar.forEach((li) => { li.style.viewTransitionName = ''; }); document.documentElement.classList.remove('vt-ic'); };
+    try { baslat.call(document, degistir).finished.then(temizle, temizle); } catch { temizle(); degistir(); }
+  }
 
   // "Terminalde aç": terminal bu sayfadaysa komutu oraya gönderir
   kok.addEventListener('click', (e) => {

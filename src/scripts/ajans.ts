@@ -17,7 +17,7 @@ if (kok) {
   const baslik = kok.querySelector<HTMLElement>('[data-ajans-baslik]');
   const oynatDugme = kok.querySelector<HTMLButtonElement>('[data-ajans-oynat]');
   const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ADIM_MS = 5200; // mesajı okuyup paketi izlemeye yetecek süre
+  const ADIM_MS = 4400; // mesajı okuyup paketi izlemeye yetecek süre
   const GUNLUK_EN_COK = 9;
 
   let gsapMod: typeof import('gsap') | null = null;
@@ -57,6 +57,7 @@ if (kok) {
       gunluk.replaceChildren(); satirNo = 0;
       for (const onceki of adimlar.slice(0, i)) for (const [kim, kime, ne] of onceki.gunluk) satirEkle(kim, kime, ne, onceki.rapor);
     }
+    for (const eski of gunluk.children) eski.classList.add('eski'); // yalnız bu adımın satırları parlak kalır
     a.gunluk.forEach(([kim, kime, ne], n) => {
       const ekle = () => satirEkle(kim, kime, ne, a.rapor);
       if (sakin || n === 0) ekle(); else gunlukSayac.push(window.setTimeout(ekle, n * 1300));

@@ -187,7 +187,7 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
         el.replaceChildren(bas, kod);
         el.classList.remove('acik'); void el.offsetWidth; el.classList.add('acik');
         clearTimeout(tostSayac);
-        tostSayac = window.setTimeout(() => el?.classList.remove('acik'), 3200);
+        tostSayac = window.setTimeout(() => el?.classList.remove('acik'), 2200);
       }
 
       // Kopyala düğmeleri: JS yoksa düğme gizli kalır, komut yine seçilebilir.

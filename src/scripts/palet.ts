@@ -45,8 +45,8 @@ function ciz() {
   const q = kucuk(kutu.value.trim());
   const hepsi = dizin ?? [];
   gorunen = q
-    ? hepsi.map((k) => ({ k, p: puan(k, q) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p).map((x) => x.k).slice(0, 12)
-    : hepsi.filter((k) => k.t === 'sayfa' || k.t === 'bölüm').slice(0, 9);
+    ? hepsi.map((k) => ({ k, p: puan(k, q) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p).map((x) => x.k).slice(0, 6)
+    : hepsi.filter((k) => k.t === 'sayfa' || k.t === 'bölüm').slice(0, 6);
   secili = Math.min(secili, Math.max(0, gorunen.length - 1));
   liste.replaceChildren();
   if (!gorunen.length) {
