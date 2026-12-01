@@ -39,6 +39,7 @@ const acilis = [
       <p class="ts ts-komut ts-yaz"><span class="yazilan">bugralogs</span><span class="imlec" aria-hidden="true"></span></p>
       {acilis.map((a, i) => <p class={`ts ${a.s}`} style={`--i:${i}`}>{a.s === 'ts-tamam' ? `ok  ${a.m}` : a.m}</p>)}
     </div>
+    <div class="term-asagi" aria-hidden="true">devamı aşağıda</div>
     <form class="term-girdi" id="term-form" autocomplete="off">
       <label class="term-istem" for="term-komut"><span class="gizli">Terminal komutu</span><span aria-hidden="true">&gt;_</span></label>
       <input id="term-komut" name="komut" type="text" inputmode="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" placeholder="help" aria-describedby="term-ipucu" />

@@ -38,7 +38,7 @@ const hatlar = DUGUMLER.map((d, i) => {
   return `M${x(DUGUMLER[p].sev) + 12} ${cy(p) + KH / 2}V${cy(i)}H${x(d.sev)}`;
 }).filter(Boolean);
 
-const AA = { x: 236, w: gen('alt ajan') };
+const AA = { x: 196, w: gen('geçici alt ajan') };
 const b = yer.backend, m = yer.mudur, s = yer.sen, yz = yer.yazilim;
 const izler = [
   { k: 'i0', d: `M${s.x + 12} ${s.cy + KH / 2}V${m.cy}H${m.x}` },
@@ -92,7 +92,7 @@ const pozlar = Object.fromEntries([...new Set(ADIMLAR.map((a) => a.poz))].map((p
     <div class="aj-sol">
       <ol class="aj-adimlar">
         {ADIMLAR.map((a, i) => (
-          <li class={i === 0 ? 'aktif' : undefined} data-adim-li={i}>
+          <li class:list={[{ aktif: i === 0, donus: a.rapor }]} data-adim-li={i}>
             <button class="aj-adim-btn" type="button" data-adim={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Adım ${i + 1}: ${a.bas}`}>
               <span class="aj-no" aria-hidden="true">{i + 1}</span><span class="aj-bas">{a.bas}</span>
             </button>
@@ -124,8 +124,7 @@ const pozlar = Object.fromEntries([...new Set(ADIMLAR.map((a) => a.poz))].map((p
         ))}
         <g class="dg-dugum gecici" data-d="altajan">
           <rect class="dg-kutu" x={AA.x} y={b.cy - KH / 2} width={AA.w} height={KH} rx="6" />
-          <text class="dg-yazi" x={AA.x + 9} y={b.cy + 0.5}>alt ajan</text>
-          <text class="dg-not" x={AA.x + 2} y={b.cy - 21}>geçici oturum</text>
+          <text class="dg-yazi" x={AA.x + 9} y={b.cy + 0.5}>geçici alt ajan</text>
         </g>
         <rect class="dg-paket" data-ajans-paket x="-7" y="-7" width="14" height="14" rx="3" />
       </svg>

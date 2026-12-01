@@ -7,6 +7,15 @@ const { ogeler, terminalVar = false, baslik: Baslik = 'h3' } = Astro.props;
 const kategoriler = [...new Set(ogeler.map((o) => o.kategori))].sort((a, b) => a.localeCompare(b, 'tr'));
 const turSay = { skill: ogeler.filter((o) => o.tur === 'skill').length, arac: ogeler.filter((o) => o.tur === 'arac').length };
 const turAd = { skill: 'skill', arac: 'araç' } as const;
+// Uzun komutlar kelime ortasından değil @ / = işaretlerinden sonra kırılsın (wbr; kopyalanan metni değiştirmez)
+const parcala = (k: string) => {
+  const parcalar: string[] = [''];
+  for (let i = 0; i < k.length; i++) {
+    parcalar[parcalar.length - 1] += k[i];
+    if ('@/='.includes(k[i]) && /^[\w.-]{6}/.test(k.slice(i + 1))) parcalar.push('');
+  }
+  return parcalar;
+};
 ---
 <div data-vitrin>
   <div class="vitrin-arac" data-js>
@@ -31,6 +40,7 @@ const turAd = { skill: 'skill', arac: 'araç' } as const;
       <li class="ac" data-tur={o.tur} data-kat={o.kategori} data-arama={`${o.ad} ${o.ozet} ${o.kategori} ${o.kelime} ${o.girdi} ${o.cikti} ${turAd[o.tur]}`.toLocaleLowerCase('tr')}>
         <article class="vk egim" id={`v-${o.id}`} data-egim>
           <div class="akis" data-akis>
+            <span class="akis-isin" data-a="isin" aria-hidden="true"></span>
             <button class="akis-oynat" type="button" data-js data-akis-oynat aria-label={`${o.ad} akışını yeniden oynat`} title="Yeniden oynat">↻</button>
             <p class="akis-adim akis-girdi"><span class="akis-ad">girdi</span><span class="akis-deger" data-a="girdi">{o.girdi}</span></p>
             <svg class="akis-hat" data-a="hat" viewBox="0 0 16 26" aria-hidden="true"><path d="M8 1V24M3 18.5 8 24l5-5.5" pathLength="1" /></svg>
@@ -40,19 +50,19 @@ const turAd = { skill: 'skill', arac: 'araç' } as const;
           </div>
           <div class="vk-bas">
             <Baslik class="vk-ad"><a href={o.yol}>{o.ad}</a></Baslik>
-            <span class={`vk-tur tur-${o.tur}`}>{turAd[o.tur]}</span>
+            <span class="vk-yan">{o.kelime && <a class="k" href={`/${o.kelime}`} title="DM kelimesi">/{o.kelime}</a>}<span class={`vk-tur tur-${o.tur}`}>{turAd[o.tur]}</span></span>
           </div>
           <p class="vk-ozet">{o.ozet}</p>
+          {!o.komut && <p class="vk-not">Tek satırlık kurulum yok; adımlar deponun README dosyasında.</p>}
           {o.komut && (
             <div class="vk-komut">
               <div class="vk-komut-bas"><span>kurulum</span><button class="kopyala" type="button" data-hedef={`vk-komut-${o.id}`} hidden>Kopyala</button></div>
-              <pre id={`vk-komut-${o.id}`}><code>{o.komut}</code></pre>
+              <pre id={`vk-komut-${o.id}`}><code>{parcala(o.komut).map((p, i) => i ? <><wbr />{p}</> : p)}</code></pre>
             </div>
           )}
           <p class="vk-alt">
             <a class="vk-git" href={o.repo} rel="noopener">{o.tur === 'skill' ? 'Skill’e git (GitHub)' : 'GitHub’da aç'}</a>
             {terminalVar && <button class="vk-term" type="button" data-js data-term-komut={`skill info ${o.id}`}>Terminalde aç</button>}
-            {o.kelime && <span class="k">/{o.kelime}</span>}
           </p>
         </article>
       </li>

@@ -315,6 +315,12 @@ if (kok && cikti && form && girdi && hamVeri) {
     }
   }
 
+  // Çıktının devamı aşağıdaysa ipucu göster
+  const govde = cikti.parentElement;
+  const asagiBak = () => govde?.classList.toggle('asagi-var', cikti.scrollTop + cikti.clientHeight < cikti.scrollHeight - 6);
+  cikti.addEventListener('scroll', asagiBak, { passive: true });
+  new MutationObserver(() => requestAnimationFrame(asagiBak)).observe(cikti, { childList: true, subtree: true });
+
   // --- Tab tamamlama ---
   function adaylar(deger: string): string[] {
     const parca = deger.replace(/^\s+/, '').split(/\s+/);

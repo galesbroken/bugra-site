@@ -19,7 +19,10 @@ if (kok) {
       if (!li.hidden) gorunen++;
     }
     if (bos) bos.textContent = gorunen ? (gorunen === kartlar.length ? `${gorunen} kayıt` : `${kartlar.length} kayıttan ${gorunen} tanesi gösteriliyor`) : 'Bu süzgeçle eşleşen kayıt yok. Aramayı kısalt ya da "Hepsi"ne dön.';
-    kok!.querySelector('.vitrin')?.classList.toggle('suzuldu', gorunen !== kartlar.length);
+    const liste = kok!.querySelector('.vitrin');
+    const onceSuzuldu = liste?.classList.contains('suzuldu');
+    liste?.classList.toggle('suzuldu', gorunen !== kartlar.length);
+    liste?.classList.toggle('geri', !!onceSuzuldu && gorunen === kartlar.length);
   }
   function sec(yeni: string) {
     suz = yeni;
@@ -29,10 +32,7 @@ if (kok) {
   for (const d of dugmeler) {
     d.addEventListener('click', () => {
       const yeni = d.dataset.suz ?? '';
-      // Sayfa geçişi API'si varsa kartlar yer değiştirirken yumuşak geçsin
-      const vt = (document as Document & { startViewTransition?: (f: () => void) => unknown }).startViewTransition;
-      if (vt && !matchMedia('(prefers-reduced-motion: reduce)').matches) vt.call(document, () => sec(yeni));
-      else sec(yeni);
+      sec(yeni);
     });
   }
   kutu?.addEventListener('input', uygula);
@@ -65,8 +65,12 @@ if (kok) {
       const hatlar = akis.querySelectorAll('[data-a="hat"] path');
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
       // Metin hiçbir an kaybolmaz: adımlar soluk bekler, sırası gelen parlar; oklar çizilir
-      const SOLUK = 0.45;
-      tl.set([islem, cikti], { opacity: SOLUK }, 0)
+      const SOLUK = 0.6;
+      const isin = akis.querySelector('[data-a="isin"]');
+      const yol = () => Math.max(0, akis.clientHeight - 44);
+      tl.fromTo(isin, { y: 0, opacity: 0 }, { y: yol, opacity: 1, duration: 1.9, ease: 'none', immediateRender: false }, 0)
+        .to(isin, { opacity: 0, duration: 0.3 }, 1.9)
+        .set([islem, cikti], { opacity: SOLUK }, 0)
         .set(hatlar, { strokeDasharray: 1, strokeDashoffset: 1 }, 0)
         .fromTo(girdi, { opacity: SOLUK, x: -6 }, { opacity: 1, x: 0, duration: 0.35, immediateRender: false }, 0)
         .to(hatlar[0], { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' })
