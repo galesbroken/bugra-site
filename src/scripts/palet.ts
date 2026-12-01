@@ -66,7 +66,11 @@ function ciz() {
     const a = document.createElement('a');
     a.href = k.u; a.tabIndex = -1;
     const ad = document.createElement('span'); ad.className = 'p-ad'; vurgula(ad, k.b, q);
-    const oz = document.createElement('span'); oz.className = 'p-oz'; vurgula(oz, k.o, q);
+    const oz = document.createElement('span'); oz.className = 'p-oz';
+    // Eşleşme yalnız görünmeyen ek metindeyse (ör. araç adı, özet) o parçayı göster: neden çıktığı belli olsun
+    const gizliEslesme = q && !kucuk(k.b).includes(q) && !kucuk(k.o).includes(q) && k.a && kucuk(k.a).includes(q);
+    if (gizliEslesme) { const i = kucuk(k.a!).indexOf(q); const bas = Math.max(0, i - 28); vurgula(oz, (bas ? '…' : '') + k.a!.slice(bas, i + q.length + 44), q); }
+    else vurgula(oz, k.o, q);
     const tur = document.createElement('span'); tur.className = 'p-tur'; tur.textContent = k.t;
     a.append(ad, oz, tur);
     li.append(a);

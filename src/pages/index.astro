@@ -86,7 +86,6 @@ const sayaclar = [
               ) : (
                 <>
                   {(r.kurulum?.[0]?.komut ?? '').split('\n').slice(0, 3).map((s) => <span class="py-satir">{s}</span>)}
-                  <span class="py-not">ekran kaydı eklenecek</span>
                 </>
               )}
             </span>
@@ -95,7 +94,7 @@ const sayaclar = [
               <span class="proje-lisans">{r.lisans}{(r.yildiz ?? 0) > 0 && `, ${r.yildiz} yıldız`}</span>
             </span>
             <span class="proje-ozet">{r.ozet}</span>
-            <span class="proje-alt">{(r.teknoloji ?? []).slice(0, 3).map((t) => <span class="proje-tek">{t}</span>)}</span>
+            <span class="proje-alt">{(r.teknoloji ?? []).slice(0, 3).map((t) => <span class="proje-tek">{t}</span>)}<span class="proje-git">Kurulumu gör</span></span>
           </a>
         </li>
       ))}

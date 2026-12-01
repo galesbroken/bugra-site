@@ -18,7 +18,8 @@ if (kok) {
       li.hidden = !(turUy && araUy);
       if (!li.hidden) gorunen++;
     }
-    if (bos) bos.textContent = gorunen ? '' : 'Bu süzgeçle eşleşen kayıt yok. Aramayı kısalt ya da "Hepsi"ne dön.';
+    if (bos) bos.textContent = gorunen ? (gorunen === kartlar.length ? `${gorunen} kayıt` : `${kartlar.length} kayıttan ${gorunen} tanesi gösteriliyor`) : 'Bu süzgeçle eşleşen kayıt yok. Aramayı kısalt ya da "Hepsi"ne dön.';
+    kok!.querySelector('.vitrin')?.classList.toggle('suzuldu', gorunen !== kartlar.length);
   }
   function sec(yeni: string) {
     suz = yeni;
@@ -63,12 +64,16 @@ if (kok) {
       const cikti = akis.querySelector('[data-a="cikti"]');
       const hatlar = akis.querySelectorAll('[data-a="hat"] path');
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-      tl.fromTo(girdi, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.7, ease: 'steps(18)', immediateRender: false })
-        .fromTo(hatlar[0], { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, immediateRender: false })
-        .fromTo(islem, { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.25, immediateRender: false })
-        .to(islem, { scale: 1.06, duration: 0.16, yoyo: true, repeat: 3, ease: 'sine.inOut' })
-        .fromTo(hatlar[1], { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, immediateRender: false })
-        .fromTo(cikti, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, immediateRender: false });
+      // Metin hiçbir an kaybolmaz: adımlar soluk bekler, sırası gelen parlar; oklar çizilir
+      const SOLUK = 0.45;
+      tl.set([islem, cikti], { opacity: SOLUK }, 0)
+        .set(hatlar, { strokeDasharray: 1, strokeDashoffset: 1 }, 0)
+        .fromTo(girdi, { opacity: SOLUK, x: -6 }, { opacity: 1, x: 0, duration: 0.35, immediateRender: false }, 0)
+        .to(hatlar[0], { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' })
+        .to(islem, { opacity: 1, duration: 0.2 })
+        .fromTo(islem, { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false })
+        .to(hatlar[1], { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' })
+        .fromTo(cikti, { x: -6 }, { opacity: 1, x: 0, duration: 0.35, immediateRender: false });
       zamanlar.set(akis, tl);
       return tl;
     }

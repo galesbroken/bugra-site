@@ -46,9 +46,9 @@ if (kok && cikti && form && girdi && hamVeri) {
     p.textContent = metin;
     return ekle(p);
   }
-  function ikili(sol: string, sag: string) {
+  function ikili(sol: string, sag: string, dar = false) {
     const p = document.createElement('p');
-    p.className = 'ts ts-ikili';
+    p.className = dar ? 'ts ts-ikili dar' : 'ts ts-ikili';
     const a = document.createElement('span'); a.textContent = sol;
     const b = document.createElement('span'); b.textContent = sag;
     p.append(a, b);
@@ -57,6 +57,7 @@ if (kok && cikti && form && girdi && hamVeri) {
   function dugme(etiket: string, komut: string) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'ts-btn'; b.textContent = etiket; b.dataset.komut = komut;
+    if (etiket === komut) b.classList.add('ts-cip');
     return b;
   }
   function baglanti(etiket: string, url: string) {
@@ -173,18 +174,18 @@ if (kok && cikti && form && girdi && hamVeri) {
     } },
     say: { ac: 'sitedeki sayılar', calis: () => {
       const s = veri.sayilar;
-      ikili(String(s.kelime), 'DM kelimesi');
-      ikili(String(s.skill), 'skill yazısı');
-      ikili(String(s.site), 'site yazısı');
-      ikili(String(s.proje), 'açık kaynak proje');
-      ikili(String(s.teknoloji), 'projelerde kullanılan teknoloji');
-      if (s.yildiz > 0) ikili(String(s.yildiz), 'GitHub yıldızı');
+      ikili(String(s.kelime), 'DM kelimesi', true);
+      ikili(String(s.skill), 'skill yazısı', true);
+      ikili(String(s.site), 'site yazısı', true);
+      ikili(String(s.proje), 'açık kaynak proje', true);
+      ikili(String(s.teknoloji), 'projelerde kullanılan teknoloji', true);
+      if (s.yildiz > 0) ikili(String(s.yildiz), 'GitHub yıldızı', true);
       satir('Hepsi içerik dosyalarından sayılır.', 'ts-soluk');
     } },
     whoami: { ac: 'kim kimdir', calis: () => {
-      ikili('sen', 'ziyaretçi. Bu terminal yalnız tarayıcında çalışır, yazdıkların kaydedilmez.');
-      ikili('ben', `${veri.kisi.ad}, full-stack geliştirici. ${veri.kisi.hesap}`);
-      dugmeSatiri(veri.kisi.hesaplar.flatMap((h, i) => [i ? '   ' : '', baglanti(h.ad, h.url)]));
+      ikili('sen', 'ziyaretçi. Bu terminal yalnız tarayıcında çalışır, yazdıkların kaydedilmez.', true);
+      ikili('ben', `${veri.kisi.ad}, full-stack geliştirici. ${veri.kisi.hesap}`, true);
+      dugmeSatiri(veri.kisi.hesaplar.map((h) => baglanti(h.ad, h.url)), 'ts-eylem');
       poz('selam');
     } },
     ara: { ac: 'sitede arar', calis: (arg) => {
@@ -258,10 +259,10 @@ if (kok && cikti && form && girdi && hamVeri) {
     }
     sira = 0;
     satir(`çıktı  ${o.cikti}`, 'ts-tamam');
-    const son: (HTMLElement | string)[] = [];
-    if (o.komut) son.push(dugme('kur', `kur ${o.id}`), '   ');
+    const son: HTMLElement[] = [];
+    if (o.komut) son.push(dugme('kur (kopyala)', `kur ${o.id}`));
     son.push(baglanti('sayfasını aç', o.yol));
-    dugmeSatiri(son);
+    dugmeSatiri(son, 'ts-eylem');
     poz('basparmak');
   }
 

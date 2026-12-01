@@ -25,6 +25,7 @@ const turAd = { skill: 'skill', arac: 'araç' } as const;
       {kategoriler.map((k) => <li><button type="button" data-suz={`kat:${k}`} aria-pressed="false">{k}</button></li>)}
     </ul>
   </div>
+  <p class="vitrin-bos" data-vitrin-bos aria-live="polite">{ogeler.length} kayıt</p>
   <ul class="vitrin">
     {ogeler.map((o) => (
       <li class="ac" data-tur={o.tur} data-kat={o.kategori} data-arama={`${o.ad} ${o.ozet} ${o.kategori} ${o.kelime} ${o.girdi} ${o.cikti} ${turAd[o.tur]}`.toLocaleLowerCase('tr')}>
@@ -32,9 +33,9 @@ const turAd = { skill: 'skill', arac: 'araç' } as const;
           <div class="akis" data-akis>
             <button class="akis-oynat" type="button" data-js data-akis-oynat aria-label={`${o.ad} akışını yeniden oynat`} title="Yeniden oynat">↻</button>
             <p class="akis-adim akis-girdi"><span class="akis-ad">girdi</span><span class="akis-deger" data-a="girdi">{o.girdi}</span></p>
-            <svg class="akis-hat" data-a="hat" viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1V17M2.5 13 7 18l4.5-5" pathLength="1" /></svg>
+            <svg class="akis-hat" data-a="hat" viewBox="0 0 16 26" aria-hidden="true"><path d="M8 1V24M3 18.5 8 24l5-5.5" pathLength="1" /></svg>
             <p class="akis-adim akis-islem"><span class="akis-ad">{turAd[o.tur]}</span><span class="akis-deger" data-a="islem">{o.islem}</span></p>
-            <svg class="akis-hat" data-a="hat" viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1V17M2.5 13 7 18l4.5-5" pathLength="1" /></svg>
+            <svg class="akis-hat" data-a="hat" viewBox="0 0 16 26" aria-hidden="true"><path d="M8 1V24M3 18.5 8 24l5-5.5" pathLength="1" /></svg>
             <p class="akis-adim akis-cikti"><span class="akis-ad">çıktı</span><span class="akis-deger" data-a="cikti">{o.cikti}</span></p>
           </div>
           <div class="vk-bas">
@@ -44,8 +45,8 @@ const turAd = { skill: 'skill', arac: 'araç' } as const;
           <p class="vk-ozet">{o.ozet}</p>
           {o.komut && (
             <div class="vk-komut">
-              <pre id={`vk-komut-${o.id}`} tabindex="0" aria-label={`${o.ad} kurulum komutu`}><code>{o.komut}</code></pre>
-              <button class="kopyala" type="button" data-hedef={`vk-komut-${o.id}`} hidden>Kopyala</button>
+              <div class="vk-komut-bas"><span>kurulum</span><button class="kopyala" type="button" data-hedef={`vk-komut-${o.id}`} hidden>Kopyala</button></div>
+              <pre id={`vk-komut-${o.id}`}><code>{o.komut}</code></pre>
             </div>
           )}
           <p class="vk-alt">
@@ -57,7 +58,6 @@ const turAd = { skill: 'skill', arac: 'araç' } as const;
       </li>
     ))}
   </ul>
-  <p class="vitrin-bos" data-vitrin-bos aria-live="polite"></p>
 </div>
 
 <script>

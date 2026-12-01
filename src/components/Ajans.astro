@@ -24,11 +24,11 @@ const DUGUMLER: Dugum[] = [
 const oturumSayisi = DUGUMLER.filter((d) => d.oturum).length;
 
 // Yerleşim (viewBox birimi = px; 340 genişlik telefonda bire bir okunur)
-const G = 340, SY = 32, KH = 24, HARF = 7.9;
+const G = 340, SY = 28, KH = 22, HARF = 7.9;
 const x = (sev: number) => 6 + sev * 24;
-const cy = (i: number) => 18 + i * SY;
+const cy = (i: number) => 16 + i * SY;
 const gen = (ad: string) => Math.round(ad.length * HARF + 18);
-const Y = DUGUMLER.length * SY + 6;
+const Y = DUGUMLER.length * SY + 4;
 const yer = Object.fromEntries(DUGUMLER.map((d, i) => [d.k, { x: x(d.sev), cy: cy(i), w: gen(d.ad) }]));
 
 const hatlar = DUGUMLER.map((d, i) => {
@@ -83,7 +83,7 @@ const ADIMLAR = [
 ];
 const pozlar = Object.fromEntries([...new Set(ADIMLAR.map((a) => a.poz))].map((p) => [p, AVATAR[p as keyof typeof AVATAR].kucuk]));
 ---
-<section class="bolum" id="ajans" aria-labelledby="ajans-baslik" data-ajans data-adimlar={JSON.stringify(ADIMLAR.map(({ aktif, iz, rapor, poz }) => ({ aktif, iz, rapor, poz })))} data-pozlar={JSON.stringify(pozlar)}>
+<section class="bolum" id="ajans" aria-labelledby="ajans-baslik" data-ajans data-adimlar={JSON.stringify(ADIMLAR.map(({ aktif, iz, rapor, poz, mesaj }) => ({ aktif, iz, rapor, poz, mesaj })))} data-pozlar={JSON.stringify(pozlar)}>
   <div class="bolum-bas">
     <h2 id="ajans-baslik">Bir ajansı {oturumSayisi} Claude oturumuyla nasıl yönetiyorum</h2>
   </div>
@@ -103,6 +103,7 @@ const pozlar = Object.fromEntries([...new Set(ADIMLAR.map((a) => a.poz))].map((p
           </li>
         ))}
       </ol>
+      <pre class="aj-mesaj aj-pano" data-js data-ajans-mesaj aria-live="polite">{ADIMLAR[0].mesaj}</pre>
     </div>
     <div class="aj-sag">
       <div class="aj-avatar"><img src={AVATAR.anlatiyor.kucuk} width="256" height="256" alt="" loading="lazy" decoding="async" data-ajans-avatar /></div>
@@ -124,12 +125,12 @@ const pozlar = Object.fromEntries([...new Set(ADIMLAR.map((a) => a.poz))].map((p
         <g class="dg-dugum gecici" data-d="altajan">
           <rect class="dg-kutu" x={AA.x} y={b.cy - KH / 2} width={AA.w} height={KH} rx="6" />
           <text class="dg-yazi" x={AA.x + 9} y={b.cy + 0.5}>alt ajan</text>
-          <text class="dg-not" x={AA.x + 2} y={b.cy - 24}>geçici oturum</text>
+          <text class="dg-not" x={AA.x + 2} y={b.cy - 21}>geçici oturum</text>
         </g>
-        <rect class="dg-paket" data-ajans-paket x="-5" y="-5" width="10" height="10" rx="2" />
+        <rect class="dg-paket" data-ajans-paket x="-7" y="-7" width="14" height="14" rx="3" />
       </svg>
       <div class="aj-eylem" data-js>
-        <button class="dugme dugme-ikinci" type="button" data-ajans-oynat>Baştan oynat</button>
+        <button class="dugme dugme-ikinci" type="button" data-ajans-oynat>Oynat</button>
       </div>
     </div>
   </div>
