@@ -1,16 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import { kelimeler, altyapilar, yazilar } from '../lib/veri';
+import { SITE } from '../site';
 
 const kl = kelimeler();
 const yz = (await yazilar()).slice(0, 6);
 const ay = altyapilar();
+const kelimeYazi = new Map(kl.filter((k) => k.ic_yazi).map((k) => [k.ic_yazi, k.kelime]));
 const sema = [{
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   name: 'bugralogs',
-  url: 'https://bugra.site/',
-  mainEntity: { '@id': 'https://bugra.site/#kisi' },
+  url: `${SITE.url}/`,
+  mainEntity: { '@id': `${SITE.url}/#kisi` },
 }];
 ---
 <Base
@@ -19,64 +21,104 @@ const sema = [{
   sema={sema}
 >
   <section class="giris" aria-labelledby="giris-baslik">
-    <div>
+    <div class="giris-metin">
       <h1 id="giris-baslik">Videoda gördüğün araç burada.</h1>
-      <p class="lede"><strong>@bugralogs</strong> videolarında anlattığım skill'ler, ücretsiz siteler ve kendi açık kaynak projelerim: linki, kurulumu ve denerken yaşadıklarımla.</p>
-      <div class="eylemler">
-        <a class="dugme dugme-ana" href="/araclar">Tüm araçları gör</a>
-        <a class="dugme dugme-ikinci" href="/skiller">Skill yazıları</a>
+      <p class="lede"><strong>@bugralogs</strong> videolarındaki skill’ler, ücretsiz siteler ve açık kaynak projelerim: link, kurulum, deneyim.</p>
+      <form class="ara" action="/araclar" method="get" role="search">
+        <label for="ara-kutu" class="ara-etiket">Araç ya da DM kelimesi ara</label>
+        <div class="ara-satir">
+          <input id="ara-kutu" name="q" type="search" placeholder="ör. pdf, claude, seo" autocomplete="off" enterkeyhint="search" />
+          <button class="dugme dugme-ana" type="submit">Ara</button>
+        </div>
+      </form>
+      <div class="giris-kelime">
+        <p>DM'den gelen kelimeler:</p>
+        <ul class="kelimeler">
+          {kl.map((k) => (
+            <li><a href={`/${k.kelime}`} title={k.ad}><span class="yol-on">/</span>{k.kelime}</a></li>
+          ))}
+        </ul>
       </div>
     </div>
     <figure>
-      <img src="/img/bugi-laptop.svg" width="400" height="640" alt="bugralogs karakteri Bugi, elinde dizüstü bilgisayarla" fetchpriority="high" />
+      <picture>
+        <source media="(min-width: 860px)" srcset="/img/bugi-laptop.svg" width="400" height="640" />
+        <img src="/img/bugi-profil.svg" width="1080" height="1080" alt="bugralogs karakteri Bugi" fetchpriority="high" />
+      </picture>
     </figure>
-  </section>
-
-  <section class="bolum" aria-labelledby="kelime-baslik">
-    <div class="bolum-bas">
-      <h2 id="kelime-baslik">DM'den bir kelime mi geldi?</h2>
-      <p>Her kelimenin kendi sayfası var.</p>
-    </div>
-    <ul class="kelimeler">
-      {kl.map((k) => (
-        <li><a href={`/${k.kelime}`} title={k.ad}><span class="yol-on">/</span>{k.kelime}</a></li>
-      ))}
-    </ul>
   </section>
 
   <section class="bolum" aria-labelledby="yazi-baslik">
     <div class="bolum-bas">
       <h2 id="yazi-baslik">Son yazılar</h2>
-      <p><a href="/skiller">Skiller</a> ve <a href="/siteler">siteler</a></p>
+      <p><a class="tur-skill" href="/skiller">Skiller</a> ve <a class="tur-site" href="/siteler">siteler</a></p>
     </div>
     <ul class="satirlar">
-      {yz.map((y) => (
-        <li class="satir">
-          <a class="satir-link" href={y.yol}>
-            <span class="satir-ad">{y.baslik}</span>
-            <span class="satir-ozet">{y.ozet}</span>
-            <span class="satir-yan">{y.tur === 'skill' ? 'skill' : 'site'}{y.taslak && <span class="taslak-not"> taslak</span>}</span>
-          </a>
-        </li>
-      ))}
+      {yz.map((y) => {
+        const kel = y.kelime ?? kelimeYazi.get(y.yol);
+        return (
+          <li class="satir">
+            <a class="satir-link" href={y.yol}>
+              <span class="satir-ad">{y.baslik}</span>
+              <span class="satir-ozet">{y.ozet}</span>
+              <span class="satir-yan"><span class={`tur tur-${y.tur}`}>{y.tur}</span>{kel && <span class="k">/{kel}</span>}</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
+    <p class="devam"><a href="/araclar">Tüm araçlar ve yazılar dizinde</a></p>
   </section>
 
   <section class="bolum" aria-labelledby="altyapi-baslik">
     <div class="bolum-bas">
       <h2 id="altyapi-baslik">Kendi altyapılarım</h2>
-      <p>GitHub'daki açık kaynak projeler</p>
+      <p>Açık kaynak, <a href={SITE.github} rel="me noopener">GitHub'da</a></p>
     </div>
-    <ul class="satirlar">
+    <ul class="projeler">
       {ay.map((r) => (
-        <li class="satir">
-          <a class="satir-link" href={`/altyapilar/${r.slug}`}>
-            <span class="satir-ad">{r.baslik}</span>
-            <span class="satir-ozet">{r.ozet}</span>
-            <span class="satir-yan">{r.dil ?? ''}{r.lisans ? ` ${r.lisans}` : ''}</span>
+        <li>
+          <a class="proje" href={`/altyapilar/${r.slug}`}>
+            <span class="proje-bas"><span class="proje-ad">{r.baslik}</span><span class="proje-lisans">{r.lisans}</span></span>
+            <span class="proje-ozet">{r.ozet}</span>
+            <span class="proje-alt">{(r.teknoloji ?? []).slice(0, 3).map((t) => <span class="proje-tek">{t}</span>)}</span>
           </a>
         </li>
       ))}
     </ul>
   </section>
 </Base>
+
+<style>
+  .giris-metin { min-width: 0; }
+  .ara { margin: 4px 0 24px; max-width: 480px; }
+  .ara-etiket { display: block; font-size: 0.92rem; color: var(--soluk); margin-bottom: 8px; }
+  .ara-satir { display: flex; gap: 8px; }
+  .ara-satir input {
+    flex: 1; min-width: 0; min-height: 48px; padding: 12px 16px; border-radius: var(--r);
+    border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--metin); font: 1rem var(--f-govde);
+  }
+  .giris-kelime p { margin: 0 0 8px; font-size: 0.92rem; color: var(--soluk); }
+  .projeler { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 720px) { .projeler { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .proje {
+    display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 16px 20px;
+    border: 1px solid var(--cizgi); border-radius: var(--r); background: var(--yuzey);
+    color: inherit; text-decoration: none; transition: border-color var(--hiz) var(--egri);
+  }
+  .proje-ad { font-weight: 650; font-size: 1.08rem; color: var(--metin); }
+  .proje-ozet { color: var(--soluk); }
+  .proje-bas { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .proje-lisans { font-family: var(--f-mono); font-size: 0.8rem; color: var(--soluk); }
+  .proje-alt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+  .proje-tek { font-family: var(--f-mono); font-size: 0.78rem; color: var(--soluk); border: 1px solid var(--cizgi); border-radius: 4px; padding: 0 8px; }
+  @media (hover: hover) and (pointer: fine) {
+    .proje:hover { border-color: var(--yesil); }
+    .proje:hover .proje-ad { color: var(--yesil); }
+  }
+  @media (max-width: 859px) {
+    .giris { gap: 0; }
+    .giris figure { order: -1; justify-self: start; margin-bottom: 8px; }
+    .giris figure img { width: 88px; border-radius: 50%; border: 2px solid var(--yesil); }
+  }
+</style>

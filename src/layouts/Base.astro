@@ -14,7 +14,7 @@ export interface Props {
 }
 
 const { baslik, aciklama, yol = [], noindex = false, ogGorsel = '/og.png', sema = [], ogTur = 'website' } = Astro.props;
-const yolAdi = Astro.url.pathname.replace(/\/$/, '') || '/';
+const yolAdi = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const canonical = Astro.props.canonical ?? new URL(yolAdi, SITE.url).href;
 const ogUrl = new URL(ogGorsel, SITE.url).href;
 const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
@@ -66,6 +66,10 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
     <meta name="description" content={aciklama} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
+    <style is:inline>
+/* Hallmark · custom · terminal-koyu · posture: restrained · hero: split, avatar right · nav: wordmark left, inline links, dizin as text link · footer: two rows, links + imza · job: DM'den gelen ziyaretçiyi aradığı araca tek dokunuşla götürmek */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, hero is text + avatar; tied to the real DM word list instead of a stock tagline */
+    </style>
     <meta name="theme-color" content="#0d1117" />
     <link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -119,11 +123,16 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
     </main>
     <footer class="alt">
       <div class="kap">
-        <ul>
-          <li><a href="/iletisim">İletişim</a></li>
-          <li><a href="/gizlilik">Gizlilik</a></li>
-          {HESAPLAR.map((h) => <li><a href={h.url} rel="me noopener">{h.ad}</a></li>)}
-        </ul>
+        <div class="alt-gruplar">
+          <ul aria-label="Site">
+            <li><a href="/araclar">Dizin</a></li>
+            <li><a href="/iletisim">İletişim</a></li>
+            <li><a href="/gizlilik">Gizlilik</a></li>
+          </ul>
+          <ul aria-label="Hesaplar">
+            {HESAPLAR.map((h) => <li><a href={h.url} rel="me noopener">{h.ad}</a></li>)}
+          </ul>
+        </div>
         <p class="imza">Web tasarım: <a href={SITE.armes}>Armes Bilişim</a></p>
       </div>
     </footer>

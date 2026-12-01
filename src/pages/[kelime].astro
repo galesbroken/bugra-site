@@ -29,7 +29,7 @@ const satirSay = k.komut ? k.komut.split('\n').length : 0;
 ---
 <Base
   baslik={`${k.baslik} | bugralogs`}
-  aciklama={`${k.ozet} Linki ve kurulumu bu sayfada.`.slice(0, 160)}
+  aciklama={`${k.ozet} ${k.komut ? 'Linki ve kurulum komutu bu sayfada.' : 'Linki bu sayfada.'}`.slice(0, 160)}
   yol={[{ ad: k.ad, url: `/${k.kelime}` }]}
   noindex
 >

@@ -38,7 +38,7 @@ const ogeler = [
   </div>
   <div class="filtre">
     <label for="filtre">Ara</label>
-    <input id="filtre" type="search" placeholder="ör. pdf, seo, claude" autocomplete="off" enterkeyhint="search" />
+    <input id="filtre" name="q" type="search" placeholder="ör. pdf, seo, claude" autocomplete="off" enterkeyhint="search" />
     <p class="filtre-yok" id="filtre-yok" aria-live="polite"></p>
   </div>
   <Satirlar ogeler={ogeler} filtreli />
@@ -48,7 +48,8 @@ const ogeler = [
   const kutu = document.getElementById('filtre') as HTMLInputElement | null;
   const bilgi = document.getElementById('filtre-yok');
   const satirlar = [...document.querySelectorAll<HTMLElement>('[data-filtre-liste] > li')];
-  kutu?.addEventListener('input', () => {
+  function suz() {
+    if (!kutu) return;
     const q = kutu.value.trim().toLocaleLowerCase('tr');
     let gorunen = 0;
     for (const s of satirlar) {
@@ -57,5 +58,8 @@ const ogeler = [
       if (uy) gorunen++;
     }
     if (bilgi) bilgi.textContent = gorunen ? '' : 'Bu adla bir araç yok. Kelimeyi kısaltıp yeniden dene.';
-  });
+  }
+  kutu?.addEventListener('input', suz);
+  const q = new URLSearchParams(location.search).get('q');
+  if (kutu && q) { kutu.value = q; suz(); }
 </script>

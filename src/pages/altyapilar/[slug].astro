@@ -23,7 +23,7 @@ const sema = [{
 }];
 ---
 <Base
-  baslik={`${r.baslik}: ${r.ozet.replace(/\.$/, '')} | bugralogs`}
+  baslik={`${r.seoBaslik ?? r.baslik} | bugralogs`}
   aciklama={`${r.ozet} Ne yaptığını, hangi teknolojiyle yazıldığını ve nasıl kurulduğunu oku; kaynak kodunu GitHub'dan al.`.slice(0, 160)}
   yol={[{ ad: 'Altyapılar', url: '/altyapilar' }, { ad: r.baslik, url: `/altyapilar/${r.slug}` }]}
   sema={sema}

@@ -6,9 +6,9 @@ export const SITE = {
   kisi: 'Buğrahan Şimşek',
   dil: 'tr-TR',
   github: 'https://github.com/bugrahvn',
-  // Instagram ve TikTok hesabı açılıp doğrulanınca doldurulur (boşsa hiçbir yerde gösterilmez).
-  instagram: '',
-  tiktok: '',
+  // Hesap linkleri doğrulandı (1 Ara 2026). Boş bırakılan hesap hiçbir yerde gösterilmez.
+  instagram: 'https://www.instagram.com/bugralogs/',
+  tiktok: 'https://www.tiktok.com/@bugralogs',
   armes: 'https://armesbilisim.com',
 } as const;
 
