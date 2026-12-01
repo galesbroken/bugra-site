@@ -322,8 +322,8 @@ if (kok && cikti && form && girdi && hamVeri) {
       // Çıktı uzunsa komut satırı üstte kalsın: ziyaretçi baştan okur, gerisini kaydırır
       // Çıktı kutuya sığıyorsa sona kay (eylemler görünsün); sığmıyorsa komut satırı üstte kalsın
       const tasti = cikti!.scrollHeight - p.offsetTop > cikti!.clientHeight + 8;
-      const uzunListe = ad === 'help' || (ad === 'skill' && !arg.startsWith('info'));
-      cikti!.scrollTop = tasti && uzunListe ? p.offsetTop - 8 : cikti!.scrollHeight;
+      // Taşan çıktıda komut satırı üstte kalır (kart baştan okunur); demo adım adım aktığı için sonda kalır
+      cikti!.scrollTop = tasti && ad !== 'demo' ? p.offsetTop - 8 : cikti!.scrollHeight;
     }
   }
 

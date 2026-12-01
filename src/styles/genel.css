@@ -572,9 +572,9 @@ html:not(.js) .term-girdi, html:not(.js) .term-cipler, html:not(.js) [data-js] {
 
 /* Geniş kartta akış solda, bilgi sağda */
 @container (min-width: 500px) {
-  .vk { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); grid-template-rows: auto auto 1fr auto; column-gap: 24px; align-content: start; }
-  .vk .akis { grid-column: 1; grid-row: 1 / -1; align-self: stretch; }
-  .vk > :not(.akis) { grid-column: 2; }
+  .vitrin.kisa .vk { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); grid-template-rows: auto auto 1fr auto; column-gap: 24px; align-content: start; }
+  .vitrin.kisa .vk .akis { grid-column: 1; grid-row: 1 / -1; align-self: stretch; }
+  .vitrin.kisa .vk > :not(.akis) { grid-column: 2; }
 }
 
 /* 3B eğim ve parlama: yalnız fareli cihazda (etkilesim.ts değişkenleri yazar) */
@@ -937,3 +937,8 @@ html.vt-ic::view-transition-old(root), html.vt-ic::view-transition-new(root) { a
   main:has(.odev-bas) { padding-top: 16px; }
   main:has(.odev-bas) .yol { margin-bottom: 8px; }
 }
+
+.term-calistir { height: 40px; line-height: 1; }
+.term-girdi { min-height: 56px; }
+button.dugme-ana:disabled { background: var(--yuzey-2); color: var(--soluk-acik); border-color: var(--cizgi); cursor: not-allowed; }
+.odev-sonraki { color: var(--metin); }
