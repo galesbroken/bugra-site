@@ -6,6 +6,15 @@ ozet: "Claude'a belge, sunum ve tablo ürettiren resmî skill örnekleri; tek ko
 tarih: 2026-12-01
 kelime: claude
 taslak: true
+kategori: "Belge"
+akis:
+  girdi: "“Bu notları sunuma çevir”"
+  islem: "pptx skill’i"
+  cikti: "açılabilir sunum.pptx dosyası"
+  adimlar:
+    - "notlar okunuyor"
+    - "slayt başlıkları ve sırası çıkarılıyor"
+    - "sunum.pptx dosyası yazılıyor"
 repo: https://github.com/anthropics/skills
 gelistirici: "Anthropic"
 lisans: "Skill başına ayrı (depodaki LICENSE dosyalarına bak)"

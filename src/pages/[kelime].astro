@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Komut from '../components/Komut.astro';
 import { getCollection } from 'astro:content';
 import { kelimeler, type Kelime } from '../lib/veri';
+import { AVATAR } from '../site';
 
 export async function getStaticPaths() {
   const [sk, si] = await Promise.all([getCollection('skiller'), getCollection('siteler')]);
@@ -52,7 +53,7 @@ const satirSay = k.komut ? k.komut.split('\n').length : 0;
       )}
     </div>
     <figure>
-      <img src="/img/bugi-isaret.svg" width="400" height="640" alt="Bugi bilgi kartını gösteriyor" />
+      <img src={AVATAR.isaret.src} width="512" height="512" alt={AVATAR.isaret.alt} />
     </figure>
   </div>
 

@@ -25,3 +25,19 @@ export const MENU = [
   { ad: 'Altyapılar', yol: '/altyapilar' },
   { ad: 'Hakkımda', yol: '/hakkimda' },
 ];
+
+// Karakter (Buğra avatarı, v2). Dosyalar public/img/avatar altında: 512 px şeffaf webp, yanında 256 px küçük hâli.
+// Kaynak: marka kiti v2 (poz_*.png). Eski "Bugi" çizimleri emekli.
+const poz = (ad: string) => ({ src: `/img/avatar/${ad}.webp`, kucuk: `/img/avatar/${ad}-256.webp` });
+export const AVATAR = {
+  laptop: { ...poz('laptop'), alt: 'Buğra avatarı laptop başında' },
+  selam: { ...poz('selam'), alt: 'Buğra avatarı el sallıyor' },
+  isaret: { ...poz('isaret'), alt: 'Buğra avatarı parmağıyla işaret ediyor' },
+  saskin: { ...poz('saskin'), alt: 'Buğra avatarı şaşkın' },
+  anlatiyor: { ...poz('anlatiyor'), alt: 'Buğra avatarı anlatıyor' },
+  basparmak: { ...poz('basparmak'), alt: 'Buğra avatarı başparmağını kaldırıyor' },
+  dusunceli: { ...poz('dusunceli'), alt: 'Buğra avatarı düşünüyor' },
+  notr: { ...poz('notr'), alt: 'Buğra avatarı' },
+  profil: { src: '/img/avatar/profil-512.webp', png: '/img/avatar/profil-512.png', kucuk: '/img/avatar/profil-192.webp', alt: 'Buğra avatarı, profil resmi' },
+} as const;
+export type Poz = Exclude<keyof typeof AVATAR, 'profil'>;

@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { altyapilar } from '../lib/veri';
 import { SITE } from '../site';
+import { PAKET } from '../lib/paket';
 
 export const GET: APIRoute = async () => {
   const [sk, si] = await Promise.all([getCollection('skiller'), getCollection('siteler')]);
@@ -17,6 +18,7 @@ export const GET: APIRoute = async () => {
     ...(yayindaSi.length ? [{ loc: '/siteler' }] : []),
     { loc: '/altyapilar' },
     { loc: '/hakkimda' }, { loc: '/iletisim' }, { loc: '/gizlilik' },
+    ...(PAKET.dosya ? [{ loc: '/paket' }] : []),
     ...yayindaSk.map((y) => ({ loc: `/skiller/${y.id}`, lastmod: (y.data.guncelleme ?? y.data.tarih).toISOString().slice(0, 10) })),
     ...yayindaSi.map((y) => ({ loc: `/siteler/${y.id}`, lastmod: (y.data.guncelleme ?? y.data.tarih).toISOString().slice(0, 10) })),
     ...altyapilar().filter((r) => r.aciklama).map((r) => ({ loc: `/altyapilar/${r.slug}`, lastmod: r.guncelleme.slice(0, 10) })),

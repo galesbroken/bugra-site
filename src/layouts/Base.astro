@@ -1,6 +1,6 @@
 ---
 import '../styles/genel.css';
-import { SITE, MENU, HESAPLAR } from '../site';
+import { SITE, MENU, HESAPLAR, AVATAR } from '../site';
 
 export interface Props {
   baslik: string;            // <title> (marka eki otomatik eklenmez; tam başlık verilir)
@@ -27,7 +27,7 @@ const kisi = {
   name: SITE.kisi,
   alternateName: SITE.ad,
   url: `${SITE.url}/hakkimda`,
-  image: `${SITE.url}/img/bugi-profil-512.png`,
+  image: `${SITE.url}${AVATAR.profil.png}`,
   jobTitle: 'Full-stack geliştirici',
   sameAs: HESAPLAR.map((h) => h.url),
 };
@@ -71,9 +71,10 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
     {!canonicalYok && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <style is:inline>
-/* Hallmark · custom · terminal-koyu · posture: restrained · hero: split, avatar right · nav: wordmark left, inline links, dizin as text link · footer: two rows, links + imza · job: DM'den gelen ziyaretçiyi aradığı araca tek dokunuşla götürmek */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, hero is text + avatar; tied to the real DM word list instead of a stock tagline */
+/* Hallmark · custom · terminal-koyu · posture: expressive · hero: split, canlı terminal sağda, avatar terminalin üstünde · nav: wordmark left, inline links, arama düğmesi · footer: two rows, links + imza · job: DM'den gelen ziyaretçiyi aradığı araca tek dokunuşla götürmek */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: E, vitrin kartları yedi ögeyle yoğun; her kartın işi girdi ve çıktıyı göstermek */
     </style>
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="theme-color" content="#0d1117" />
     <link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -100,14 +101,15 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
     <header class="ust">
       <div class="kap">
         <a class="logo" href="/" aria-label="bugralogs ana sayfa"><span class="ok">&gt;_</span> bugra<span class="logs">logs</span></a>
-        <nav aria-label="Ana menü">
-          <ul class="menu">
-            {MENU.filter((m) => m.yol !== '/araclar').map((m) => (
-              <li><a href={m.yol} aria-current={aktif(m.yol) ? 'page' : undefined}>{m.ad}</a></li>
-            ))}
-            <li class="dizin"><a href="/araclar" aria-current={aktif('/araclar') ? 'page' : undefined}>Dizin</a></li>
-          </ul>
-        </nav>
+        <a class="palet-ac" href="/araclar" data-palet-ac aria-keyshortcuts="Control+K Meta+K">Ara <kbd>Ctrl K</kbd></a>
+          <nav aria-label="Ana menü">
+            <ul class="menu">
+              {MENU.filter((m) => m.yol !== '/araclar').map((m) => (
+                <li><a href={m.yol} aria-current={aktif(m.yol) ? 'page' : undefined}>{m.ad}</a></li>
+              ))}
+              <li class="dizin"><a href="/araclar" aria-current={aktif('/araclar') ? 'page' : undefined}>Dizin</a></li>
+            </ul>
+          </nav>
       </div>
     </header>
     <main id="icerik">
@@ -130,6 +132,7 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
         <div class="alt-gruplar">
           <ul aria-label="Site">
             <li><a href="/araclar">Dizin</a></li>
+            <li><a href="/paket">Skill paketi</a></li>
             <li><a href="/iletisim">İletişim</a></li>
             <li><a href="/gizlilik">Gizlilik</a></li>
           </ul>
@@ -140,7 +143,32 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
         <p class="imza">Web tasarım: <a href={SITE.armes}>Armes Bilişim</a></p>
       </div>
     </footer>
+    <dialog class="palet" id="palet" aria-label="Sitede ara" closedby="any">
+      <div class="palet-ust">
+        <span class="istem" aria-hidden="true">&gt;_</span>
+        <label class="gizli" for="palet-kutu">Sitede ara</label>
+        <input id="palet-kutu" type="search" role="combobox" aria-expanded="true" aria-controls="palet-liste" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Araç, yazı ya da DM kelimesi" />
+      </div>
+      <ul class="palet-liste" id="palet-liste" role="listbox" aria-label="Sonuçlar"></ul>
+      <p class="palet-ipucu"><span><kbd>↑</kbd> <kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> aç</span><span><kbd>Esc</kbd> kapat</span></p>
+    </dialog>
     <script>
+      // Komut paleti: Ctrl/Cmd+K ya da "Ara" düğmesi. Kod ve /ara.json ilk açılışta yüklenir.
+      let paletYuk: Promise<typeof import('../scripts/palet.ts')> | null = null;
+      const paletAc = (ilk = '') => { (paletYuk ??= import('../scripts/palet.ts')).then((m) => m.ac(ilk)); };
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); paletAc(); }
+      });
+      document.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('[data-palet-ac]')) { e.preventDefault(); paletAc(); }
+      });
+      document.addEventListener('palet:ac', (e) => paletAc((e as CustomEvent<string>).detail ?? ''));
+      if (/Mac|iPhone|iPad/.test(navigator.platform)) for (const k of document.querySelectorAll('.palet-ac kbd')) k.textContent = '⌘ K';
+
+      // Fare ışığı, kart eğimi, sayaçlar: sayfa boşta kalınca yüklenir.
+      const bosta = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 600));
+      bosta(() => { void import('../scripts/etkilesim.ts'); });
+
       // Kopyala düğmeleri: JS yoksa düğme gizli kalır, komut yine seçilebilir.
       for (const b of document.querySelectorAll<HTMLButtonElement>('button.kopyala')) {
         b.hidden = false;

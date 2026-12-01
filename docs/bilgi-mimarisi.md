@@ -1,6 +1,6 @@
 # bugra.site bilgi mimarisi (v1)
 
-Marka: @bugralogs (Instagram + TikTok, yüzsüz teknoloji hesabı; maskot "Bugi", monitör kafalı 2D karakter). GitHub: github.com/bugrahvn.
+Marka: @bugralogs (Instagram + TikTok, yüzsüz teknoloji hesabı; karakter: Buğra avatarı, v2; eski "Bugi" emekli). GitHub: github.com/bugrahvn.
 Site amacı: (1) Instagram DM'lerinden gelen trafiğin tek adresi (videolarda "yorumlara KELİME yaz -> DM'den bugra.site/<kelime> linki"),
 (2) Google'dan arama trafiği (skill ve site yazıları), (3) ileride tarayıcıda çalışan demolar.
 Teknoloji: Astro (statik çıktı), nginx konteyner, Coolify. Fontlar yerelde (Archivo Black başlık, Inter gövde, sistem mono). Ölçüm: Cloudflare Web Analytics (çerezsiz).
@@ -9,7 +9,7 @@ Palet: koyu terminal (#0D1117 zemin, yeşil #39E58C, sarı #FFD84D).
 ## Sayfalar
 | Yol | Amaç | İçerik | İndeks |
 |---|---|---|---|
-| / | Giriş, DM'den gelen ziyaretçiyi yönlendirmek | Bugi avatarı, 1 cümle tanıtım, "son videodaki araç" kısa yolu (son DM kelimesi), son yazılar (skill + site), altyapılar özeti | evet |
+| / | Giriş, DM'den gelen ziyaretçiyi yönlendirmek | Canlı skill terminali + avatar, DM kelimeleri, sayaçlar, skill vitrini, ajans diyagramı (#ajans), altyapı kartları, son yazılar, skill paketi duyurusu | evet |
 | /skiller | Claude/ajan skill yazıları listesi | Kartlar: ad, tek cümle fayda, etiket | evet |
 | /skiller/<slug> | Tek skill yazısı (SEO) | Ne işe yarar, kurulum (komut), bizdeki kullanım/ne işe yaradı, karşılaşılan hata + çözüm, ekran görüntüsü, "Skill'e git" (GitHub) düğmesi, ilgili DM kelimesi | yazı tamamlanınca (taslakta noindex) |
 | /siteler | Ücretsiz faydalı web siteleri/araçlar yazıları | Kartlar | evet |

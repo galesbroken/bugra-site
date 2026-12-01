@@ -5,6 +5,15 @@ aciklama: "Claude Code'a teknik SEO, şema, site haritası ve yapay zekâ aramas
 ozet: "Teknik SEO, şema, sitemap ve yapay zekâ araması denetimini Claude Code'a ekleyen açık kaynak skill seti."
 tarih: 2026-12-01
 taslak: true
+kategori: "SEO"
+akis:
+  girdi: "/seo audit https://siten.com"
+  islem: "claude-seo"
+  cikti: "aynı kontrol listesinden geçen denetim raporu"
+  adimlar:
+    - "taranabilirlik ve dizine eklenme kontrolü"
+    - "site haritası ve şema kontrolü"
+    - "yapay zekâ araması (GEO) kontrolü"
 repo: https://github.com/AgriciDaniel/claude-seo
 gelistirici: "AgriciDaniel (GitHub)"
 lisans: "MIT"

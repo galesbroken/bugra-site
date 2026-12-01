@@ -35,6 +35,7 @@ const yeni = repolar
       dil: r.language,
       lisans: r.license?.spdx_id ?? null,
       konular: r.topics ?? [],
+      yildiz: r.stargazers_count ?? 0,
       guncelleme: r.pushed_at,
     };
   });

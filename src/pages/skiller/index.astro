@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Satirlar from '../../components/Satirlar.astro';
 import { getCollection } from 'astro:content';
+import Vitrin from '../../components/Vitrin.astro';
+import { vitrin } from '../../lib/veri';
 
 const liste = (await getCollection('skiller')).sort((a, b) => b.data.tarih.getTime() - a.data.tarih.getTime());
 const ogeler = liste.map((y) => ({
@@ -12,6 +14,7 @@ const ogeler = liste.map((y) => ({
   taslak: y.data.taslak,
 }));
 // Yayında (taslak olmayan) yazı yoksa hub da noindex ve sitemap dışı kalır (boş kategori indekslenmez).
+const vt = (await vitrin()).filter((o) => o.tur === 'skill');
 const yayinda = liste.filter((y) => !y.data.taslak);
 const sema = [{
   '@type': 'CollectionPage',
@@ -34,5 +37,9 @@ const sema = [{
     <h1>Skiller</h1>
     <p class="lede soluk">Claude'a ve diğer yapay zekâ ajanlarına yeni yetenek ekleyen skill'ler. Her yazıda kurulum komutu ve kendi denememden notlar var.</p>
   </div>
-  <Satirlar ogeler={ogeler} />
+  <Vitrin ogeler={vt} baslik="h2" />
+  <section class="bolum" aria-labelledby="yazilar-baslik">
+    <div class="bolum-bas"><h2 id="yazilar-baslik">Yazılar</h2></div>
+    <Satirlar ogeler={ogeler} />
+  </section>
 </Base>

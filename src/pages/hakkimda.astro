@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site';
+import { SITE, AVATAR } from '../site';
 const sema = [{
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -19,7 +19,7 @@ const sema = [{
     <div class="yazi">
       <h1>Hakkımda</h1>
       <p class="lede">Ben Buğrahan. Node.js ile backend ve web uygulamaları yazıyorum; @bugralogs hesabında da denediğim yapay zekâ araçlarını, skill'leri ve işe yarayan ücretsiz siteleri kısa videolarla anlatıyorum.</p>
-      <p>Videolarda yüzüm yok; onun yerine karakterim Bugi var. Anlattığım her aracı önce kendim kuruyorum. Bu sitede de videoda sığmayan kısmı bulursun: link, kurulum komutu ve denerken takıldığım yer.</p>
+      <p>Videolarda yüzüm yok; onun yerine bana benzeyen çizgi avatarım var. Anlattığım her aracı önce kendim kuruyorum. Bu sitede de videoda sığmayan kısmı bulursun: link, kurulum komutu ve denerken takıldığım yer.</p>
       <h2>Bu sitede ne var</h2>
       <ul>
         <li><a href="/skiller">Skiller</a>: Claude ve diğer ajanlar için skill'ler, kurulumuyla.</li>
@@ -29,7 +29,7 @@ const sema = [{
       <p>Kodlarım GitHub'da: <a href={SITE.github} rel="me noopener">github.com/bugrahvn</a>. Ulaşmak için <a href="/iletisim">iletişim</a> sayfasına bak.</p>
     </div>
     <figure class="hakkimda-gorsel">
-      <img src="/img/bugi-selam.svg" width="400" height="640" alt="Bugi el sallıyor" loading="lazy" />
+      <img src={AVATAR.selam.src} width="512" height="512" alt={AVATAR.selam.alt} />
     </figure>
   </div>
 </Base>

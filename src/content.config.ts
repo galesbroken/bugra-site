@@ -27,6 +27,9 @@ const skiller = defineCollection({
     onkosul: z.string().optional(),
     gelistirici: z.string(),
     kurulum: z.array(z.object({ baslik: z.string(), komut: z.string() })),
+    // Vitrin ve terminal: kategori filtresi + "girdi, skill, çıktı" önizlemesi.
+    kategori: z.string(),
+    akis: z.object({ girdi: z.string(), islem: z.string(), cikti: z.string(), adimlar: z.array(z.string()).default([]) }),
   }),
 });
 

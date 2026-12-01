@@ -1,0 +1,41 @@
+---
+// Ücretsiz skill paketi indirme sayfası. Dosya henüz yok: dürüst "hazırlanıyor" durumu.
+// Dosya gelince: public/indir/ altına koy, PAKET.dosya alanını doldur; sayfa kendiliğinden indekslenir ve sitemap'e girer.
+import Base from '../layouts/Base.astro';
+import { AVATAR } from '../site';
+import { PAKET } from '../lib/paket';
+const hazir = Boolean(PAKET.dosya);
+---
+<Base
+  baslik="Ücretsiz Claude skill paketi | bugralogs"
+  aciklama="Kendi kullandığım Claude skill'lerinden ücretsiz bir paket hazırlıyorum. Dosya hazır olunca bu sayfadan kayıt olmadan indirebilirsin."
+  yol={[{ ad: 'Skill paketi', url: '/paket' }]}
+  noindex={!hazir}
+>
+  <div class="ortala-dikey">
+    <div class="dar">
+      <h1>Ücretsiz skill paketi</h1>
+      <p class="durum-satir">durum: {hazir ? 'indirilebilir' : 'hazırlanıyor'}</p>
+      {hazir ? (
+        <>
+          <p class="lede soluk">{PAKET.aciklama}</p>
+          <div class="eylemler ust-eylem">
+            <a class="dugme dugme-ana" href={PAKET.dosya} download>Paketi indir{PAKET.boyut && ` (${PAKET.boyut})`}</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <p class="lede soluk">Paket henüz hazır değil. Dosya yüklenince indirme düğmesi bu sayfada açılır; kayıt ya da e-posta istemez.</p>
+          <div class="eylemler ust-eylem">
+            <button class="dugme dugme-ana" type="button" disabled>İndir (henüz yok)</button>
+            <a class="dugme dugme-ikinci" href="/#vitrin">Şimdilik vitrine bak</a>
+          </div>
+          <p class="soluk">İçine hangi skill’lerin gireceği kesinleşince liste burada yayınlanır. O zamana kadar <a href="/skiller">skill yazılarındaki</a> kurulum komutları tek tek çalışıyor.</p>
+        </>
+      )}
+    </div>
+    <figure class="avatar-yan">
+      <img src={AVATAR.dusunceli.src} width="512" height="512" alt={AVATAR.dusunceli.alt} />
+    </figure>
+  </div>
+</Base>

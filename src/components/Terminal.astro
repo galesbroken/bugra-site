@@ -1,0 +1,57 @@
+---
+// Canlı skill terminali. Tamamen tarayıcıda çalışır; komut verisi build sırasında içerik
+// koleksiyonlarından (skill yazıları, kelimeler.csv, altyapilar.json) üretilip sayfaya gömülür.
+// JS yoksa: açılış çıktısı düz metin olarak görünür, komut satırı gizlenir.
+import { kelimeler, altyapilar, vitrin, sayilar } from '../lib/veri';
+import { getCollection } from 'astro:content';
+import { SITE, AVATAR, HESAPLAR } from '../site';
+
+const vt = await vitrin();
+const kl = kelimeler();
+const ay = altyapilar();
+const say = await sayilar();
+const siteler = (await getCollection('siteler')).map((y) => ({ id: y.id, ad: y.data.baslik.split(':')[0], ozet: y.data.ozet, yol: `/siteler/${y.id}` }));
+
+const veri = {
+  ogeler: vt,
+  kelimeler: kl.map((k) => ({ kelime: k.kelime, ad: k.ad, yol: `/${k.kelime}` })),
+  altyapilar: ay.map((r) => ({ id: r.slug, ad: r.baslik, ozet: r.ozet, yol: `/altyapilar/${r.slug}`, github: r.github })),
+  siteler,
+  sayilar: say,
+  kisi: { ad: SITE.kisi, hesap: '@bugralogs', hesaplar: HESAPLAR.map((h) => ({ ad: h.ad, url: h.url })) },
+  avatar: Object.fromEntries(Object.entries(AVATAR).filter(([k]) => k !== 'profil').map(([k, v]) => [k, (v as { kucuk: string }).kucuk])),
+};
+const ilk = vt[0];
+const cipler = ['help', 'skill list', ...(ilk ? [`demo ${ilk.id}`] : []), 'kelime', 'ajans', 'whoami', 'clear'];
+const acilis = [
+  { m: `${say.kelime} DM kelimesi yüklendi`, s: 'ts-tamam' },
+  { m: `${say.skill} skill, ${say.site} site yazısı`, s: 'ts-tamam' },
+  { m: `${say.proje} açık kaynak proje`, s: 'ts-tamam' },
+  { m: 'hazır. bir komut yaz ya da aşağıdakilerden birine dokun: help', s: 'ts-soluk' },
+];
+---
+<div class="term" id="terminal" data-term>
+  <div class="term-avatar" data-avatar>
+    <img src={AVATAR.laptop.kucuk} srcset={`${AVATAR.laptop.kucuk} 256w, ${AVATAR.laptop.src} 512w`} sizes="(min-width: 960px) 172px, 132px" width="256" height="256" alt={AVATAR.laptop.alt} fetchpriority="high" decoding="async" />
+  </div>
+  <div class="term-govde">
+    <div class="term-cikti acilis" id="term-cikti" role="log" aria-label="Terminal çıktısı" tabindex="0">
+      <p class="ts ts-komut ts-yaz"><span class="yazilan">bugralogs</span><span class="imlec" aria-hidden="true"></span></p>
+      {acilis.map((a, i) => <p class={`ts ${a.s}`} style={`--i:${i}`}>{a.s === 'ts-tamam' ? `ok  ${a.m}` : a.m}</p>)}
+    </div>
+    <form class="term-girdi" id="term-form" autocomplete="off">
+      <label class="term-istem" for="term-komut"><span class="gizli">Terminal komutu</span><span aria-hidden="true">&gt;_</span></label>
+      <input id="term-komut" name="komut" type="text" inputmode="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" placeholder="help" aria-describedby="term-ipucu" />
+      <button class="term-calistir" type="submit">Çalıştır</button>
+    </form>
+    <p class="gizli" id="term-ipucu">Tab tuşu komutu tamamlar. Yukarı ve aşağı ok komut geçmişinde gezer.</p>
+    <ul class="term-cipler" aria-label="Hazır komutlar">
+      {cipler.map((c) => <li><button type="button" data-komut={c}>{c}</button></li>)}
+    </ul>
+  </div>
+  <script type="application/json" id="term-veri" set:html={JSON.stringify(veri).replace(/</g, '\\u003c')} />
+</div>
+
+<script>
+  import '../scripts/terminal.ts';
+</script>

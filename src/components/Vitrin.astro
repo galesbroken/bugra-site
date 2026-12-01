@@ -1,0 +1,65 @@
+---
+// Skill vitrini: her kartta "girdi, skill, çıktı" önizlemesi, tek tıkla kopyalanan kurulum komutu,
+// GitHub düğmesi; üstte kategori süzgeci ve arama. JS yoksa tüm kartlar ve akışlar düz hâliyle görünür.
+import type { VitrinOge } from '../lib/veri';
+export interface Props { ogeler: VitrinOge[]; terminalVar?: boolean; baslik?: 'h2' | 'h3' }
+const { ogeler, terminalVar = false, baslik: Baslik = 'h3' } = Astro.props;
+const kategoriler = [...new Set(ogeler.map((o) => o.kategori))].sort((a, b) => a.localeCompare(b, 'tr'));
+const turSay = { skill: ogeler.filter((o) => o.tur === 'skill').length, arac: ogeler.filter((o) => o.tur === 'arac').length };
+const turAd = { skill: 'skill', arac: 'araç' } as const;
+---
+<div data-vitrin>
+  <div class="vitrin-arac" data-js>
+    <div class="vitrin-ara">
+      <label for="vitrin-ara">Vitrinde ara</label>
+      <input id="vitrin-ara" type="search" placeholder="ör. pdf, seo, reels" autocomplete="off" enterkeyhint="search" />
+    </div>
+    <ul class="suzgec" aria-label="Süzgeç">
+      <li><button type="button" data-suz="" aria-pressed="true">Hepsi ({ogeler.length})</button></li>
+      {turSay.skill > 0 && turSay.arac > 0 && (
+        <>
+          <li><button type="button" data-suz="tur:skill" aria-pressed="false">Claude skill’i ({turSay.skill})</button></li>
+          <li><button type="button" data-suz="tur:arac" aria-pressed="false">Açık kaynak araç ({turSay.arac})</button></li>
+        </>
+      )}
+      {kategoriler.map((k) => <li><button type="button" data-suz={`kat:${k}`} aria-pressed="false">{k}</button></li>)}
+    </ul>
+  </div>
+  <ul class="vitrin">
+    {ogeler.map((o) => (
+      <li class="ac" data-tur={o.tur} data-kat={o.kategori} data-arama={`${o.ad} ${o.ozet} ${o.kategori} ${o.kelime} ${o.girdi} ${o.cikti} ${turAd[o.tur]}`.toLocaleLowerCase('tr')}>
+        <article class="vk egim" id={`v-${o.id}`} data-egim>
+          <div class="akis" data-akis>
+            <button class="akis-oynat" type="button" data-js data-akis-oynat aria-label={`${o.ad} akışını yeniden oynat`} title="Yeniden oynat">↻</button>
+            <p class="akis-adim akis-girdi"><span class="akis-ad">girdi</span><span class="akis-deger" data-a="girdi">{o.girdi}</span></p>
+            <svg class="akis-hat" data-a="hat" viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1V17M2.5 13 7 18l4.5-5" pathLength="1" /></svg>
+            <p class="akis-adim akis-islem"><span class="akis-ad">{turAd[o.tur]}</span><span class="akis-deger" data-a="islem">{o.islem}</span></p>
+            <svg class="akis-hat" data-a="hat" viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1V17M2.5 13 7 18l4.5-5" pathLength="1" /></svg>
+            <p class="akis-adim akis-cikti"><span class="akis-ad">çıktı</span><span class="akis-deger" data-a="cikti">{o.cikti}</span></p>
+          </div>
+          <div class="vk-bas">
+            <Baslik class="vk-ad"><a href={o.yol}>{o.ad}</a></Baslik>
+            <span class={`vk-tur tur-${o.tur}`}>{turAd[o.tur]}</span>
+          </div>
+          <p class="vk-ozet">{o.ozet}</p>
+          {o.komut && (
+            <div class="vk-komut">
+              <pre id={`vk-komut-${o.id}`} tabindex="0" aria-label={`${o.ad} kurulum komutu`}><code>{o.komut}</code></pre>
+              <button class="kopyala" type="button" data-hedef={`vk-komut-${o.id}`} hidden>Kopyala</button>
+            </div>
+          )}
+          <p class="vk-alt">
+            <a class="vk-git" href={o.repo} rel="noopener">{o.tur === 'skill' ? 'Skill’e git (GitHub)' : 'GitHub’da aç'}</a>
+            {terminalVar && <button class="vk-term" type="button" data-js data-term-komut={`skill info ${o.id}`}>Terminalde aç</button>}
+            {o.kelime && <span class="k">/{o.kelime}</span>}
+          </p>
+        </article>
+      </li>
+    ))}
+  </ul>
+  <p class="vitrin-bos" data-vitrin-bos aria-live="polite"></p>
+</div>
+
+<script>
+  import '../scripts/vitrin.ts';
+</script>

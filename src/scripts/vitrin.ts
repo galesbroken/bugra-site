@@ -1,0 +1,93 @@
+// Skill vitrini: süzgeç + arama (hemen, vanilla) ve akış önizlemeleri (GSAP, vitrin ekrana yaklaşınca yüklenir).
+
+const kok = document.querySelector<HTMLElement>('[data-vitrin]');
+if (kok) {
+  const kartlar = [...kok.querySelectorAll<HTMLLIElement>('.vitrin > li')];
+  const kutu = kok.querySelector<HTMLInputElement>('#vitrin-ara');
+  const dugmeler = [...kok.querySelectorAll<HTMLButtonElement>('[data-suz]')];
+  const bos = kok.querySelector<HTMLElement>('[data-vitrin-bos]');
+  let suz = '';
+
+  function uygula() {
+    const q = (kutu?.value ?? '').trim().toLocaleLowerCase('tr');
+    const [tip, deger] = suz.split(':');
+    let gorunen = 0;
+    for (const li of kartlar) {
+      const turUy = !suz || (tip === 'tur' ? li.dataset.tur === deger : li.dataset.kat === deger);
+      const araUy = !q || (li.dataset.arama ?? '').includes(q);
+      li.hidden = !(turUy && araUy);
+      if (!li.hidden) gorunen++;
+    }
+    if (bos) bos.textContent = gorunen ? '' : 'Bu süzgeçle eşleşen kayıt yok. Aramayı kısalt ya da "Hepsi"ne dön.';
+  }
+  function sec(yeni: string) {
+    suz = yeni;
+    for (const d of dugmeler) d.setAttribute('aria-pressed', String(d.dataset.suz === suz));
+    uygula();
+  }
+  for (const d of dugmeler) {
+    d.addEventListener('click', () => {
+      const yeni = d.dataset.suz ?? '';
+      // Sayfa geçişi API'si varsa kartlar yer değiştirirken yumuşak geçsin
+      const vt = (document as Document & { startViewTransition?: (f: () => void) => unknown }).startViewTransition;
+      if (vt && !matchMedia('(prefers-reduced-motion: reduce)').matches) vt.call(document, () => sec(yeni));
+      else sec(yeni);
+    });
+  }
+  kutu?.addEventListener('input', uygula);
+
+  // "Terminalde aç": terminal bu sayfadaysa komutu oraya gönderir
+  kok.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-term-komut]');
+    if (b) document.dispatchEvent(new CustomEvent('term:calistir', { detail: b.dataset.termKomut }));
+  });
+
+  // Akış önizlemeleri: hareket istemeyenlerde hiç yüklenmez (içerik zaten görünür)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const gozcu = new IntersectionObserver((kayitlar) => {
+      if (!kayitlar.some((k) => k.isIntersecting)) return;
+      gozcu.disconnect();
+      void akislariKur();
+    }, { rootMargin: '500px 0px' });
+    gozcu.observe(kok);
+  }
+
+  async function akislariKur() {
+    const { gsap } = await import('gsap');
+    const ince = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const zamanlar = new WeakMap<Element, gsap.core.Timeline>();
+
+    function kur(akis: HTMLElement) {
+      const girdi = akis.querySelector('[data-a="girdi"]');
+      const islem = akis.querySelector('[data-a="islem"]');
+      const cikti = akis.querySelector('[data-a="cikti"]');
+      const hatlar = akis.querySelectorAll('[data-a="hat"] path');
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+      tl.fromTo(girdi, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.7, ease: 'steps(18)', immediateRender: false })
+        .fromTo(hatlar[0], { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, immediateRender: false })
+        .fromTo(islem, { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.25, immediateRender: false })
+        .to(islem, { scale: 1.06, duration: 0.16, yoyo: true, repeat: 3, ease: 'sine.inOut' })
+        .fromTo(hatlar[1], { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, immediateRender: false })
+        .fromTo(cikti, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, immediateRender: false });
+      zamanlar.set(akis, tl);
+      return tl;
+    }
+
+    const akislar = [...kok!.querySelectorAll<HTMLElement>('[data-akis]')];
+    const gir = new IntersectionObserver((kayitlar) => {
+      for (const k of kayitlar) {
+        if (!k.isIntersecting) continue;
+        gir.unobserve(k.target);
+        (zamanlar.get(k.target) ?? kur(k.target as HTMLElement)).restart(true);
+      }
+    }, { threshold: 0.6 });
+    for (const a of akislar) {
+      kur(a);
+      gir.observe(a);
+      const kart = a.closest('.vk');
+      const oynat = () => { const tl = zamanlar.get(a); if (tl && !tl.isActive()) tl.restart(); };
+      a.querySelector('[data-akis-oynat]')?.addEventListener('click', oynat);
+      if (ince) kart?.addEventListener('pointerenter', oynat);
+    }
+  }
+}

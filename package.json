@@ -10,6 +10,7 @@
     "repolar": "node scripts/github-repolar.mjs"
   },
   "dependencies": {
-    "astro": "5.18.2"
+    "astro": "5.18.2",
+    "gsap": "3.15.1"
   }
 }

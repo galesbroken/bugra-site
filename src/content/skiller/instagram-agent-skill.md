@@ -6,6 +6,15 @@ ozet: "Reels kancası, açıklama, karusel, hikâye ve profil denetimi yapan 13 
 tarih: 2026-12-01
 kelime: reels
 taslak: true
+kategori: "Sosyal medya"
+akis:
+  girdi: "/ig-reel ve bir video fikri"
+  islem: "ig-reel"
+  cikti: "puanlanmış kancalar, ekran yazısı, zamanlama"
+  adimlar:
+    - "fikirden kanca seçenekleri yazılıyor"
+    - "kancalar puanlanıyor"
+    - "ekran yazısı ve zamanlama çıkarılıyor"
 repo: https://github.com/Jakeschincariol/instagram-agent-skill
 gelistirici: "Jakeschincariol (GitHub)"
 lisans: "MIT"
