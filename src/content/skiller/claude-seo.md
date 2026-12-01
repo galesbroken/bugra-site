@@ -6,6 +6,7 @@ ozet: "Teknik SEO, şema, sitemap ve yapay zekâ araması denetimini Claude Code
 tarih: 2026-12-01
 taslak: true
 repo: https://github.com/AgriciDaniel/claude-seo
+gelistirici: "AgriciDaniel (GitHub)"
 lisans: "MIT"
 onkosul: "Bilgisayarında Claude Code kurulu olmalı. Aşağıdaki / ile başlayan komutlar terminale değil, Claude Code sohbet kutusuna yazılır."
 kurulum:

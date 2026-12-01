@@ -13,7 +13,12 @@
       "EJS",
       "crypto (AES-256-CBC, scrypt)"
     ],
-    "kurulum": "git clone https://github.com/bugrahvn/Burn-Note.git\ncd Burn-Note\nnpm install\nnpm start",
+    "kurulum": [
+      {
+        "baslik": "Depoyu indir, kur ve başlat",
+        "komut": "git clone https://github.com/bugrahvn/Burn-Note.git\ncd Burn-Note\nnpm install\nnpm start"
+      }
+    ],
     "github": "https://github.com/bugrahvn/Burn-Note",
     "api_aciklama": "BurnNote - Okununca Yok Olan Şifreli Not Servisi",
     "dil": "EJS",
@@ -42,7 +47,12 @@
       "HMAC-SHA256",
       "fetch"
     ],
-    "kurulum": "git clone https://github.com/bugrahvn/kinetics-js.git\ncd kinetics-js",
+    "kurulum": [
+      {
+        "baslik": "Depoyu indir",
+        "komut": "git clone https://github.com/bugrahvn/kinetics-js.git\ncd kinetics-js"
+      }
+    ],
     "github": "https://github.com/bugrahvn/kinetics-js",
     "api_aciklama": "🏋️‍♂️ High-performance Node.js SDK for centralized calorie, nutrition, and exercise tracking. Protected via dynamic HMAC-SHA256 request signing against data scraping.",
     "dil": "JavaScript",
@@ -74,7 +84,16 @@
       "EJS",
       "Chart.js"
     ],
-    "kurulum": "git clone https://github.com/bugrahvn/logstream.git\ncd logstream\nnpm install\ncp .env.example .env\nnpm start",
+    "kurulum": [
+      {
+        "baslik": "1. Depoyu indir ve bağımlılıkları kur",
+        "komut": "git clone https://github.com/bugrahvn/logstream.git\ncd logstream\nnpm install"
+      },
+      {
+        "baslik": "2. Ayar dosyasını oluştur, içini doldur (veritabanı ve anahtarlar), sonra başlat",
+        "komut": "cp .env.example .env\nnpm start"
+      }
+    ],
     "github": "https://github.com/bugrahvn/logstream",
     "api_aciklama": "🚀 Real-time distributed log monitoring and analysis panel powered by Node.js, Socket.io, and MySQL. Features a live streaming terminal UI, instant alert filtering, and multi-service token management.",
     "dil": "EJS",
@@ -107,7 +126,16 @@
       "Telegraf",
       "Chart.js"
     ],
-    "kurulum": "git clone https://github.com/bugrahvn/nodewatch.git\ncd nodewatch\nnpm install\ncp .env.example .env\nnpm start",
+    "kurulum": [
+      {
+        "baslik": "1. Depoyu indir ve bağımlılıkları kur",
+        "komut": "git clone https://github.com/bugrahvn/nodewatch.git\ncd nodewatch\nnpm install"
+      },
+      {
+        "baslik": "2. Ayar dosyasını oluştur, içini doldur (veritabanı ve anahtarlar), sonra başlat",
+        "komut": "cp .env.example .env\nnpm start"
+      }
+    ],
     "github": "https://github.com/bugrahvn/nodewatch",
     "api_aciklama": "SaaS-based Uptime & Performance Monitor built with Node.js, Express, and MySQL. Features an interactive Telegram Bot, enterprise-grade AES-256 encryption, and an automated zero-config database setup.",
     "dil": "EJS",

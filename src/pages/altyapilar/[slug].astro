@@ -32,7 +32,7 @@ const bolumler = [
   { id: 'ne', ad: 'Ne yapar' },
   ...(r.teknoloji?.length ? [{ id: 'teknoloji', ad: 'Teknoloji' }] : []),
   ...(r.onkosul?.length ? [{ id: 'onkosul', ad: 'Ön koşullar' }] : []),
-  ...(r.kurulum ? [{ id: 'kurulum', ad: 'Kurulum' }] : []),
+  ...(r.kurulum?.length ? [{ id: 'kurulum', ad: 'Kurulum' }] : []),
   ...(digerleri.length ? [{ id: 'diger', ad: 'Diğer projelerim' }] : []),
 ];
 ---
@@ -69,10 +69,10 @@ const bolumler = [
         </>
       )}
 
-      {r.kurulum && (
+      {r.kurulum?.length > 0 && (
         <>
           <h2 id="kurulum">Kurulum</h2>
-          <Komut baslik="Depoyu indir ve çalıştır" komut={r.kurulum} id="kurulum-komut" />
+          {r.kurulum.map((k, i) => <Komut baslik={k.baslik} komut={k.komut} id={`kurulum-${i}`} />)}
           <p class="soluk">Ortam değişkenleri ve ayrıntılar deponun <a href={`${r.github}#readme`} rel="noopener">README</a> dosyasında; lisans metni <a href={`${r.github}/blob/main/LICENSE`} rel="noopener">LICENSE</a> dosyasında.</p>
         </>
       )}

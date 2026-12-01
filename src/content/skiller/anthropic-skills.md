@@ -7,6 +7,7 @@ tarih: 2026-12-01
 kelime: claude
 taslak: true
 repo: https://github.com/anthropics/skills
+gelistirici: "Anthropic"
 lisans: "Skill başına ayrı (depodaki LICENSE dosyalarına bak)"
 onkosul: "Bilgisayarında Claude Code kurulu olmalı. Aşağıdaki / ile başlayan komutlar terminale değil, Claude Code sohbet kutusuna yazılır."
 kurulum:

@@ -7,6 +7,7 @@ tarih: 2026-12-01
 kelime: reels
 taslak: true
 repo: https://github.com/Jakeschincariol/instagram-agent-skill
+gelistirici: "Jakeschincariol (GitHub)"
 lisans: "MIT"
 onkosul: "Bilgisayarında Claude Code kurulu olmalı. Aşağıdaki / ile başlayan komutlar terminale değil, Claude Code sohbet kutusuna yazılır."
 kurulum:

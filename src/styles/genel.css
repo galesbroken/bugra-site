@@ -189,6 +189,7 @@ main { padding-block: 40px 72px; }
 .komut { margin: 0 0 16px; }
 .komut-bas { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.92rem; color: var(--soluk); margin-bottom: 8px; }
 .komut pre {
+
   margin: 0; padding: 16px 16px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--r);
   overflow-x: auto; color: var(--metin); line-height: 1.5; white-space: pre; scrollbar-width: thin;
 }
@@ -286,3 +287,4 @@ button:disabled, .dugme[aria-disabled='true'] { opacity: 0.5; cursor: not-allowe
 .onkosul { color: var(--soluk); }
 .onkosul strong { color: var(--metin); }
 .yazi h2[id] { scroll-margin-top: 24px; }
+.komut pre { padding-right: 24px; }

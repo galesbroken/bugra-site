@@ -27,7 +27,7 @@ const sema = [{
   author: { '@id': `${SITE.url}/#kisi` },
   mainEntityOfPage: url,
   image: `${SITE.url}/og.png`,
-  about: { '@type': 'SoftwareSourceCode', name: ad, codeRepository: d.repo },
+  about: { '@type': 'SoftwareSourceCode', name: ad, codeRepository: d.repo, author: { '@type': 'Organization', name: d.gelistirici } },
 }];
 const bolumler = [
   { id: 'ne', ad: 'Ne işe yarar' },
@@ -50,7 +50,7 @@ const bolumler = [
     <article class="yazi">
       <h1>{d.baslik}</h1>
       <p class="lede">{d.ozet}</p>
-      <Kunye yayin={d.tarih} guncelleme={d.guncelleme ?? d.tarih} ek={[{ ad: 'Lisans', deger: d.lisans }]} taslak={d.taslak} />
+      <Kunye yayin={d.tarih} guncelleme={d.guncelleme ?? d.tarih} ek={[{ ad: 'Geliştirici', deger: d.gelistirici }, { ad: 'Lisans', deger: d.lisans }]} taslak={d.taslak} />
       <div class="eylemler ust-eylem">
         <a class="dugme dugme-ana" href={d.repo} rel="noopener">Skill'e git (GitHub)</a>
         {d.kelime && <span class="etiket">Videodaki kısa link: <a href={`/${d.kelime}`}>bugra.site/{d.kelime}</a></span>}

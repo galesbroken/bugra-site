@@ -12,9 +12,10 @@ export interface Props {
   sema?: Record<string, unknown>[];
   ogTur?: 'website' | 'article';
   canonicalYok?: boolean;
+  semaYok?: boolean;
 }
 
-const { baslik, aciklama, yol = [], noindex = false, ogGorsel = '/og.png', sema = [], ogTur = 'website', canonicalYok = false } = Astro.props;
+const { baslik, aciklama, yol = [], noindex = false, ogGorsel = '/og.png', sema = [], ogTur = 'website', canonicalYok = false, semaYok = false } = Astro.props;
 const yolAdi = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const canonical = Astro.props.canonical ?? new URL(yolAdi, SITE.url).href;
 const ogUrl = new URL(ogGorsel, SITE.url).href;
@@ -92,7 +93,7 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="bugralogs: videolardaki araçlar, tek adreste." />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(tumSema)} />
+    {!semaYok && <script type="application/ld+json" set:html={JSON.stringify(tumSema)} />}
   </head>
   <body>
     <a class="atla" href="#icerik">İçeriğe geç</a>

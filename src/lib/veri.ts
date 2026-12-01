@@ -28,7 +28,7 @@ export function kelimeler(): Kelime[] {
 
 export type Altyapi = {
   ad: string; slug: string; baslik: string; seoBaslik?: string; seoAciklama?: string; onkosul?: string[]; programlamaDili?: string; dilGoster?: string; ozet: string; aciklama: string; teknoloji: string[];
-  kurulum: string; video: string | null; demo: string | null; gizle?: boolean; github: string;
+  kurulum: { baslik: string; komut: string }[]; video: string | null; demo: string | null; gizle?: boolean; github: string;
   api_aciklama: string; dil: string | null; lisans: string | null; konular: string[]; guncelleme: string;
 };
 
