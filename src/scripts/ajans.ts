@@ -18,7 +18,7 @@ if (kok) {
   const oynatDugme = kok.querySelector<HTMLButtonElement>('[data-ajans-oynat]');
   const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ADIM_MS = 5200; // mesajı okuyup paketi izlemeye yetecek süre
-  const GUNLUK_EN_COK = 7;
+  const GUNLUK_EN_COK = 9;
 
   let gsapMod: typeof import('gsap') | null = null;
   let zaman: gsap.core.Timeline | null = null;
@@ -38,22 +38,27 @@ if (kok) {
   }
 
   // Günlük: adımın satırları aralıklı düşer; liste en çok GUNLUK_EN_COK satır tutar
-  function gunlukYaz(a: Adim, temizle: boolean) {
+  function gunlukYaz(a: Adim, temizle: boolean, i = 0) {
     if (!gunluk) return;
     for (const t of gunlukSayac) clearTimeout(t);
     gunlukSayac = [];
-    if (temizle) { gunluk.replaceChildren(); satirNo = 0; }
+    const satirEkle = (kim: string, kime: string, ne: string, donus: boolean) => {
+      const li = document.createElement('li');
+      if (donus) li.className = 'donus';
+      const no = document.createElement('span'); no.className = 'g-no'; no.textContent = String(++satirNo).padStart(2, '0');
+      const k = document.createElement('span'); k.className = 'g-kim'; k.textContent = kime ? `${kim} > ${kime}` : kim;
+      const m = document.createElement('span'); m.className = 'g-ne'; m.textContent = ne;
+      li.append(no, k, m);
+      gunluk.append(li);
+      while (gunluk.children.length > GUNLUK_EN_COK) gunluk.firstElementChild?.remove();
+    };
+    // Elle bir adıma atlanınca günlük o adıma kadar olan satırlarla baştan kurulur (bağlam kopmasın)
+    if (temizle) {
+      gunluk.replaceChildren(); satirNo = 0;
+      for (const onceki of adimlar.slice(0, i)) for (const [kim, kime, ne] of onceki.gunluk) satirEkle(kim, kime, ne, onceki.rapor);
+    }
     a.gunluk.forEach(([kim, kime, ne], n) => {
-      const ekle = () => {
-        const li = document.createElement('li');
-        if (a.rapor) li.className = 'donus';
-        const no = document.createElement('span'); no.className = 'g-no'; no.textContent = String(++satirNo).padStart(2, '0');
-        const k = document.createElement('span'); k.className = 'g-kim'; k.textContent = kime ? `${kim} > ${kime}` : kim;
-        const m = document.createElement('span'); m.className = 'g-ne'; m.textContent = ne;
-        li.append(no, k, m);
-        gunluk.append(li);
-        while (gunluk.children.length > GUNLUK_EN_COK) gunluk.firstElementChild?.remove();
-      };
+      const ekle = () => satirEkle(kim, kime, ne, a.rapor);
       if (sakin || n === 0) ekle(); else gunlukSayac.push(window.setTimeout(ekle, n * 1300));
     });
   }
@@ -61,7 +66,7 @@ if (kok) {
   function durum(i: number, ilk = false) {
     const a = adimlar[i];
     if (!a) return;
-    const bastan = i <= simdiki;
+    const bastan = i !== simdiki + 1 || !oynuyor;
     simdiki = i;
     liler.forEach((li, n) => {
       li.classList.remove('aktif');
@@ -78,7 +83,9 @@ if (kok) {
     }
     if (pano) { pano.textContent = a.mesaj; pano.classList.toggle('rapor', a.rapor); }
     if (baslik) baslik.textContent = `${i + 1}. ${liler[i]?.querySelector('.aj-bas')?.textContent ?? ''}`;
-    gunlukYaz(a, bastan || ilk);
+    gunlukYaz(a, bastan || ilk, i);
+    const cubuk = kok!.querySelector<HTMLElement>('.aj-ilerleme span');
+    if (cubuk && !ilk) { cubuk.style.animation = 'none'; void cubuk.offsetWidth; cubuk.style.animation = ''; }
     if (avatar && pozlar[a.poz] && !avatar.src.endsWith(pozlar[a.poz])) avatar.src = pozlar[a.poz];
   }
 

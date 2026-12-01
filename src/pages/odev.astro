@@ -21,37 +21,48 @@ const sema = [{
   sema={sema}
 >
   <div class="odev-bas">
-    <div class="dar">
+    <div class="odev-metin">
       <h1>Son gece kiti: dört ücretsiz site</h1>
-      <p class="lede soluk">Sunumu ya da raporu son geceye bıraktıysan bu dört siteyi sırayla aç. Hepsinin ücretsiz kullanımı var.</p>
-      <p class="odev-fis" aria-label="Sıra">
-        {ODEV.map((a, i) => <a href={`#${a.id}`}><span class="odev-no">{i + 1}</span>{a.adim}</a>)}
-      </p>
+      <p class="lede soluk">Sunumu ya da raporu son geceye bıraktıysan bu dört siteyi sırayla aç.</p>
+      <a class="dugme dugme-ana" href={`#${ODEV[0].id}`}>İlk adımdan başla</a>
     </div>
-    <figure class="avatar-yan odev-avatar">
-      <img src={AVATAR.basparmak.kucuk} srcset={`${AVATAR.basparmak.kucuk} 256w, ${AVATAR.basparmak.src} 512w`} sizes="(min-width: 860px) 200px, 120px" width="256" height="256" alt={AVATAR.basparmak.alt} fetchpriority="high" />
-    </figure>
+    <div class="odev-fis-kap">
+      <img class="odev-avatar" src={AVATAR.basparmak.kucuk} width="256" height="256" alt={AVATAR.basparmak.alt} fetchpriority="high" />
+      <nav class="fis" aria-label="Kitin dört adımı">
+        <p class="fis-bas">son gece kiti</p>
+        <ol>
+          {ODEV.map((a, i) => (
+            <li style={`--i:${i}`}><a href={`#${a.id}`}><span class="fis-no">{i + 1}</span><span class="fis-ad">{a.adim}<small>{a.ad}</small></span><span class="fis-tl">0 TL</span></a></li>
+          ))}
+        </ol>
+        <p class="fis-toplam" style={`--i:${ODEV.length}`}><span>toplam</span><strong>0 TL</strong></p>
+      </nav>
+    </div>
   </div>
 
   <ol class="odev-liste">
     {ODEV.map((a, i) => (
-      <li class="odev-kart ac" id={a.id}>
+      <li class="odev-kart" id={a.id}>
         <div class="odev-sol">
-          <span class="odev-no buyuk" aria-hidden="true">{i + 1}</span>
+          <span class="odev-no" aria-hidden="true">{i + 1}</span>
           <p class="odev-adim">{a.adim}</p>
         </div>
         <div class="odev-govde">
           <h2>{a.ad}</h2>
           <p>{a.eskiAd && `Eski adı ${a.eskiAd}. `}{a.neYapar}</p>
+          <ul class="odev-rozet" aria-label="Ücretsiz kullanımın özeti">
+            {a.rozetler.map((r) => <li>{r}</li>)}
+          </ul>
           <dl class="odev-dl">
             <div><dt>Ne zaman</dt><dd>{a.neZaman}</dd></div>
             <div><dt>Ücretsiz sınırı</dt><dd>{a.ucretsiz} <a href={a.kaynak.url} rel="noopener">Kaynak: {a.kaynak.ad}</a></dd></div>
           </dl>
           <a class="dugme dugme-ana" href={a.link} rel="noopener">{a.linkAd}</a>
+          {ODEV[i + 1] && <a class="odev-sonraki" href={`#${ODEV[i + 1].id}`}>Sonraki adım: {ODEV[i + 1].adim}</a>}
         </div>
       </li>
     ))}
   </ol>
 
-  <p class="soluk dar alt-not">Ücretsiz sınırları {tarihYaz(ODEV_DOGRULAMA)} tarihinde her sitenin kendi sayfasından okudum; değişmiş olabilir, kaynak bağlantısından kontrol et. Bağlantıların hiçbiri reklam ya da ortaklık bağlantısı değil. Videodaki diğer araçlar <a href="/araclar">dizinde</a>.</p>
+  <p class="soluk dar alt-not">Sınırları {tarihYaz(ODEV_DOGRULAMA)} tarihinde her sitenin kendi sayfasından okudum; değişmiş olabilir, kaynak bağlantısından kontrol et. Bağlantıların hiçbiri reklam ya da ortaklık bağlantısı değil. Videodaki diğer araçlar <a href="/araclar">dizinde</a>.</p>
 </Base>

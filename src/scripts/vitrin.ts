@@ -81,7 +81,7 @@ if (kok) {
         .add(vur(2), 2.65)
         .to(paket, { scale: 3, opacity: 0, duration: 0.4, ease: 'power2.out' }, 2.65)
         .to(tik, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(4)' }, 2.75)
-        .call(() => akis.classList.remove('oynuyor'), [], 3.2);
+        .call(() => { akis.classList.remove('oynuyor'); for (const a of adimlar) a.classList.remove('sonuk'); }, [], 3.2);
       zamanlar.set(akis, tl);
       return tl;
     }

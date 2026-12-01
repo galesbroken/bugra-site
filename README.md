@@ -23,6 +23,7 @@ npm run repolar    # github.com/bugrahvn açık repolarını src/data/altyapilar
 | Ücretsiz skill paketi | Dosyayı `public/indir/` altına koy, `src/lib/paket.ts` içinde `dosya` alanını doldur (boşken /paket "hazırlanıyor" gösterir, noindex) |
 | Altyapı kartı önizlemesi | `altyapilar.json` içinde `onizleme: { src, alt }` (yoksa kurulum komutundan yer tutucu) |
 | Avatar pozları | `public/img/avatar/` + `src/site.ts` içindeki `AVATAR` |
+| Son gece kiti (/odev) | `src/data/odev.ts` (dört araç, ücretsiz sınırları resmî sayfadan; `ODEV_DOGRULAMA` tarihini güncelle). Sayfa, terminaldeki `odev` komutu ve arama dizini buradan beslenir |
 | Demo | `src/pages/demo/<ad>.astro`, düzen `src/layouts/Demo.astro`, durum `src/lib/demo-durum.ts` (yalnız tarayıcı: localStorage + URL #) |
 
 Taslak yazı (`taslak: true`): sayfası açılır ama `noindex` ve sitemap dışıdır. Deneyim alanları (`neIseYaradi`, `hata`, `ekranlar`) dolunca `taslak: false` yapılır.
@@ -34,6 +35,8 @@ Taslak yazı (`taslak: true`): sayfası açılır ama `noindex` ve sitemap dış
 - **GSAP** npm'den paketlenir (CDN yok) ve yalnız ilgili bölüm ekrana yaklaşınca dinamik `import()` ile yüklenir (`src/scripts/vitrin.ts`, `src/scripts/ajans.ts`).
 - Scroll ile açılma ve sayfa geçişleri saf CSS (`animation-timeline: view()`, `@view-transition`); desteklemeyen tarayıcıda içerik olduğu gibi durur. `prefers-reduced-motion` açıkken hareket kapanır, JS yoksa içerik görünür kalır.
 - Tasarım denetimi: Hallmark `sloplint` (CSS'in ilk satırındaki damga silinmez).
+
+- **İlk boyama:** bölüm betikleri (terminal, vitrin, ajans) `Base.astro` içinden ilk boyamadan sonra dinamik yüklenir; katlama altındaki `.bolum` bölümleri `content-visibility: auto`. Yeni bölüm betiği eklerken sayfaya doğrudan `<script>` koyma, aynı yere ekle.
 
 ## Yayın
 

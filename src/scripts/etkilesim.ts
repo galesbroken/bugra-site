@@ -31,8 +31,8 @@ if (ince && !sakin) {
         const k = kart.getBoundingClientRect();
         const x = (e.clientX - k.left) / k.width;
         const y = (e.clientY - k.top) / k.height;
-        kart.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
-        kart.style.setProperty('--rx', `${((0.5 - y) * 7).toFixed(2)}deg`);
+        kart.style.setProperty('--ry', `${((x - 0.5) * 14).toFixed(2)}deg`);
+        kart.style.setProperty('--rx', `${((0.5 - y) * 10).toFixed(2)}deg`);
         kart.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
         kart.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
       });

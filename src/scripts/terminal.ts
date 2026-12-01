@@ -29,6 +29,7 @@ if (kok && cikti && form && girdi && hamVeri) {
   let gecmisYer = -1;
   let sira = 0; // aynı komutun satırları kademeli gelsin
   let mesgul = false;
+  let dokunuldu = false;
 
   const kucuk = (s: string) => s.toLocaleLowerCase('tr');
   const bekle = (ms: number) => new Promise((r) => setTimeout(r, sakin ? 0 : ms));
@@ -294,6 +295,7 @@ if (kok && cikti && form && girdi && hamVeri) {
     const metin = ham.trim();
     if (!metin || mesgul) return;
     cikti!.classList.remove('acilis');
+    if (dokunuldu) kok!.classList.add('genis'); // ziyaretçi kullanmaya başlayınca çıktı alanı büyür
     sira = 0;
     const p = document.createElement('p'); p.className = 'ts ts-komut'; p.textContent = metin; ekle(p);
     if (gecmis[gecmis.length - 1] !== metin) gecmis.push(metin);
@@ -318,8 +320,10 @@ if (kok && cikti && form && girdi && hamVeri) {
     } finally {
       mesgul = false;
       // Çıktı uzunsa komut satırı üstte kalsın: ziyaretçi baştan okur, gerisini kaydırır
-      const tasti = cikti!.scrollHeight - p.offsetTop > cikti!.clientHeight;
-      cikti!.scrollTop = tasti ? p.offsetTop - 8 : cikti!.scrollHeight;
+      // Çıktı kutuya sığıyorsa sona kay (eylemler görünsün); sığmıyorsa komut satırı üstte kalsın
+      const tasti = cikti!.scrollHeight - p.offsetTop > cikti!.clientHeight + 8;
+      const uzunListe = ad === 'help' || (ad === 'skill' && !arg.startsWith('info'));
+      cikti!.scrollTop = tasti && uzunListe ? p.offsetTop - 8 : cikti!.scrollHeight;
     }
   }
 
@@ -390,6 +394,20 @@ if (kok && cikti && form && girdi && hamVeri) {
     if (!b) return;
     void calistir(b.dataset.komut ?? '');
   });
+
+  // Açılıştan sonra ziyaretçi dokunmadıysa terminal kendi kendine `skill list` yazar: boş kutu yerine tıklanabilir liste
+  for (const olay of ['pointerdown', 'keydown', 'focusin']) kok.addEventListener(olay, () => { dokunuldu = true; }, { once: true });
+  if (!sakin) {
+    window.setTimeout(async () => {
+      const k = kok.getBoundingClientRect();
+      if (dokunuldu || k.bottom < 0 || k.top > innerHeight) return;
+      const komut = 'skill list';
+      for (let i = 1; i <= komut.length && !dokunuldu; i++) { girdi.placeholder = komut.slice(0, i); await bekle(70); }
+      await bekle(350);
+      girdi.placeholder = 'help';
+      if (!dokunuldu) void calistir(komut);
+    }, 3200);
+  }
 
   // Sayfanın başka yerinden komut çalıştırma (ör. vitrin kartındaki "terminalde aç")
   document.addEventListener('term:calistir', (e) => {

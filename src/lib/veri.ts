@@ -56,7 +56,7 @@ export type VitrinOge = {
   id: string; ad: string; ozet: string; tur: 'skill' | 'arac'; kategori: string;
   girdi: string; islem: string; cikti: string; adimlar: string[]; komut: string; repo: string; yol: string; kelime: string; lisans: string;
 };
-const kimlik = (s: string) => s.toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const kimlik = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export async function vitrin(): Promise<VitrinOge[]> {
   const sk = (await getCollection('skiller')).sort((a, b) => a.id.localeCompare(b.id));

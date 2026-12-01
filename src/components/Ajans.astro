@@ -126,11 +126,16 @@ const pozlar = Object.fromEntries([...new Set(ADIMLAR.map((a) => a.poz))].map((p
             <rect class="dg-kutu" x={AA.x} y={b.cy - KH / 2} width={AA.w} height={KH} rx="6" />
             <text class="dg-yazi" x={AA.x + 9} y={b.cy + 0.5}>geçici alt ajan</text>
           </g>
-          <rect class="dg-paket" data-ajans-paket x="-7" y="-7" width="14" height="14" rx="3" />
+          <g class="dg-lejant" aria-hidden="true">
+            <rect class="dg-ornek" x="212" y={Y - 62} width="14" height="14" rx="3" /><text class="dg-not" x="234" y={Y - 55}>görev iner</text>
+            <rect class="dg-ornek rapor" x="212" y={Y - 36} width="14" height="14" rx="3" /><text class="dg-not" x="234" y={Y - 29}>rapor çıkar</text>
+          </g>
+          <rect class="dg-paket" data-ajans-paket x="-10" y="-10" width="20" height="20" rx="5" />
         </svg>
       </div>
       <div class="aj-yan" data-js>
         <p class="aj-yan-bas guclu" data-ajans-baslik>1. {ADIMLAR[0].bas}</p>
+        <div class="aj-ilerleme" aria-hidden="true"><span></span></div>
         <pre class="aj-mesaj aj-pano" data-ajans-mesaj aria-live="polite">{ADIMLAR[0].mesaj}</pre>
         <p class="aj-yan-bas">günlük</p>
         <ol class="aj-gunluk" data-ajans-gunluk aria-label="Oturum günlüğü"></ol>

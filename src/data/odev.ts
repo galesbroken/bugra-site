@@ -4,12 +4,13 @@ export const ODEV_DOGRULAMA = '2026-12-01';
 
 export type OdevArac = {
   id: string; adim: string; ad: string; eskiAd?: string; neYapar: string; neZaman: string;
-  ucretsiz: string; kaynak: { ad: string; url: string }; link: string; linkAd: string;
+  ucretsiz: string; rozetler: string[]; kaynak: { ad: string; url: string }; link: string; linkAd: string;
 };
 
 export const ODEV: OdevArac[] = [
   {
     id: 'gemini-notebook',
+    rozetler: ['Gmail ile ücretsiz','100 not defteri','defter başına 50 kaynak'],
     adim: 'Anla',
     ad: 'Gemini Notebook',
     eskiAd: 'NotebookLM',
@@ -22,6 +23,7 @@ export const ODEV: OdevArac[] = [
   },
   {
     id: 'google-akademik',
+    rozetler: ['ücretsiz arama','hazır atıf biçimleri'],
     adim: 'Kaynak bul',
     ad: 'Google Akademik',
     neYapar: 'Makale, tez ve kitap arar. Sonucun altındaki “Alıntı yap” bağlantısı kaynağı APA gibi biçimlerde hazır verir.',
@@ -33,6 +35,7 @@ export const ODEV: OdevArac[] = [
   },
   {
     id: 'gamma',
+    rozetler: ['400 kredi','komut başına 10 slayt','kredi kartı istemez'],
     adim: 'Sunumu çıkar',
     ad: 'Gamma',
     neYapar: 'Yapıştırdığın özeti ya da yüklediğin PDF’i slaytlara çevirir.',
@@ -44,6 +47,7 @@ export const ODEV: OdevArac[] = [
   },
   {
     id: 'zotero',
+    rozetler: ['ücretsiz','açık kaynak','300 MB eşitleme'],
     adim: 'Kaynakçayı düzelt',
     ad: 'Zotero',
     neYapar: 'Kaynaklarını toplar, düzenler ve kaynakçayı seçtiğin atıf biçiminde üretir.',

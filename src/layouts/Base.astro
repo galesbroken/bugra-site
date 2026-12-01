@@ -177,6 +177,19 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
       const bosta = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 600));
       bosta(() => { void import('../scripts/etkilesim.ts'); });
 
+      // Kopyalanan komutu kısa süre ekranın altında gösterir (ne kopyalandığı belli olsun)
+      let tostSayac: number | undefined;
+      function tost(metin: string) {
+        let el = document.getElementById('tost');
+        if (!el) { el = document.createElement('div'); el.id = 'tost'; el.className = 'tost'; el.setAttribute('role', 'status'); document.body.append(el); }
+        const bas = document.createElement('strong'); bas.textContent = 'Panoya kopyalandı';
+        const kod = document.createElement('code'); kod.textContent = metin;
+        el.replaceChildren(bas, kod);
+        el.classList.remove('acik'); void el.offsetWidth; el.classList.add('acik');
+        clearTimeout(tostSayac);
+        tostSayac = window.setTimeout(() => el?.classList.remove('acik'), 3200);
+      }
+
       // Kopyala düğmeleri: JS yoksa düğme gizli kalır, komut yine seçilebilir.
       for (const b of document.querySelectorAll<HTMLButtonElement>('button.kopyala')) {
         b.hidden = false;
@@ -189,6 +202,7 @@ const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
             await navigator.clipboard.writeText(metin);
             b.dataset.durum = 'tamam';
             b.textContent = 'Kopyalandı';
+            tost(metin);
             setTimeout(() => { b.dataset.durum = ''; b.textContent = etiket; }, 1800);
           } catch { b.textContent = 'Seçip kopyala'; }
         });

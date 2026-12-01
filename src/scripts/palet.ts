@@ -69,7 +69,11 @@ function ciz() {
     const oz = document.createElement('span'); oz.className = 'p-oz';
     // Eşleşme yalnız görünmeyen ek metindeyse (ör. araç adı, özet) o parçayı göster: neden çıktığı belli olsun
     const gizliEslesme = q && !kucuk(k.b).includes(q) && !kucuk(k.o).includes(q) && k.a && kucuk(k.a).includes(q);
-    if (gizliEslesme) { const i = kucuk(k.a!).indexOf(q); const bas = Math.max(0, i - 28); vurgula(oz, (bas ? '…' : '') + k.a!.slice(bas, i + q.length + 44), q); }
+    if (gizliEslesme) { const i = kucuk(k.a!).indexOf(q); const a = k.a!; let bas = Math.max(0, i - 28); let son = Math.min(a.length, i + q.length + 44);
+      // Parçayı kelime sınırından kes
+      if (bas > 0) { const b = a.indexOf(' ', bas); if (b > -1 && b < i) bas = b + 1; }
+      if (son < a.length) { const s = a.lastIndexOf(' ', son); if (s > i + q.length) son = s; }
+      vurgula(oz, (bas ? '… ' : '') + a.slice(bas, son) + (son < a.length ? ' …' : ''), q); }
     else vurgula(oz, k.o, q);
     const tur = document.createElement('span'); tur.className = 'p-tur'; tur.textContent = k.t;
     a.append(ad, oz, tur);

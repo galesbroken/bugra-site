@@ -24,7 +24,7 @@ const veri = {
   avatar: Object.fromEntries(Object.entries(AVATAR).filter(([k]) => k !== 'profil').map(([k, v]) => [k, (v as { kucuk: string }).kucuk])),
 };
 const ilk = vt[0];
-const cipler = ['help', 'skill list', ...(ilk ? [`demo ${ilk.id}`] : []), 'odev', 'ajans', 'whoami'];
+const cipler = ['help', 'skill list', ...(ilk ? [`demo ${ilk.id}`] : []), 'odev', 'ajans'];
 const acilis = [
   { m: `${say.kelime} DM kelimesi, ${say.skill + say.site} yazı`, s: 'ts-tamam' },
   { m: `${say.proje} açık kaynak proje`, s: 'ts-tamam' },
