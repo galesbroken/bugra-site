@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Satirlar from '../../components/Satirlar.astro';
+import { altyapilar } from '../../lib/veri';
+import { SITE } from '../../site';
+
+const liste = altyapilar();
+const ogeler = liste.map((r) => ({
+  url: `/altyapilar/${r.slug}`,
+  ad: r.baslik,
+  ozet: r.ozet,
+  yan: [r.dil, r.lisans].filter(Boolean).join(', '),
+}));
+const sema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'bugralogs açık kaynak altyapılar',
+  itemListElement: liste.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/altyapilar/${r.slug}`, name: r.baslik })),
+}];
+---
+<Base
+  baslik="Açık kaynak altyapılar: Node.js projeleri ve kaynak kodu | bugralogs"
+  aciklama="Kendi yazdığım açık kaynak Node.js projeleri: şifreli not, log izleme, uptime takibi ve besin verisi istemcisi. Ne yaptığını oku, kodu GitHub'dan al."
+  yol={[{ ad: 'Altyapılar', url: '/altyapilar' }]}
+  sema={sema}
+>
+  <div class="dar bolum-giris">
+    <h1>Altyapılar</h1>
+    <p class="lede soluk">GitHub'da açık kaynak olarak paylaştığım projeler. Hepsi MIT lisanslı; kodu alıp kendi projende kullanabilirsin. Tarayıcıda denenebilir demolar sırayla eklenecek.</p>
+  </div>
+  <Satirlar ogeler={ogeler} />
+  <p class="soluk alt-not">Tüm depolar: <a href={SITE.github} rel="me noopener">github.com/bugrahvn</a></p>
+</Base>

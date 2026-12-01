@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Satirlar from '../../components/Satirlar.astro';
+import { getCollection } from 'astro:content';
+
+const liste = (await getCollection('siteler')).sort((a, b) => b.data.tarih.getTime() - a.data.tarih.getTime());
+const ogeler = liste.map((y) => ({
+  url: `/siteler/${y.id}`,
+  ad: y.data.baslik,
+  ozet: y.data.ozet,
+  yan: y.data.ucret.startsWith('Ücretsiz') ? 'ücretsiz' : y.data.ucret,
+  taslak: y.data.taslak,
+}));
+---
+<Base
+  baslik="Ücretsiz web siteleri: ne işe yarar, nasıl kullanılır | bugralogs"
+  aciklama="Site sahiplerine ve işletmelere iş gördüren ücretsiz web siteleri: hız ölçümü, Google görünürlüğü, görsel sıkıştırma. Adım adım kullanımı gör, hemen dene."
+  yol={[{ ad: 'Siteler', url: '/siteler' }]}
+>
+  <div class="dar bolum-giris">
+    <h1>Siteler</h1>
+    <p class="lede soluk">Kurulum gerektirmeyen, tarayıcıda açıp kullandığım ücretsiz web siteleri. Her yazıda izleyeceğin adımlar ve neye bakacağın var.</p>
+  </div>
+  <Satirlar ogeler={ogeler} />
+</Base>

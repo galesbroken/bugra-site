@@ -1,0 +1,70 @@
+---
+// DM linki iniş sayfası: bugra.site/<kelime>. Veri src/data/kelimeler.csv'den gelir.
+// Tüm kelime sayfaları noindex, follow (ince sayfa); link değeri ilgili yazıya ve kaynağa akar.
+import Base from '../layouts/Base.astro';
+import Komut from '../components/Komut.astro';
+import { getCollection } from 'astro:content';
+import { kelimeler, type Kelime } from '../lib/veri';
+
+export async function getStaticPaths() {
+  const [sk, si] = await Promise.all([getCollection('skiller'), getCollection('siteler')]);
+  const yazilar = new Map([
+    ...sk.map((y) => [`/skiller/${y.id}`, y.data.baslik] as const),
+    ...si.map((y) => [`/siteler/${y.id}`, y.data.baslik] as const),
+  ]);
+  const ekler = import.meta.glob<{ Content: any }>('../kelime-ekleri/*.md', { eager: true });
+  return kelimeler().map((k) => {
+    if (k.ic_yazi && !yazilar.has(k.ic_yazi)) throw new Error(`kelimeler.csv: "${k.kelime}" için iç yazı bulunamadı: ${k.ic_yazi}`);
+    if (!k.hedef && !k.ic_yazi) throw new Error(`kelimeler.csv: "${k.kelime}" için hedef ya da iç yazı gerekli`);
+    const ek = ekler[`../kelime-ekleri/${k.kelime}.md`];
+    return { params: { kelime: k.kelime }, props: { k, yaziBaslik: yazilar.get(k.ic_yazi) ?? '', Ek: ek?.Content ?? null } };
+  });
+}
+
+const { k, yaziBaslik, Ek } = Astro.props as { k: Kelime; yaziBaslik: string; Ek: any };
+const diger = kelimeler().filter((x) => x.kelime !== k.kelime);
+const anaUrl = k.hedef || k.ic_yazi;
+const anaEtiket = k.hedef ? (k.hedef_etiket || 'Aç') : 'Yazıyı oku';
+const satirSay = k.komut ? k.komut.split('\n').length : 0;
+---
+<Base
+  baslik={`${k.baslik} | bugralogs`}
+  aciklama={`${k.ozet} Linki ve kurulumu bu sayfada.`.slice(0, 160)}
+  yol={[{ ad: k.ad, url: `/${k.kelime}` }]}
+  noindex
+>
+  <div class="dm">
+    <div class="dar">
+      <p class="dm-kelime">bugra.site/{k.kelime}</p>
+      <h1>{k.baslik}</h1>
+      <p class="lede soluk">{k.ozet}</p>
+      <div class="eylemler ust-eylem">
+        <a class="dugme dugme-ana" href={anaUrl} rel={k.hedef ? 'noopener' : undefined}>{anaEtiket}</a>
+        {k.hedef && k.ic_yazi && <a class="dugme dugme-ikinci" href={k.ic_yazi}>Yazıyı oku</a>}
+      </div>
+
+      {k.komut && <Komut baslik={satirSay > 1 ? 'Kurulum komutları' : 'Kurulum komutu'} komut={k.komut} id="komut" />}
+
+      {Ek && <div class="yazi"><Ek /></div>}
+
+      {k.ic_yazi && yaziBaslik && (
+        <p>Kurulum adımları ve kendi notlarım: <a href={k.ic_yazi}>{yaziBaslik}</a></p>
+      )}
+    </div>
+    <figure>
+      <img src="/img/bugi-isaret.svg" width="400" height="640" alt="Bugi bilgi kartını gösteriyor" />
+    </figure>
+  </div>
+
+  {diger.length > 0 && (
+    <section class="bolum" aria-labelledby="diger-baslik">
+      <div class="bolum-bas">
+        <h2 id="diger-baslik">Diğer videolardaki araçlar</h2>
+        <p><a href="/araclar">Tüm dizin</a></p>
+      </div>
+      <ul class="kelimeler">
+        {diger.map((x) => <li><a href={`/${x.kelime}`} title={x.ad}><span class="yol-on">/</span>{x.kelime}</a></li>)}
+      </ul>
+    </section>
+  )}
+</Base>

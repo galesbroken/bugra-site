@@ -1,0 +1,30 @@
+---
+// Demo sayfa şablonu. Yeni demo: src/pages/demo/<ad>.astro oluştur, bu düzeni kullan,
+// durumu src/lib/demo-durum.ts ile yalnız tarayıcıda tut. Gerçek demo indekslenir (noindex=false).
+import Base from './Base.astro';
+
+export interface Props {
+  ad: string;          // URL adı: /demo/<ad>
+  baslik: string;
+  aciklama: string;
+  repo?: string;       // ilgili GitHub deposu
+  noindex?: boolean;
+}
+const { ad, baslik, aciklama, repo, noindex = false } = Astro.props;
+---
+<Base
+  baslik={`${baslik} | bugralogs demo`}
+  aciklama={aciklama}
+  yol={[{ ad: 'Demolar', url: '/demo' }, { ad: baslik, url: `/demo/${ad}` }]}
+  noindex={noindex}
+>
+  <div class="dar bolum-giris">
+    <h1>{baslik}</h1>
+    <p class="lede soluk">{aciklama}</p>
+    <p class="soluk">Girdiğin veri yalnız bu tarayıcıda kalır; sunucuya gönderilmez.{repo && <> Kaynak kodu: <a href={repo} rel="noopener">GitHub</a>.</>}</p>
+  </div>
+  <div class="demo-alan">
+    <slot />
+  </div>
+  <noscript><p class="soluk">Bu demo tarayıcıda JavaScript ile çalışır.</p></noscript>
+</Base>

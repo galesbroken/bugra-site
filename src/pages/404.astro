@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  baslik="Sayfa bulunamadı | bugralogs"
+  aciklama="Aradığın sayfa burada değil. Araç dizininden adını arayarak bulabilir ya da ana sayfaya dönebilirsin."
+  noindex
+>
+  <div class="ortala-dikey">
+    <div class="dar">
+      <p class="dm-kelime">404</p>
+      <h1>Bu adreste bir şey yok.</h1>
+      <p class="lede soluk">Link eksik kopyalanmış ya da araç adı değişmiş olabilir. DM'den gelen bir kelimeyse dizinde ara.</p>
+      <div class="eylemler">
+        <a class="dugme dugme-ana" href="/araclar">Dizinde ara</a>
+        <a class="dugme dugme-ikinci" href="/">Ana sayfa</a>
+      </div>
+    </div>
+    <figure class="hakkimda-gorsel">
+      <img src="/img/bugi-saskin.svg" width="400" height="640" alt="Bugi şaşkın" />
+    </figure>
+  </div>
+</Base>

@@ -1,0 +1,61 @@
+---
+// Dizin: her araç tek satır. Yazısı olan araç yazıya bağlanır, DM kelimesi satırda etiket olarak durur.
+import Base from '../layouts/Base.astro';
+import Satirlar from '../components/Satirlar.astro';
+import { kelimeler, altyapilar, yazilar } from '../lib/veri';
+
+const yz = await yazilar();
+const kl = kelimeler();
+const kelimeYazi = new Map(kl.filter((k) => k.ic_yazi).map((k) => [k.ic_yazi, k.kelime]));
+
+const ogeler = [
+  ...yz.map((y) => {
+    const kel = y.kelime ?? kelimeYazi.get(y.yol);
+    return {
+      url: y.yol, ad: y.baslik, ozet: y.ozet, taslak: y.taslak,
+      yan: [y.tur, kel ? `/${kel}` : ''].filter(Boolean).join(' '),
+      arama: `${y.baslik} ${y.ozet} ${y.tur} ${kel ?? ''}`,
+    };
+  }),
+  ...kl.filter((k) => !k.ic_yazi).map((k) => ({
+    url: `/${k.kelime}`, ad: k.ad, ozet: k.ozet, yan: `/${k.kelime}`,
+    arama: `${k.ad} ${k.baslik} ${k.ozet} ${k.kelime}`,
+  })),
+  ...altyapilar().map((r) => ({
+    url: `/altyapilar/${r.slug}`, ad: r.baslik, ozet: r.ozet, yan: 'altyapı',
+    arama: `${r.baslik} ${r.ozet} ${(r.teknoloji ?? []).join(' ')} altyapı`,
+  })),
+];
+---
+<Base
+  baslik="Araç dizini: videolardaki tüm skill, site ve repolar | bugralogs"
+  aciklama="@bugralogs videolarında geçen tüm araçlar tek listede: Claude skill'leri, ücretsiz siteler, açık kaynak repolar. Adını yaz, aradığını saniyede bul."
+  yol={[{ ad: 'Dizin', url: '/araclar' }]}
+>
+  <div class="dar bolum-giris">
+    <h1>Araç dizini</h1>
+    <p class="lede soluk">Videolarda geçen her araç burada bir kez yer alır. Yanındaki kısa yol, DM'de gönderdiğim kelimedir.</p>
+  </div>
+  <div class="filtre">
+    <label for="filtre">Ara</label>
+    <input id="filtre" type="search" placeholder="ör. pdf, seo, claude" autocomplete="off" enterkeyhint="search" />
+    <p class="filtre-yok" id="filtre-yok" aria-live="polite"></p>
+  </div>
+  <Satirlar ogeler={ogeler} filtreli />
+</Base>
+
+<script>
+  const kutu = document.getElementById('filtre') as HTMLInputElement | null;
+  const bilgi = document.getElementById('filtre-yok');
+  const satirlar = [...document.querySelectorAll<HTMLElement>('[data-filtre-liste] > li')];
+  kutu?.addEventListener('input', () => {
+    const q = kutu.value.trim().toLocaleLowerCase('tr');
+    let gorunen = 0;
+    for (const s of satirlar) {
+      const uy = !q || (s.dataset.arama ?? '').includes(q);
+      s.hidden = !uy;
+      if (uy) gorunen++;
+    }
+    if (bilgi) bilgi.textContent = gorunen ? '' : 'Bu adla bir araç yok. Kelimeyi kısaltıp yeniden dene.';
+  });
+</script>

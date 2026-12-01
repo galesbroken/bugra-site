@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Satirlar from '../../components/Satirlar.astro';
+import { getCollection } from 'astro:content';
+
+const liste = (await getCollection('skiller')).sort((a, b) => b.data.tarih.getTime() - a.data.tarih.getTime());
+const ogeler = liste.map((y) => ({
+  url: `/skiller/${y.id}`,
+  ad: y.data.baslik,
+  ozet: y.data.ozet,
+  yan: y.data.lisans.length < 12 ? y.data.lisans : 'lisans depoda',
+  taslak: y.data.taslak,
+}));
+---
+<Base
+  baslik="Claude skill'leri: kurulum ve deneyim yazıları | bugralogs"
+  aciklama="Claude Code ve yapay zekâ ajanları için skill'ler: ne işe yarar, nasıl kurulur, denerken hangi hatayla karşılaşılır. Komutu kopyala, skill'i hemen kur."
+  yol={[{ ad: 'Skiller', url: '/skiller' }]}
+>
+  <div class="dar bolum-giris">
+    <h1>Skiller</h1>
+    <p class="lede soluk">Claude'a ve diğer yapay zekâ ajanlarına yeni yetenek ekleyen skill'ler. Her yazıda kurulum komutu ve kendi denememden notlar var.</p>
+  </div>
+  <Satirlar ogeler={ogeler} />
+</Base>

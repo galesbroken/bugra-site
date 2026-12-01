@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { HESAPLAR } from '../site';
+const sema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'İletişim',
+  url: 'https://bugra.site/iletisim',
+  mainEntity: { '@id': 'https://bugra.site/#kisi' },
+}];
+---
+<Base
+  baslik="İletişim: bugralogs'a nasıl ulaşılır | bugralogs"
+  aciklama="Soru, araç önerisi ya da hata bildirimi için bugralogs'a ulaşma yolları. Hesaplardan birini seç, mesajını kısa ve net yaz; okuyup dönerim."
+  yol={[{ ad: 'İletişim', url: '/iletisim' }]}
+  sema={sema}
+>
+  <div class="yazi">
+    <h1>İletişim</h1>
+    <p class="lede">Bir aracı denerken takıldıysan, anlatmamı istediğin bir skill varsa ya da sitede yanlış bir bilgi gördüysen yaz.</p>
+    <ul class="satirlar iletisim-liste">
+      {HESAPLAR.map((h) => (
+        <li class="satir">
+          <a class="satir-link" href={h.url} rel="me noopener">
+            <span class="satir-ad">{h.ad}</span>
+            <span class="satir-ozet">{h.ad === 'GitHub' ? 'Bir projede hata bulduysan depoda issue aç.' : 'Mesaj at, DM\'den dönerim.'}</span>
+            <span class="satir-yan">{h.kullanici}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="soluk">Bu sitede form yok; mesajın doğrudan seçtiğin platformdan gelir.</p>
+  </div>
+</Base>

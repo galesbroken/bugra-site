@@ -1,0 +1,31 @@
+---
+// Şablon örneği: yeni demolar bu dosya kopyalanarak başlar. noindex.
+import Demo from '../../layouts/Demo.astro';
+---
+<Demo ad="ornek" baslik="Örnek demo şablonu" aciklama="Yeni demolar için başlangıç şablonu: not yaz, tarayıcıya kaydet, linkle paylaş." noindex>
+  <div class="filtre">
+    <label for="not">Not</label>
+    <textarea id="not" rows="5" class="demo-not"></textarea>
+  </div>
+  <div class="eylemler">
+    <button class="dugme dugme-ana" type="button" id="kaydet">Tarayıcıya kaydet</button>
+    <button class="dugme dugme-ikinci" type="button" id="paylas">Paylaşım linki oluştur</button>
+    <button class="dugme dugme-ikinci" type="button" id="temizle">Temizle</button>
+  </div>
+  <p class="filtre-yok" id="durum" aria-live="polite"></p>
+</Demo>
+
+<script>
+  import { demoDurum } from '../../lib/demo-durum';
+  const d = demoDurum<{ not: string }>('ornek', { not: '' });
+  const alan = document.getElementById('not') as HTMLTextAreaElement;
+  const durum = document.getElementById('durum')!;
+  alan.value = d.oku().not;
+  document.getElementById('kaydet')!.addEventListener('click', () => { d.kaydet({ not: alan.value }); durum.textContent = 'Kaydedildi (yalnız bu tarayıcıda).'; });
+  document.getElementById('paylas')!.addEventListener('click', async () => {
+    const link = d.paylasimLinki({ not: alan.value });
+    history.replaceState(null, '', link);
+    try { await navigator.clipboard.writeText(link); durum.textContent = 'Link kopyalandı.'; } catch { durum.textContent = 'Link adres çubuğunda.'; }
+  });
+  document.getElementById('temizle')!.addEventListener('click', () => { d.temizle(); alan.value = ''; durum.textContent = 'Temizlendi.'; });
+</script>

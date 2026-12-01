@@ -1,0 +1,150 @@
+---
+import '../styles/genel.css';
+import { SITE, MENU, HESAPLAR } from '../site';
+
+export interface Props {
+  baslik: string;            // <title> (marka eki otomatik eklenmez; tam başlık verilir)
+  aciklama: string;
+  yol?: { ad: string; url: string }[]; // breadcrumb (Ana sayfa otomatik eklenir)
+  noindex?: boolean;
+  canonical?: string;
+  ogGorsel?: string;
+  sema?: Record<string, unknown>[];
+  ogTur?: 'website' | 'article';
+}
+
+const { baslik, aciklama, yol = [], noindex = false, ogGorsel = '/og.png', sema = [], ogTur = 'website' } = Astro.props;
+const yolAdi = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = Astro.props.canonical ?? new URL(yolAdi, SITE.url).href;
+const ogUrl = new URL(ogGorsel, SITE.url).href;
+const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+
+const kisi = {
+  '@type': 'Person',
+  '@id': `${SITE.url}/#kisi`,
+  name: SITE.kisi,
+  alternateName: SITE.ad,
+  url: `${SITE.url}/hakkimda`,
+  image: `${SITE.url}/img/bugi-profil.svg`,
+  jobTitle: 'Full-stack geliştirici',
+  sameAs: HESAPLAR.map((h) => h.url),
+};
+const genelSema: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#site`,
+    name: SITE.ad,
+    alternateName: [SITE.alanAdi],
+    url: `${SITE.url}/`,
+    inLanguage: SITE.dil,
+    publisher: { '@id': `${SITE.url}/#kisi` },
+  },
+  { '@context': 'https://schema.org', ...kisi },
+];
+if (yol.length) {
+  genelSema.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ ad: 'Ana sayfa', url: '/' }, ...yol].map((o, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: o.ad,
+      item: new URL(o.url, SITE.url).href,
+    })),
+  });
+}
+const tumSema = [...genelSema, ...sema];
+const aktif = (u: string) => yolAdi === u || yolAdi.startsWith(u + '/');
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{baslik}</title>
+    <meta name="description" content={aciklama} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:site_name" content={SITE.ad} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:type" content={ogTur} />
+    <meta property="og:title" content={baslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="bugralogs: videolardaki araçlar, tek adreste." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(tumSema)} />
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <header class="ust">
+      <div class="kap">
+        <a class="logo" href="/" aria-label="bugralogs ana sayfa"><span class="ok">&gt;_</span> bugra<span class="logs">logs</span></a>
+        <nav aria-label="Ana menü">
+          <ul class="menu">
+            {MENU.filter((m) => m.yol !== '/araclar').map((m) => (
+              <li><a href={m.yol} aria-current={aktif(m.yol) ? 'page' : undefined}>{m.ad}</a></li>
+            ))}
+            <li class="dizin"><a href="/araclar" aria-current={aktif('/araclar') ? 'page' : undefined}>Dizin</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="icerik">
+      <div class="kap">
+        {yol.length > 0 && (
+          <nav class="yol" aria-label="Konum">
+            <ol>
+              <li><a href="/">Ana sayfa</a></li>
+              {yol.map((o, i) => (
+                <li>{i === yol.length - 1 ? <span aria-current="page">{o.ad}</span> : <a href={o.url}>{o.ad}</a>}</li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <slot />
+      </div>
+    </main>
+    <footer class="alt">
+      <div class="kap">
+        <ul>
+          <li><a href="/iletisim">İletişim</a></li>
+          <li><a href="/gizlilik">Gizlilik</a></li>
+          {HESAPLAR.map((h) => <li><a href={h.url} rel="me noopener">{h.ad}</a></li>)}
+        </ul>
+        <p class="imza">Web tasarım: <a href={SITE.armes}>Armes Bilişim</a></p>
+      </div>
+    </footer>
+    <script>
+      // Kopyala düğmeleri: JS yoksa düğme gizli kalır, komut yine seçilebilir.
+      for (const b of document.querySelectorAll<HTMLButtonElement>('button.kopyala')) {
+        b.hidden = false;
+        b.addEventListener('click', async () => {
+          const pre = document.getElementById(b.dataset.hedef ?? '');
+          if (!pre) return;
+          try {
+            await navigator.clipboard.writeText(pre.textContent ?? '');
+            b.dataset.durum = 'tamam';
+            b.textContent = 'Kopyalandı';
+            setTimeout(() => { b.dataset.durum = ''; b.textContent = 'Kopyala'; }, 1800);
+          } catch { b.textContent = 'Seçip kopyala'; }
+        });
+      }
+    </script>
+    {cfToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>
+    )}
+  </body>
+</html>

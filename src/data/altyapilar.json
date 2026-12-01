@@ -1,0 +1,102 @@
+[
+  {
+    "ad": "Burn-Note",
+    "slug": "burn-note",
+    "baslik": "BurnNote",
+    "ozet": "Okununca kendini silen şifreli not servisi.",
+    "video": null,
+    "demo": null,
+    "aciklama": "Notu AES-256-CBC ile şifreleyip tek kullanımlık link verir. Not okununca diskten silinir; okunmayan notlar seçilen süre (anında, 1 saat, 24 saat) dolunca arka plandaki temizlik işiyle silinir. Link önizlemesi yapan uygulamaların notu yanlışlıkla açmaması için okuma ayrı bir onay adımıyla yapılır. Harici veritabanı ya da yapay zekâ servisi kullanmaz.",
+    "teknoloji": [
+      "Node.js",
+      "Express",
+      "EJS",
+      "crypto (AES-256-CBC, scrypt)"
+    ],
+    "kurulum": "git clone https://github.com/bugrahvn/Burn-Note.git\ncd Burn-Note\nnpm install\nnpm run dev",
+    "github": "https://github.com/bugrahvn/Burn-Note",
+    "api_aciklama": "BurnNote - Okununca Yok Olan Şifreli Not Servisi",
+    "dil": "EJS",
+    "lisans": "MIT",
+    "konular": [],
+    "guncelleme": "2026-07-29T20:09:31Z"
+  },
+  {
+    "ad": "kinetics-js",
+    "slug": "kinetics-js",
+    "baslik": "kinetics-js",
+    "ozet": "Besin ve egzersiz verisi için imzalı istek atan Node.js istemci kütüphanesi.",
+    "video": null,
+    "demo": null,
+    "aciklama": "Kalori, makro besin ve egzersiz (GIF anlatımlı) aramasını tek bir istemciden yapar. Her isteğe zaman damgalı HMAC-SHA256 imzası ekler; böylece veri kazıma (scraping) zorlaşır. Dış bağımlılığı yok, Node.js 18 ve üstündeki yerleşik crypto ve fetch ile çalışır. Kullanmak için API anahtarı gerekir.",
+    "teknoloji": [
+      "Node.js 18+",
+      "HMAC-SHA256",
+      "fetch"
+    ],
+    "kurulum": "git clone https://github.com/bugrahvn/kinetics-js.git\ncd kinetics-js",
+    "github": "https://github.com/bugrahvn/kinetics-js",
+    "api_aciklama": "🏋️‍♂️ High-performance Node.js SDK for centralized calorie, nutrition, and exercise tracking. Protected via dynamic HMAC-SHA256 request signing against data scraping.",
+    "dil": "JavaScript",
+    "lisans": "MIT",
+    "konular": [],
+    "guncelleme": "2026-06-06T05:44:24Z"
+  },
+  {
+    "ad": "logstream",
+    "slug": "logstream",
+    "baslik": "LogStream",
+    "ozet": "Servislerden gelen logları canlı akan bir terminal ekranında izleme paneli.",
+    "video": null,
+    "demo": null,
+    "aciklama": "Uzak servislerin loglarını Socket.io ile merkezdeki panele anında taşır. Loglar önem derecesine göre renklenir, akış sırasında seviyeye göre süzülür ve ortam (production, staging, development) ayrımı yapılır. Her mikroservis için ayrı akış anahtarı üretilir; veritabanı tabloları ilk açılışta kendiliğinden kurulur.",
+    "teknoloji": [
+      "Node.js",
+      "Express",
+      "Socket.io",
+      "MySQL",
+      "EJS",
+      "Chart.js"
+    ],
+    "kurulum": "git clone https://github.com/bugrahvn/logstream.git\ncd logstream\nnpm install\nnpm start",
+    "github": "https://github.com/bugrahvn/logstream",
+    "api_aciklama": "🚀 Real-time distributed log monitoring and analysis panel powered by Node.js, Socket.io, and MySQL. Features a live streaming terminal UI, instant alert filtering, and multi-service token management.",
+    "dil": "EJS",
+    "lisans": "MIT",
+    "konular": [],
+    "guncelleme": "2026-06-05T19:31:45Z"
+  },
+  {
+    "ad": "nodewatch",
+    "slug": "nodewatch",
+    "baslik": "NodeWatch",
+    "ozet": "Site çökünce Telegram'dan haber veren çok kullanıcılı uptime izleyici.",
+    "video": null,
+    "demo": null,
+    "aciklama": "Siteleri ve API'leri 1, 5 ya da 15 dakikada bir kontrol eder; kesinti ve düzelme anında her kullanıcının kendi Telegram botuna bildirim gönderir. Son kontrollerin tepki sürelerini grafikle gösterir, panelden anlık ping atılabilir. Bot anahtarları veritabanında şifreli saklanır; kullanıcı başına site limiti tanımlanabilir.",
+    "teknoloji": [
+      "Node.js",
+      "Express",
+      "MySQL",
+      "EJS",
+      "Telegraf",
+      "Chart.js"
+    ],
+    "kurulum": "git clone https://github.com/bugrahvn/nodewatch.git\ncd nodewatch\nnpm install",
+    "github": "https://github.com/bugrahvn/nodewatch",
+    "api_aciklama": "SaaS-based Uptime & Performance Monitor built with Node.js, Express, and MySQL. Features an interactive Telegram Bot, enterprise-grade AES-256 encryption, and an automated zero-config database setup.",
+    "dil": "EJS",
+    "lisans": "MIT",
+    "konular": [
+      "bot",
+      "expressjs",
+      "mysql",
+      "nodejs",
+      "saas",
+      "telegram",
+      "telgraf",
+      "uptime-monitor"
+    ],
+    "guncelleme": "2026-06-05T18:24:23Z"
+  }
+]

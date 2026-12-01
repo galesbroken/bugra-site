@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+const sema = [{
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Hakkımda',
+  url: `${SITE.url}/hakkimda`,
+  mainEntity: { '@id': `${SITE.url}/#kisi` },
+}];
+---
+<Base
+  baslik="Hakkımda: bugralogs kim, bu sitede ne var | bugralogs"
+  aciklama="bugralogs, yazılım geliştirici Buğrahan Şimşek'in denediği yapay zekâ araçlarını ve açık kaynak projelerini anlattığı hesap. Ne paylaştığımı oku, takip et."
+  yol={[{ ad: 'Hakkımda', url: '/hakkimda' }]}
+  sema={sema}
+>
+  <div class="ortala-dikey">
+    <div class="yazi">
+      <h1>Hakkımda</h1>
+      <p class="lede">Ben Buğrahan. Node.js ile backend ve web uygulamaları yazıyorum; @bugralogs hesabında da denediğim yapay zekâ araçlarını, skill'leri ve işe yarayan ücretsiz siteleri kısa videolarla anlatıyorum.</p>
+      <p>Videolarda yüzüm yok; onun yerine karakterim Bugi var. Anlattığım her aracı önce kendim kuruyorum. Bu sitede de videoda sığmayan kısmı bulursun: link, kurulum komutu ve denerken takıldığım yer.</p>
+      <h2>Bu sitede ne var</h2>
+      <ul>
+        <li><a href="/skiller">Skiller</a>: Claude ve diğer ajanlar için skill'ler, kurulumuyla.</li>
+        <li><a href="/siteler">Siteler</a>: kurulum gerektirmeyen ücretsiz web siteleri.</li>
+        <li><a href="/altyapilar">Altyapılar</a>: kendi yazdığım açık kaynak projeler.</li>
+      </ul>
+      <p>Kodlarım GitHub'da: <a href={SITE.github} rel="me noopener">github.com/bugrahvn</a>. Ulaşmak için <a href="/iletisim">iletişim</a> sayfasına bak.</p>
+    </div>
+    <figure class="hakkimda-gorsel">
+      <img src="/img/bugi-selam.svg" width="400" height="640" alt="Bugi el sallıyor" loading="lazy" />
+    </figure>
+  </div>
+</Base>

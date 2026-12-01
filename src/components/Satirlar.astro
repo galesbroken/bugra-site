@@ -1,0 +1,21 @@
+---
+// Kart yerine satır listesi (terminal günlüğü gibi). Hem bölüm sayfalarında hem ana sayfada kullanılır.
+export interface Props {
+  ogeler: { url: string; ad: string; ozet: string; yan?: string; taslak?: boolean; arama?: string }[];
+  filtreli?: boolean;
+}
+const { ogeler, filtreli = false } = Astro.props;
+---
+<ul class="satirlar" data-filtre-liste={filtreli ? '' : undefined}>
+  {ogeler.map((o) => (
+    <li class="satir" data-arama={filtreli ? (o.arama ?? `${o.ad} ${o.ozet}`).toLocaleLowerCase('tr') : undefined}>
+      <a class="satir-link" href={o.url}>
+        <span class="satir-ad">{o.ad}</span>
+        <span class="satir-ozet">{o.ozet}</span>
+        {(o.yan || o.taslak) && (
+          <span class="satir-yan">{o.yan}{o.taslak && <span class="taslak-not"> taslak</span>}</span>
+        )}
+      </a>
+    </li>
+  ))}
+</ul>

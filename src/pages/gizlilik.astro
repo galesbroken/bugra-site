@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  baslik="Gizlilik: bu site hangi veriyi topluyor | bugralogs"
+  aciklama="bugra.site çerez kullanmaz, form ya da üyelik yoktur. Ölçüm çerezsiz Cloudflare Web Analytics ile yapılır; demolar veriyi yalnız tarayıcında tutar. Ayrıntıyı oku."
+  yol={[{ ad: 'Gizlilik', url: '/gizlilik' }]}
+>
+  <div class="yazi">
+    <h1>Gizlilik</h1>
+    <p class="lede">Kısaca: çerez yok, üyelik yok, form yok.</p>
+    <h2>Ziyaret ölçümü</h2>
+    <p>Hangi sayfaların okunduğunu görmek için Cloudflare Web Analytics kullanıyorum. Bu ölçüm çerez kullanmaz ve seni siteler arasında takip etmez; sayfa adresi, yönlendiren site, ülke ve tarayıcı türü gibi toplu bilgileri sayar. Ayrıntı: <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">Cloudflare Web Analytics</a>.</p>
+    <h2>Sunucu kayıtları</h2>
+    <p>Site, her web sunucusu gibi güvenlik ve hata takibi için kısa süreli erişim kaydı (IP adresi, istenen sayfa, zaman) tutabilir. Bu kayıtlar başka bir amaçla kullanılmaz ve kimseyle paylaşılmaz.</p>
+    <h2>Demolar</h2>
+    <p>Sitedeki demolar çalışırken girdiğin veriyi yalnız kendi tarayıcında (localStorage ya da adres çubuğundaki # parçası) tutar. Bu veri sunucuya gönderilmez; tarayıcı verilerini sildiğinde silinir.</p>
+    <h2>Dış bağlantılar</h2>
+    <p>Yazılardaki GitHub ve diğer site bağlantılarına tıkladığında o sitenin kendi gizlilik kuralları geçerli olur.</p>
+    <h2>Soru</h2>
+    <p>Gizlilikle ilgili sorunu <a href="/iletisim">iletişim</a> sayfasındaki hesaplardan iletebilirsin.</p>
+    <p class="soluk">Son güncelleme: 1 Aralık 2026</p>
+  </div>
+</Base>

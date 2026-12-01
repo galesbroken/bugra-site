@@ -1,0 +1,36 @@
+---
+// Deneyim alanları: ne işe yaradı, karşılaşılan hata, ekran görüntüleri.
+// Boş alan yalnız taslakta "yazılacak" kutusu olarak görünür; yayındaki yazıda boş bölüm hiç basılmaz.
+export interface Props {
+  neIseYaradi?: string;
+  hata?: { belirti: string; cozum: string };
+  ekranlar: { src: string; alt: string }[];
+  taslak: boolean;
+}
+const { neIseYaradi, hata, ekranlar, taslak } = Astro.props;
+---
+{(neIseYaradi || taslak) && (
+  <section aria-labelledby="d-yaradi">
+    <h2 id="d-yaradi">Bende ne işe yaradı</h2>
+    {neIseYaradi ? <p class="deneyim">{neIseYaradi}</p> : <p class="deneyim bos">Bu bölüm kendi denememden sonra yazılacak.</p>}
+  </section>
+)}
+{(hata || taslak) && (
+  <section aria-labelledby="d-hata">
+    <h2 id="d-hata">Karşılaştığım hata</h2>
+    {hata ? (
+      <div class="deneyim">
+        <p><strong>Belirti:</strong> {hata.belirti}</p>
+        <p><strong>Çözüm:</strong> {hata.cozum}</p>
+      </div>
+    ) : <p class="deneyim bos">Kurulumda ya da kullanımda takıldığım yer ve çözümü buraya yazılacak.</p>}
+  </section>
+)}
+{(ekranlar.length > 0 || taslak) && (
+  <section aria-labelledby="d-ekran">
+    <h2 id="d-ekran">Ekran görüntüsü</h2>
+    {ekranlar.length ? ekranlar.map((e) => (
+      <figure class="ekran"><img src={e.src} alt={e.alt} loading="lazy" /><figcaption>{e.alt}</figcaption></figure>
+    )) : <div class="yer">Ekran görüntüsü eklenecek</div>}
+  </section>
+)}

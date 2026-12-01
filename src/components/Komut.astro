@@ -1,0 +1,11 @@
+---
+export interface Props { baslik?: string; komut: string; id: string }
+const { baslik, komut, id } = Astro.props;
+---
+<div class="komut">
+  <div class="komut-bas">
+    <span>{baslik ?? 'Komut'}</span>
+    <button class="kopyala" type="button" data-hedef={id} hidden>Kopyala</button>
+  </div>
+  <pre id={id}><code>{komut}</code></pre>
+</div>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+// İlk gerçek demo eklenene kadar bu sayfa noindex ve sitemap dışı.
+const demolar: { ad: string; baslik: string; ozet: string }[] = [];
+---
+<Base
+  baslik="Demolar: tarayıcıda dene | bugralogs"
+  aciklama="Açık kaynak projelerimin tarayıcıda çalışan demoları. Kurulum yok, veri yalnız senin tarayıcında kalır. İlk demolar yakında burada."
+  yol={[{ ad: 'Demolar', url: '/demo' }]}
+  noindex={demolar.length === 0}
+>
+  <div class="dar">
+    <h1>Demolar</h1>
+    {demolar.length === 0 ? (
+      <>
+        <p class="lede soluk">Henüz yayında demo yok. Projelerin kendisine altyapılar sayfasından bakabilirsin.</p>
+        <a class="dugme dugme-ana" href="/altyapilar">Altyapılara git</a>
+      </>
+    ) : (
+      <ul>{demolar.map((d) => <li><a href={`/demo/${d.ad}`}>{d.baslik}</a>: {d.ozet}</li>)}</ul>
+    )}
+  </div>
+</Base>
