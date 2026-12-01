@@ -70,8 +70,8 @@ if (kok) {
       const yol = () => Math.max(0, akis.clientHeight - 44);
       tl.fromTo(isin, { y: 0, opacity: 0 }, { y: yol, opacity: 1, duration: 1.9, ease: 'none', immediateRender: false }, 0)
         .to(isin, { opacity: 0, duration: 0.3 }, 1.9)
-        .set([islem, cikti], { opacity: SOLUK }, 0)
-        .set(hatlar, { strokeDasharray: 1, strokeDashoffset: 1 }, 0)
+        .set([islem, cikti], { opacity: SOLUK, immediateRender: false }, 0)
+        .set(hatlar, { strokeDasharray: 1, strokeDashoffset: 1, immediateRender: false }, 0)
         .fromTo(girdi, { opacity: SOLUK, x: -6 }, { opacity: 1, x: 0, duration: 0.35, immediateRender: false }, 0)
         .to(hatlar[0], { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' })
         .to(islem, { opacity: 1, duration: 0.2 })
@@ -89,7 +89,7 @@ if (kok) {
         gir.unobserve(k.target);
         (zamanlar.get(k.target) ?? kur(k.target as HTMLElement)).restart(true);
       }
-    }, { threshold: 0.6 });
+    }, { threshold: 0.35 });
     for (const a of akislar) {
       kur(a);
       gir.observe(a);
