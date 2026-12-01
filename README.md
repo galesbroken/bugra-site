@@ -32,3 +32,5 @@ Taslak yazı (`taslak: true`): sayfası açılır ama `noindex` ve sitemap dış
 ## Lisans
 
 Kod MIT. Fontlar: Archivo Black ve Inter, SIL Open Font License (`public/fonts/OFL-*.txt`). Karakter çizimleri (Bugi) bugralogs'a aittir.
+
+Deploy kontrolü: `https://bugra.site/surum.txt` son push edilen sürümün tarihini gösterir.

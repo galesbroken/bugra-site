@@ -1,0 +1,3 @@
+bugra.site
+Deploy kontrol dosyası: main push sonrası Coolify otomatik deploy edince bu dosya canlıda görünür.
+2026-12-01 deploy testi
