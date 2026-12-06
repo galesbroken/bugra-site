@@ -88,7 +88,7 @@ const sayaclar = [
               <span class="proje-lisans">{r.lisans}{(r.yildiz ?? 0) > 0 && `, ${r.yildiz} yıldız`}</span>
             </span>
             <span class="proje-ozet">{r.ozet}</span>
-            <span class="proje-git">Kurulumu gör</span>
+            <span class="proje-git">{r.github ? 'Kurulumu gör' : 'Demoyu dene'}</span>
           </a>
         </li>
       ))}

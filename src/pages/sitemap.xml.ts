@@ -17,6 +17,7 @@ export const GET: APIRoute = async () => {
     ...(yayindaSk.length ? [{ loc: '/skiller' }] : []),
     ...(yayindaSi.length ? [{ loc: '/siteler' }] : []),
     { loc: '/altyapilar' },
+    { loc: '/demo' }, { loc: '/demo/fiyat-takip', lastmod: '2026-12-06' },
     { loc: '/hakkimda' }, { loc: '/iletisim' }, { loc: '/gizlilik' },
     ...(PAKET.dosya ? [{ loc: '/paket' }] : []),
     ...yayindaSk.map((y) => ({ loc: `/skiller/${y.id}`, lastmod: (y.data.guncelleme ?? y.data.tarih).toISOString().slice(0, 10) })),

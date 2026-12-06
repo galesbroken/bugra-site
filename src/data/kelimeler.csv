@@ -9,3 +9,4 @@ npx hyperframes preview",,Video,HTML ve GSAP ile yazılmış sahne,MP4 video,"sa
 google,G6,plan,Google görünümü listesi,Siten Google'da sıradan görünmesin: 6 madde,"Arama sonucunda logolu, düzgün başlıklı ve açıklamalı görünmek için her sitede kontrol ettiğim 6 madde.",,,,/siteler/google-search-console,,,
 pdf,G7,plan,MarkItDown,MarkItDown: PDF'i yapay zekânın okuyacağı metne çevir,"Microsoft'un PDF, Word, Excel ve PowerPoint dosyalarını Markdown'a çeviren açık kaynak aracı.",https://github.com/microsoft/markitdown,GitHub'da aç,"pip install 'markitdown[all]'
 markitdown dosya.pdf -o dosya.md",,Belge,dosya.pdf,dosya.md,"dosya açılıyor|başlık, tablo ve listeler ayrıştırılıyor|Markdown dosyası yazılıyor"
+bot,B02,plan,Fiyat takip botu,Fiyat takip botu: fiyat düşünce Telegram haber versin,"Ürün linkini ekle, bot fiyatı birden çok platformda izlesin; hedef fiyatın altına inince Telegram mesajı gelsin. Tarayıcıda demosunu deneyebilirsin.",/demo/fiyat-takip,Demoyu dene,,,,,,

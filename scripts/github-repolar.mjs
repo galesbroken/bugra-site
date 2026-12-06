@@ -40,5 +40,7 @@ const yeni = repolar
     };
   });
 
+// Depo karşılığı olmayan elle eklenen kayıtlar (yerel: true) korunur.
+yeni.unshift(...eski.filter((r) => r.yerel));
 await writeFile(DOSYA, JSON.stringify(yeni, null, 2) + '\n', 'utf8');
 console.log(`${yeni.length} repo yazıldı -> src/data/altyapilar.json`);

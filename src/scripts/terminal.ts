@@ -8,7 +8,7 @@ type Oge = {
 type Veri = {
   ogeler: Oge[];
   kelimeler: { kelime: string; ad: string; yol: string }[];
-  altyapilar: { id: string; ad: string; ozet: string; yol: string; github: string }[];
+  altyapilar: { id: string; ad: string; ozet: string; yol: string; github: string | null }[];
   siteler: { id: string; ad: string; ozet: string; yol: string }[];
   odev: { adim: string; ad: string; link: string }[];
   sayilar: { kelime: number; skill: number; site: number; proje: number; teknoloji: number; yildiz: number };

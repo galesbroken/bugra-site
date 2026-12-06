@@ -1,5 +1,29 @@
 [
   {
+    "ad": "fiyat-takip-botu",
+    "slug": "fiyat-takip-botu",
+    "baslik": "Fiyat takip botu",
+    "yerel": true,
+    "ozet": "Ürün linkini ekle, bot fiyatı birden çok platformda izlesin, düşünce Telegram'dan haber versin.",
+    "video": null,
+    "demo": "/demo/fiyat-takip",
+    "aciklama": "Takip etmek istediğin ürünün linkini ve hedef fiyatını eklersin. Bot ürünü birden çok platformda belirli aralıklarla kontrol eder ve en düşük fiyatı kaydeder. Fiyat hedefin altına indiğinde Telegram'dan bildirim gelir. Beklemek istemezsen elle kontrol de başlatabilirsin. Bu sayfadaki demo tarayıcıda sahte veriyle çalışır: mağaza adları ve fiyatlar örnektir, hiçbir mağazaya istek atılmaz.",
+    "teknoloji": [
+      "Zamanlanmış fiyat kontrolü",
+      "Çoklu platform karşılaştırma",
+      "Telegram bildirimi"
+    ],
+    "kurulum": [],
+    "github": null,
+    "api_aciklama": "",
+    "dil": null,
+    "lisans": null,
+    "konular": [],
+    "guncelleme": "2026-12-06T18:00:00Z",
+    "seoBaslik": "Fiyat takip botu: fiyat düşünce Telegram bildirimi",
+    "seoAciklama": "Ürün linkini ekle, bot fiyatı birden çok platformda izlesin; hedef fiyatın altına inince Telegram mesajı gelsin. Tarayıcıda çalışan demosunu dene."
+  },
+  {
     "ad": "Burn-Note",
     "slug": "burn-note",
     "baslik": "BurnNote",

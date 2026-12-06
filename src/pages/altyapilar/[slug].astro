@@ -5,6 +5,7 @@ import Kunye from '../../components/Kunye.astro';
 import YaziKenar from '../../components/YaziKenar.astro';
 import { altyapilar } from '../../lib/veri';
 import { SITE } from '../../site';
+import FiyatDemo from '../../components/FiyatDemo.astro';
 
 export function getStaticPaths() {
   // Yalnız özgün Türkçe anlatımı yazılmış repolar ayrı sayfa alır (beyaz liste).
@@ -17,7 +18,7 @@ const sema = [{
   '@type': 'SoftwareSourceCode',
   name: r.baslik,
   description: r.ozet,
-  codeRepository: r.github,
+  ...(r.github ? { codeRepository: r.github } : {}),
   programmingLanguage: r.programlamaDili ?? r.dil ?? undefined,
   license: r.lisans ? `https://spdx.org/licenses/${r.lisans}.html` : undefined,
   author: { '@id': `${SITE.url}/#kisi` },
@@ -30,6 +31,7 @@ const ek = [
 ];
 const bolumler = [
   { id: 'ne', ad: 'Ne yapar' },
+  ...(r.slug === 'fiyat-takip-botu' ? [{ id: 'demo', ad: 'Demo' }] : []),
   ...(r.teknoloji?.length ? [{ id: 'teknoloji', ad: 'Teknoloji' }] : []),
   ...(r.onkosul?.length ? [{ id: 'onkosul', ad: 'Ön koşullar' }] : []),
   ...(r.kurulum?.length ? [{ id: 'kurulum', ad: 'Kurulum' }] : []),
@@ -48,12 +50,19 @@ const bolumler = [
       <p class="lede">{r.ozet}</p>
       <Kunye guncelleme={r.guncelleme} ek={ek} />
       <div class="eylemler ust-eylem">
-        <a class="dugme dugme-ana" href={r.github} rel="noopener">GitHub'da gör</a>
-        {r.demo && <a class="dugme dugme-ikinci" href={r.demo}>Demoyu dene</a>}
+        {r.github && <a class="dugme dugme-ana" href={r.github} rel="noopener">GitHub'da gör</a>}
+        {r.demo && <a class={`dugme ${r.github ? 'dugme-ikinci' : 'dugme-ana'}`} href={r.slug === 'fiyat-takip-botu' ? '#demo' : r.demo}>Demoyu dene</a>}
       </div>
 
       <h2 id="ne">Ne yapar</h2>
       <p>{r.aciklama}</p>
+
+      {r.slug === 'fiyat-takip-botu' && (
+        <>
+          <h2 id="demo">Demo</h2>
+          <FiyatDemo />
+        </>
+      )}
 
       {r.teknoloji?.length > 0 && (
         <>
@@ -84,10 +93,12 @@ const bolumler = [
         </>
       )}
 
-      <div class="cta-blok">
-        <p>Kodu indir, kendi sunucunda çalıştır; hata bulursan depoda issue aç.</p>
-        <a class="dugme dugme-ikinci" href={r.github} rel="noopener">GitHub'da aç</a>
-      </div>
+      {r.github && (
+        <div class="cta-blok">
+          <p>Kodu indir, kendi sunucunda çalıştır; hata bulursan depoda issue aç.</p>
+          <a class="dugme dugme-ikinci" href={r.github} rel="noopener">GitHub'da aç</a>
+        </div>
+      )}
       {digerleri.length > 0 && (
         <section aria-labelledby="diger">
           <h2 id="diger">Diğer projelerim</h2>

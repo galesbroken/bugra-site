@@ -1,0 +1,171 @@
+---
+// Fiyat takip botu demosu: yalnız tarayıcıda, sahte veriyle simülasyon. Dış istek yok.
+// Mağaza adları nötr (Mağaza A–D), fiyatlar hedef fiyattan türetilen örnek sayılardır.
+---
+<div class="ft" data-fiyat-demo>
+  <p class="ft-etiket"><span class="ft-rozet">DEMO</span> Sahte veriyle simülasyon. Mağazalar ve fiyatlar örnektir, hiçbir siteye istek atılmaz.</p>
+
+  <form class="ft-form" data-ft-form>
+    <div class="ft-alan">
+      <label for="ft-urun">Ürün adı ya da link</label>
+      <input id="ft-urun" name="urun" type="text" autocomplete="off" placeholder="Örn. Kablosuz kulaklık" required maxlength="200" />
+    </div>
+    <div class="ft-alan ft-alan-kisa">
+      <label for="ft-hedef">Hedef fiyat (TL)</label>
+      <input id="ft-hedef" name="hedef" type="number" inputmode="numeric" min="10" max="10000000" step="1" placeholder="1300" required />
+    </div>
+    <div class="eylemler ft-eylem">
+      <button class="dugme dugme-ana" type="submit">Takibe al</button>
+      <button class="dugme dugme-ikinci" type="button" data-ft-elle disabled>Elle kontrol et</button>
+    </div>
+  </form>
+
+  <p class="ft-durum" data-ft-durum aria-live="polite">Bir ürün yaz, hedef fiyatı gir ve takibe al.</p>
+
+  <ul class="ft-kartlar" data-ft-kartlar></ul>
+
+  <div class="ft-telegram" data-ft-telegram hidden>
+    <p class="ft-tg-bas"><span class="ft-tg-avatar" aria-hidden="true">🤖</span> Fiyat Botu <span class="ft-tg-not">Telegram görünümü, demo</span></p>
+    <ol class="ft-tg-mesajlar" data-ft-mesajlar aria-live="polite"></ol>
+  </div>
+</div>
+
+<script>
+  type Magaza = { ad: string; fiyat: number; onceki: number; en: number };
+  const TL = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
+  const saat = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+  function urunAdi(girdi: string) {
+    const g = girdi.trim();
+    if (!/^https?:\/\//i.test(g)) return g.slice(0, 60);
+    try {
+      const u = new URL(g);
+      const parca = u.pathname.split('/').filter(Boolean).pop() ?? '';
+      const ad = decodeURIComponent(parca).replace(/[-_]+/g, ' ').replace(/\.[a-z]+$/i, '').replace(/\b(p|dp)\s?\d+.*$/i, '').trim();
+      return (ad || 'Ürün').slice(0, 60);
+    } catch { return 'Ürün'; }
+  }
+
+  for (const kok of document.querySelectorAll<HTMLElement>('[data-fiyat-demo]')) {
+    const form = kok.querySelector<HTMLFormElement>('[data-ft-form]')!;
+    const elle = kok.querySelector<HTMLButtonElement>('[data-ft-elle]')!;
+    const durum = kok.querySelector<HTMLElement>('[data-ft-durum]')!;
+    const kartlar = kok.querySelector<HTMLUListElement>('[data-ft-kartlar]')!;
+    const tg = kok.querySelector<HTMLElement>('[data-ft-telegram]')!;
+    const mesajlar = kok.querySelector<HTMLOListElement>('[data-ft-mesajlar]')!;
+
+    let magazalar: Magaza[] = [];
+    let hedef = 0;
+    let ad = '';
+    let zamanlayici = 0;
+    let tur = 0;
+    let bildirildi = new Set<string>();
+
+    function ciz() {
+      const enDusuk = Math.min(...magazalar.map((m) => m.fiyat));
+      kartlar.replaceChildren(...magazalar.map((m) => {
+        const li = document.createElement('li');
+        const fark = m.fiyat - m.onceki;
+        li.className = 'ft-kart' + (m.fiyat === enDusuk ? ' ft-en' : '') + (m.fiyat <= hedef ? ' ft-alti' : '');
+        const bas = document.createElement('span'); bas.className = 'ft-magaza'; bas.textContent = m.ad;
+        const fiyat = document.createElement('span'); fiyat.className = 'ft-fiyat'; fiyat.textContent = `${TL.format(m.fiyat)} TL`;
+        const yon = document.createElement('span');
+        yon.className = 'ft-yon ' + (fark < 0 ? 'ft-dusus' : fark > 0 ? 'ft-artis' : '');
+        yon.textContent = fark < 0 ? `▼ ${TL.format(-fark)} TL` : fark > 0 ? `▲ ${TL.format(fark)} TL` : 'değişmedi';
+        const alt = document.createElement('span'); alt.className = 'ft-alt';
+        alt.textContent = m.fiyat <= hedef ? 'Hedefin altında' : `Hedefe ${TL.format(m.fiyat - hedef)} TL`;
+        li.append(bas, fiyat, yon, alt);
+        return li;
+      }));
+    }
+
+    function bildir(m: Magaza) {
+      tg.hidden = false;
+      const li = document.createElement('li');
+      li.className = 'ft-balon';
+      const metin = document.createElement('p');
+      metin.textContent = `📉 ${ad} ürünü ${TL.format(m.fiyat)} TL'ye düştü (${m.ad}). Hedefin ${TL.format(hedef)} TL idi.`;
+      const zaman = document.createElement('span'); zaman.className = 'ft-tg-saat'; zaman.textContent = saat();
+      li.append(metin, zaman);
+      mesajlar.prepend(li);
+      while (mesajlar.children.length > 4) mesajlar.lastElementChild?.remove();
+    }
+
+    // Bir kontrol turu: fiyatlar hafifçe oynar, aşağı eğilimli. Elle kontrolde düşüş biraz daha olası.
+    function kontrol(elleMi = false) {
+      tur++;
+      for (const m of magazalar) {
+        m.onceki = m.fiyat;
+        const oran = Math.random() < (elleMi ? 0.75 : 0.62) ? -(0.005 + Math.random() * 0.035) : Math.random() * 0.015;
+        m.fiyat = Math.max(Math.round(hedef * 0.82), Math.round(m.fiyat * (1 + oran)));
+        m.en = Math.min(m.en, m.fiyat);
+      }
+      ciz();
+      const altindakiler = magazalar.filter((m) => m.fiyat <= hedef && !bildirildi.has(m.ad));
+      altindakiler.sort((a, b) => a.fiyat - b.fiyat).slice(0, 1).forEach((m) => { bildirildi.add(m.ad); bildir(m); });
+      durum.textContent = `${tur}. kontrol (${elleMi ? 'elle' : 'otomatik'}), ${saat()}. ${magazalar.length} mağaza tarandı; sonraki otomatik kontrol birkaç saniye içinde.`;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const veri = new FormData(form);
+      const h = Math.round(Number(veri.get('hedef')));
+      if (!(h >= 10)) { durum.textContent = 'Hedef fiyatı sayı olarak yaz (en az 10 TL).'; return; }
+      ad = urunAdi(String(veri.get('urun') ?? '')) || 'Ürün';
+      hedef = h;
+      tur = 0;
+      bildirildi = new Set();
+      mesajlar.replaceChildren();
+      tg.hidden = true;
+      magazalar = ['Mağaza A', 'Mağaza B', 'Mağaza C', 'Mağaza D'].map((isim, i) => {
+        const f = Math.round(h * (1.06 + i * 0.04 + Math.random() * 0.06));
+        return { ad: isim, fiyat: f, onceki: f, en: f };
+      });
+      ciz();
+      elle.disabled = false;
+      durum.textContent = `"${ad}" takibe alındı. 4 mağaza izleniyor; fiyat ${TL.format(h)} TL altına inince bildirim gelecek.`;
+      clearInterval(zamanlayici);
+      zamanlayici = window.setInterval(() => { if (!document.hidden) kontrol(false); }, 3000);
+    });
+
+    elle.addEventListener('click', () => { if (magazalar.length) kontrol(true); });
+  }
+</script>
+
+<style>
+  .ft { border: 1px solid var(--cizgi); border-radius: var(--r); background: var(--yuzey); padding: 20px 16px; margin: 8px 0 28px; }
+  @media (min-width: 640px) { .ft { padding: 24px; } }
+  .ft-etiket { margin: 0 0 18px; color: var(--soluk); font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ft-rozet { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--murekkep); background: var(--sari); border-radius: var(--r-kucuk); padding: 2px 8px; }
+  .ft-form { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .ft-form { grid-template-columns: minmax(0, 1fr) 170px; } .ft-eylem { grid-column: 1 / -1; } }
+  .ft-alan { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ft-alan label { font-size: 0.9rem; color: var(--soluk); }
+  .ft-alan input {
+    min-height: 48px; padding: 12px 14px; border-radius: var(--r); border: 1px solid var(--cizgi);
+    background: var(--zemin); color: var(--metin); font: 1rem var(--f-govde); width: 100%;
+  }
+  .ft-alan input:focus-visible { outline: 2px solid var(--yesil); outline-offset: 1px; }
+  .ft-eylem { margin: 0; }
+  .ft-durum { color: var(--soluk); font-size: 0.92rem; margin: 16px 0; min-height: 1lh; }
+  .ft-kartlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 720px) { .ft-kartlar { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .ft-kart { border: 1px solid var(--cizgi); border-radius: var(--r); background: var(--zemin); padding: 12px; display: grid; gap: 4px; transition: border-color var(--hiz) var(--egri); }
+  .ft-kart.ft-en { border-color: var(--yesil-cizgi); }
+  .ft-kart.ft-alti { border-color: var(--yesil); background: var(--yesil-iz); }
+  .ft-magaza { font-size: 0.85rem; color: var(--soluk); }
+  .ft-fiyat { font-family: var(--f-mono); font-size: 1.15rem; font-weight: 700; color: var(--metin); font-variant-numeric: tabular-nums; }
+  .ft-yon { font-family: var(--f-mono); font-size: 0.8rem; color: var(--soluk); }
+  .ft-dusus { color: var(--yesil); }
+  .ft-artis { color: var(--kirmizi); }
+  .ft-alt { font-size: 0.8rem; color: var(--soluk-acik); }
+  .ft-telegram { margin-top: 20px; border-radius: var(--r); background: var(--term); border: 1px solid var(--cizgi); padding: 14px; }
+  .ft-tg-bas { margin: 0 0 10px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--metin); }
+  .ft-tg-avatar { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mavi); font-size: 1rem; }
+  .ft-tg-not { font-weight: 400; font-size: 0.8rem; color: var(--soluk); }
+  .ft-tg-mesajlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ft-balon { max-width: 34rem; background: color-mix(in oklab, var(--mavi) 18%, var(--yuzey)); border-radius: 14px 14px 14px 4px; padding: 10px 12px 6px; animation: ft-gir 320ms var(--egri); }
+  .ft-balon p { margin: 0; color: var(--metin); line-height: 1.45; }
+  .ft-tg-saat { display: block; text-align: right; font-size: 0.72rem; color: var(--soluk); margin-top: 2px; }
+  @keyframes ft-gir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>

@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 // İlk gerçek demo eklenene kadar bu sayfa noindex ve sitemap dışı.
-const demolar: { ad: string; baslik: string; ozet: string }[] = [];
+const demolar: { ad: string; baslik: string; ozet: string }[] = [
+  { ad: 'fiyat-takip', baslik: 'Fiyat takip botu', ozet: 'hedef fiyatın altına inince Telegram bildirimi (sahte veriyle simülasyon)' },
+];
 ---
 <Base
   baslik="Demolar: tarayıcıda dene | bugralogs"
