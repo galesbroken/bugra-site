@@ -1,7 +1,10 @@
 ## Adım adım
 
 1. **Turkcell uygulamasını aç**, alttaki menüden **Hediyeler** bölümüne gir.
-2. Hediyeler arasında **Google AI Plus**'ı bul ve seç.
+2. Hediyeler arasında **6 Aylık Google AI Plus Hediyeniz** kartını bul ve **Hediyeyi Al**'a dokun.
+
+   ![Turkcell uygulamasında 6 Aylık Google AI Plus hediye kartı ve Hediyeyi Al düğmesi](/img/ai-plus/hediye-karti.webp)
+
 3. Telefonuna **SMS ile bir link** gelir. Linke dokun ve **kişisel Google hesabınla** giriş yapıp bağla.
 4. Bu kadar: Google AI Plus 6 ay boyunca hesabında açık kalır.
 
