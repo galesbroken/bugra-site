@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sedir Terzi (örnek) - Detaylar - BugraLogs Business Explorer (Demo)</title>
+  <meta name="description" content="BugraLogs Business Explorer: Google Haritalar'da web sitesi olmayan işletmeleri bulan açık kaynak CRM. Örnek veriyle tarayıcı demosu.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/demo.css">
+  <script src="../vendor/leaflet/leaflet.js"></script>
+  <script src="../vendor/lucide/lucide.min.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/demo-veri.js"></script>
+  <script src="../js/demo.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar" id="sidebar">
+  <div>
+    <div class="sidebar-header">
+      <a href="../index.html" class="logo">
+        <i data-lucide="terminal" style="color: var(--accent-color);"></i>
+        <span>bugra<span>logs</span></span>
+      </a>
+      <button class="sidebar-toggle" id="sidebarToggleBtn" type="button" aria-label="Kenar çubuğunu daralt">
+        <i data-lucide="chevron-left"></i>
+      </button>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="../index.html" class="nav-item ">
+        <i data-lucide="map"></i>
+        <span>Harita Keşfi</span>
+      </a>
+      <a href="../gecmis.html" class="nav-item active">
+        <i data-lucide="history"></i>
+        <span>Geçmiş & CRM</span>
+      </a>
+      <a href="../ayarlar.html" class="nav-item ">
+        <i data-lucide="settings"></i>
+        <span>Ayarlar</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="api-indicator-box">
+      <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.25rem;">
+        <i data-lucide="cpu" style="width: 14px; height: 14px;"></i> API Durumları
+      </div>
+      
+        <div class="api-status-row">
+          <span>Apify</span>
+          <span class="api-dot ok" title="Çağrı Sayısı: 0"></span>
+        </div>
+        <div class="api-status-row">
+          <span>Gemini</span>
+          <span class="api-dot ok" title="Çağrı Sayısı: 0"></span>
+        </div>
+      
+    </div>
+    
+    <div style="font-size: 0.75rem; text-align: center; color: var(--text-muted); font-family: var(--font-mono);">
+      v1.0.0
+    </div>
+  </div>
+</aside>
+
+    <main class="main-content">
+<div class="demo-bar" role="note">
+  <div class="demo-bar-row">
+    <span class="demo-tag">CANLI DEMO · ÖRNEK VERİ</span>
+    <span class="demo-text">İşletmeler uydurmadır, gerçek tarama yapılmaz; değişiklikler yalnız bu tarayıcıda saklanır.</span>
+    <a class="demo-gh" href="https://github.com/bugrahvn/bugra-logs-business-explorer" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub'dan indir
+    </a>
+    <button type="button" class="demo-help-btn" id="demoHelpBtn" aria-expanded="false" aria-controls="demoHelp">Nasıl kurulur?</button>
+  </div>
+  <div class="demo-help" id="demoHelp" hidden>
+    <ol>
+      <li><b>Node.js 20+</b> kurun (nodejs.org).</li>
+      <li>GitHub sayfasında <b>Code → Download ZIP</b> ile indirin ya da <code>git clone https://github.com/bugrahvn/bugra-logs-business-explorer.git</code></li>
+      <li>Klasörde: <code>npm install --ignore-scripts</code> → <code>.env.example</code> dosyasını <code>.env</code> yapıp Apify anahtarınızı yazın → <code>npm start</code></li>
+      <li>Tarayıcıda <code>http://127.0.0.1:3000</code> açılır. Ayrıntı: GitHub'daki README.</li>
+    </ol>
+    
+    <p class="demo-legal">Yalnız Google'da herkese açık işletme bilgisi içindir. KVKK ve ticari ileti izni kullanıcının sorumluluğundadır.</p>
+  </div>
+</div>
+
+
+<div class="details-container" id="detailsRoot" data-place-id="DEMO_024" data-lat="39.973162" data-lng="32.747272">
+  
+  <!-- Left Column: Business Details & CRM -->
+  <div class="details-main-info">
+    
+    <!-- Header panel with name and status -->
+    <div class="panel">
+      <div class="business-card-header" style="align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem;">
+        <div>
+          <a href="../gecmis.html" style="color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.5rem;">
+            <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i> Listeye Dön
+          </a>
+          <h2 style="font-size: 1.5rem; font-weight: 700;">Sedir Terzi (örnek)</h2>
+          <div style="font-family: var(--font-mono); color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem;">
+            ID: DEMO_024
+          </div>
+        </div>
+        
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="button" class="btn btn-secondary" id="favoriteToggleBtn" data-value="true" title="Favorilere Ekle/Çıkar">
+            <i data-lucide="star" style=""></i>
+          </button>
+          <button type="button" class="btn btn-secondary" id="hideToggleBtn" data-value="true" title="İşletmeyi Gizle">
+            <i data-lucide="eye-off" style=""></i>
+          </button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+        <div class="filter-group">
+          <label>CRM Durumu</label>
+          <select class="select-field" id="crmStatusSelect">
+            
+              <option value="new" selected>Yeni</option>
+            
+              <option value="interested" >İlgilenilecek</option>
+            
+              <option value="contacted" >İletişime Geçildi</option>
+            
+              <option value="proposal_offered" >Teklif Verildi</option>
+            
+              <option value="negative" >Olumsuz / İlgilenmiyor</option>
+            
+              <option value="archived" >Arşiv</option>
+            
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Keşfedilme Sayısı / Tarih</label>
+          <div style="font-size: 0.9rem; padding: 0.65rem 0; color: var(--text-secondary);">
+            1 kez | 10.12.2026
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; color: var(--text-secondary);">
+        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+          <i data-lucide="tags" style="color: var(--text-muted); width: 18px; height: 18px; margin-top: 0.15rem; flex-shrink: 0;"></i>
+          <span>Kategoriler: <b>Terzi</b></span>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+          <i data-lucide="map-pin" style="color: var(--text-muted); width: 18px; height: 18px; margin-top: 0.15rem; flex-shrink: 0;"></i>
+          <span>Adres: <b>Deneme Mah. Örnek Sk. No:24, 06370 Yenimahalle/Ankara, Türkiye</b> · İlçe: <b>Yenimahalle</b></span>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+          <i data-lucide="phone" style="color: var(--text-muted); width: 18px; height: 18px; flex-shrink: 0;"></i>
+          <span>Telefon: <b>+90 555 000 02 24</b></span>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+          <i data-lucide="globe" style="color: var(--text-muted); width: 18px; height: 18px; flex-shrink: 0;"></i>
+          <span>Website: 
+            
+              <a href="https://ornek-24.example/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: underline; font-weight: 500;">
+                https://ornek-24.example
+              </a>
+            
+          </span>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+          <i data-lucide="external-link" style="color: var(--text-muted); width: 18px; height: 18px; flex-shrink: 0;"></i>
+          <span>Google Haritalar: 
+            
+              <b>Yok</b>
+            
+          </span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="star" style="color: var(--text-muted); width: 18px; height: 18px; flex-shrink: 0;"></i>
+          <span style="display: flex; align-items: center; gap: 0.25rem;">
+            Değerlendirme: <b class="rating-badge">★ 4.9</b> (<b>11 yorum</b>)
+          </span>
+        </div>
+      </div>
+      
+      <!-- Mini leaflet map position -->
+      <div id="miniMap" style="height: 180px; width: 100%; border-radius: 6px; border: 1px solid var(--border-color); margin-top: 1.5rem; z-index: 10;"></div>
+    </div>
+
+    <!-- Notes Panel -->
+    <div class="panel">
+      <h3 class="panel-title" style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i data-lucide="sticky-note" style="color: var(--accent-color); width: 18px; height: 18px;"></i> İşletme Notları
+      </h3>
+      
+      <!-- New note input form -->
+      <div style="display: flex; gap: 0.5rem;">
+        <input type="text" class="input-field" id="newNoteInput" maxlength="2000" placeholder="İşletme hakkında not yazın...">
+        <button type="button" class="btn btn-primary" id="addNoteBtn">
+          <i data-lucide="plus"></i> Ekle
+        </button>
+      </div>
+
+      <!-- Notes lists -->
+      <div class="notes-list" id="notesListContainer">
+        
+          <div style="text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.85rem;" id="noNotesMessage">
+            Bu işletmeye eklenmiş bir not bulunmamaktadır.
+          </div>
+        
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right Column: AI Suggestions -->
+  <div class="details-main-info">
+    <div class="gemini-console" id="geminiConsoleContainer">
+      <div class="gemini-console-header">
+        <h3 style="font-weight: 600; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; color: #ffffff;">
+          <i data-lucide="sparkles" style="color: var(--accent-color);"></i> Gemini AI Satış ve Öneri Konsolu
+        </h3>
+        
+        <div id="aiConsoleActionBtnWrapper">
+          
+        </div>
+      </div>
+
+      <div id="aiContentArea" style="flex-grow: 1; display: flex; flex-direction: column;">
+        
+          <!-- Empty State -->
+          <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem; text-align: center; color: var(--text-muted);" id="aiEmptyState">
+            <i data-lucide="sparkles" style="width: 48px; height: 48px; color: var(--accent-color); margin-bottom: 1rem;"></i>
+            <h4 style="font-weight: 600; color: #ffffff; margin-bottom: 0.5rem;">AI Analizi Bulunmuyor</h4>
+            <p style="font-size: 0.85rem; max-width: 280px; margin-bottom: 1.5rem;">Bu işletme hakkında satış stratejisi, WhatsApp metni ve web sitesi taslağı oluşturmak için Gemini'yi çalıştırın.</p>
+            <button type="button" class="btn btn-primary ai-run-btn" data-refresh="false">
+              <i data-lucide="sparkles"></i> Gemini AI ile Analiz Et
+            </button>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/details.js"></script>
+
+    </main> <!-- /main-content -->
+  </div> <!-- /app-container -->
+
+  <div class="toast-container" id="toastContainer"></div>
+
+</body>
+</html>
+

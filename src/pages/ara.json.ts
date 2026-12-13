@@ -22,6 +22,7 @@ export const GET: APIRoute = async () => {
     { b: 'İletişim', o: 'Instagram ve GitHub', u: '/iletisim', t: 'sayfa' },
     { b: 'Demolar', o: 'Tarayıcıda çalışan demolar', u: '/demo', t: 'sayfa' },
     { b: 'Fiyat takip botu demosu', o: 'Fiyat düşünce Telegram bildirimi, tarayıcıda dene', u: '/demo/fiyat-takip', t: 'demo', a: 'bot fiyat takip telegram indirim' },
+    { b: 'Business Explorer demosu', o: 'Web sitesi olmayan işletmeleri haritada bul, tarayıcıda dene', u: '/demo/business-explorer/', t: 'demo', a: 'scraper kazıyıcı google haritalar işletme crm müşteri adayı lead' },
     { b: 'Gizlilik', o: 'Çerez yok, veri tarayıcıda kalır', u: '/gizlilik', t: 'sayfa' },
     ...yz.map((y) => ({ b: y.baslik, o: y.ozet, u: y.yol, t: y.tur, a: y.kelime ?? kelimeYazi.get(y.yol) ?? '' })),
     ...kl.map((k) => ({ b: `/${k.kelime}`, o: k.baslik, u: `/${k.kelime}`, t: 'kelime', a: `${k.ad} ${k.ozet}` })),

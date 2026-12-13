@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 // İlk gerçek demo eklenene kadar bu sayfa noindex ve sitemap dışı.
-const demolar: { ad: string; baslik: string; ozet: string }[] = [
+const demolar: { ad: string; baslik: string; ozet: string; url?: string }[] = [
   { ad: 'fiyat-takip', baslik: 'Fiyat takip botu', ozet: 'hedef fiyatın altına inince Telegram bildirimi (sahte veriyle simülasyon)' },
+  { ad: 'business-explorer', url: '/demo/business-explorer/', baslik: 'Business Explorer (işletme tarayıcı)', ozet: 'haritada web sitesi olmayan işletmeleri bul, müşteri adaylarını CRM gibi takip et (örnek veriyle)' },
 ];
 ---
 <Base
@@ -19,7 +20,7 @@ const demolar: { ad: string; baslik: string; ozet: string }[] = [
         <a class="dugme dugme-ana" href="/altyapilar">Altyapılara git</a>
       </>
     ) : (
-      <ul>{demolar.map((d) => <li><a href={`/demo/${d.ad}`}>{d.baslik}</a>: {d.ozet}</li>)}</ul>
+      <ul>{demolar.map((d) => <li><a href={d.url ?? `/demo/${d.ad}`}>{d.baslik}</a>: {d.ozet}</li>)}</ul>
     )}
   </div>
 </Base>

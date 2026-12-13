@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <script>(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\/index(\.html)?$/.test(p)){location.replace(p+"/"+location.search+location.hash);}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harita Keşfi - BugraLogs Business Explorer (Demo)</title>
+  <meta name="description" content="BugraLogs Business Explorer: Google Haritalar'da web sitesi olmayan işletmeleri bulan açık kaynak CRM. Örnek veriyle tarayıcı demosu.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/lucide/lucide.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/demo-veri.js"></script>
+  <script src="js/demo.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar" id="sidebar">
+  <div>
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <i data-lucide="terminal" style="color: var(--accent-color);"></i>
+        <span>bugra<span>logs</span></span>
+      </a>
+      <button class="sidebar-toggle" id="sidebarToggleBtn" type="button" aria-label="Kenar çubuğunu daralt">
+        <i data-lucide="chevron-left"></i>
+      </button>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item active">
+        <i data-lucide="map"></i>
+        <span>Harita Keşfi</span>
+      </a>
+      <a href="gecmis.html" class="nav-item ">
+        <i data-lucide="history"></i>
+        <span>Geçmiş & CRM</span>
+      </a>
+      <a href="ayarlar.html" class="nav-item ">
+        <i data-lucide="settings"></i>
+        <span>Ayarlar</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="api-indicator-box">
+      <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.25rem;">
+        <i data-lucide="cpu" style="width: 14px; height: 14px;"></i> API Durumları
+      </div>
+      
+        <div class="api-status-row">
+          <span>Apify</span>
+          <span class="api-dot ok" title="Çağrı Sayısı: 0"></span>
+        </div>
+        <div class="api-status-row">
+          <span>Gemini</span>
+          <span class="api-dot ok" title="Çağrı Sayısı: 0"></span>
+        </div>
+      
+    </div>
+    
+    <div style="font-size: 0.75rem; text-align: center; color: var(--text-muted); font-family: var(--font-mono);">
+      v1.0.0
+    </div>
+  </div>
+</aside>
+
+    <main class="main-content">
+<div class="demo-bar" role="note">
+  <div class="demo-bar-row">
+    <span class="demo-tag">CANLI DEMO · ÖRNEK VERİ</span>
+    <span class="demo-text">Haritada Ankara'ya (Keçiören, Çankaya, Yenimahalle) dokunun → <b>Keşfet</b>. İşletmeler uydurmadır, gerçek tarama yapılmaz; değişiklikler yalnız bu tarayıcıda saklanır.</span>
+    <a class="demo-gh" href="https://github.com/bugrahvn/bugra-logs-business-explorer" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub'dan indir
+    </a>
+    <button type="button" class="demo-help-btn" id="demoHelpBtn" aria-expanded="false" aria-controls="demoHelp">Nasıl kurulur?</button>
+  </div>
+  <div class="demo-help" id="demoHelp" hidden>
+    <ol>
+      <li><b>Node.js 20+</b> kurun (nodejs.org).</li>
+      <li>GitHub sayfasında <b>Code → Download ZIP</b> ile indirin ya da <code>git clone https://github.com/bugrahvn/bugra-logs-business-explorer.git</code></li>
+      <li>Klasörde: <code>npm install --ignore-scripts</code> → <code>.env.example</code> dosyasını <code>.env</code> yapıp Apify anahtarınızı yazın → <code>npm start</code></li>
+      <li>Tarayıcıda <code>http://127.0.0.1:3000</code> açılır. Ayrıntı: GitHub'daki README.</li>
+    </ol>
+    <p class="demo-try"><b>Demoyu deneyin:</b> haritada Keçiören, Çankaya ya da Yenimahalle (Ankara) çevresine tıklayın → <b>Keşfet</b> → sol alttan <b>Web sitesi yok + telefon var</b> → işletmeye girip CRM durumunu değiştirin → Geçmiş & CRM ekranından <b>CSV indir</b>.</p>
+    <p class="demo-legal">Yalnız Google'da herkese açık işletme bilgisi içindir. KVKK ve ticari ileti izni kullanıcının sorumluluğundadır.</p>
+  </div>
+</div>
+
+
+<div class="map-container-wrapper">
+  <!-- Autocomplete Search Bar -->
+  <div class="map-search-container">
+    <div class="search-input-wrapper">
+      <i data-lucide="search" style="margin-right: 0.5rem; color: var(--text-secondary); width: 18px; height: 18px;"></i>
+      <input type="text" id="mapSearchInput" placeholder="Şehir, ilçe, adres veya mekan ara..." autocomplete="off">
+      <button id="mapSearchClearBtn" style="background: none; border: none; color: var(--text-muted); cursor: pointer; display: none;">
+        <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+      </button>
+    </div>
+    <ul class="search-results-list" id="mapSearchResultsList"></ul>
+  </div>
+
+  <!-- Hızlı filtre paneli -->
+  <div class="map-filter-panel" id="mapFilterPanel">
+    <label class="quick-filter">
+      <input type="checkbox" id="mapFilterWebYokTelVar">
+      <span>Web sitesi yok + telefon var</span>
+    </label>
+    <select class="select-field" id="mapFilterKategori" aria-label="Kategori">
+      <option value="">Tüm kategoriler</option>
+      <option value="Berber">Berber</option><option value="Diş Kliniği">Diş Kliniği</option><option value="Emlak Ofisi">Emlak Ofisi</option><option value="Güzellik Salonu">Güzellik Salonu</option><option value="Kafe">Kafe</option><option value="Kuaför">Kuaför</option><option value="Oto Yıkama">Oto Yıkama</option><option value="Pastane">Pastane</option><option value="Petshop">Petshop</option><option value="Restoran">Restoran</option><option value="Terzi">Terzi</option><option value="Veteriner">Veteriner</option>
+    </select>
+    <select class="select-field" id="mapFilterIlce" aria-label="İlçe">
+      <option value="">Tüm ilçeler</option>
+      <option value="Çankaya">Çankaya</option><option value="Keçiören">Keçiören</option><option value="Yenimahalle">Yenimahalle</option>
+    </select>
+    <div class="map-filter-footer">
+      <span id="mapFilterCount" class="filter-count"></span>
+    </div>
+  </div>
+
+  <!-- Leaflet Map Div -->
+  <div id="map"></div>
+
+  <!-- Discovery Loading Overlay -->
+  <div class="loading-overlay" id="discoveryLoadingOverlay">
+    <div class="loading-spinner"></div>
+    <h3 style="font-weight: 600; margin-bottom: 0.5rem;" id="loadingStatusHeader">Bölge Keşfediliyor</h3>
+    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="loadingStatusDescription">Lütfen bekleyin, Google Maps verileri Apify üzerinden sorgulanıyor...</p>
+    
+    <div class="loading-steps">
+      <div class="loading-step-item" id="step-prepare">
+        <span class="loading-step-dot"></span>
+        <span>Bölge hazırlanıyor</span>
+      </div>
+      <div class="loading-step-item" id="step-query">
+        <span class="loading-step-dot"></span>
+        <span>Apify sorgusu gönderiliyor</span>
+      </div>
+      <div class="loading-step-item" id="step-crawling">
+        <span class="loading-step-dot"></span>
+        <span>Google Maps verileri taranıyor</span>
+      </div>
+      <div class="loading-step-item" id="step-processing">
+        <span class="loading-step-dot"></span>
+        <span>Sonuçlar normalize ediliyor ve filtreleniyor</span>
+      </div>
+      <div class="loading-step-item" id="step-done">
+        <span class="loading-step-dot"></span>
+        <span>Tamamlandı</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Results Panel -->
+  <div class="map-results-panel hidden" id="mapResultsPanel">
+    <div class="results-header">
+      <div>
+        <h4 style="font-weight: 600; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="compass" style="color: var(--accent-color);"></i> Keşif Sonuçları
+        </h4>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;" id="resultsMetaSubtitle"></p>
+      </div>
+      <button style="background: none; border: none; color: var(--text-secondary); cursor: pointer;" id="closeResultsPanelBtn">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    
+    <div class="results-list" id="mapResultsList"></div>
+  </div>
+</div>
+
+<!-- Discovery Settings Modal (Opened on click on map) -->
+<div class="modal-overlay" id="discoveryModal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3 style="font-weight: 600; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i data-lucide="map-pin" style="color: var(--accent-color);"></i> Keşif Ayarları
+      </h3>
+      <button type="button" class="modal-close-btn" data-close-modal style="background: none; border: none; color: var(--text-secondary); cursor: pointer;">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body" style="display: flex; flex-direction: column; gap: 1.25rem;">
+      <div style="font-size: 0.85rem; color: var(--text-secondary); padding: 0.5rem 0.75rem; background-color: var(--bg-color); border: 1px dashed var(--border-color); border-radius: 6px;">
+        Seçilen Koordinatlar: <span id="modalCoordsText" style="font-family: var(--font-mono); color: var(--accent-color);"></span>
+      </div>
+
+      <div class="filter-group">
+        <label>Arama Yarıçapı</label>
+        <select class="select-field" id="discoveryRadiusSelect">
+          <option value="500">500 m</option>
+          <option value="1000" selected>1 km</option>
+          <option value="2000">2 km</option>
+          <option value="5000">5 km</option>
+          <option value="10000">10 km</option>
+          <option value="custom">Özel Yarıçap</option>
+        </select>
+      </div>
+
+      <div class="filter-group" id="customRadiusInputGroup" style="display: none;">
+        <label>Özel Yarıçap (Metre)</label>
+        <input type="number" class="input-field" id="discoveryRadiusCustomInput" placeholder="Örn: 1500" min="100" max="50000">
+      </div>
+
+      <div class="filter-group">
+        <label>Kategori (Opsiyonel)</label>
+        <input type="text" class="input-field" id="discoveryCategoryInput" maxlength="100" placeholder="Örn: petshop, restoran, kuaför..." list="categorySuggestions">
+        <datalist id="categorySuggestions">
+          <option value="petshop">
+          <option value="restoran">
+          <option value="kuaför">
+          <option value="oto yıkama">
+          <option value="güzellik salonu">
+          <option value="veteriner">
+        </datalist>
+      </div>
+
+      <div class="filter-group">
+        <label>Web Sitesi Filtresi</label>
+        <select class="select-field" id="discoveryWebsiteFilterSelect">
+          <option value="all" selected>Tümü</option>
+          <option value="no_website">Sadece Web Sitesi Olmayanlar</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-close-modal>İptal</button>
+      <button type="button" class="btn btn-primary" id="startDiscoveryBtn">
+        <i data-lucide="compass"></i> Keşfet
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Embedded business list from backend to initialize markers -->
+<script id="initialBusinessesData" type="application/json">[{"placeId":"DEMO_001","name":"Yıldız Kuaför (örnek)","categories":["Kuaför"],"address":"Örnek Mah. Örnek Sk. No:1, 06300 Keçiören/Ankara, Türkiye","city":"Keçiören","district":"","neighborhood":"Örnek","latitude":40.038104,"longitude":32.911673,"phone":"+90 555 000 00 01","website":"https://ornek-1.example","googleMapsUrl":"","rating":4.6,"reviewCount":130,"status":"interested","favorite":true,"hidden":false,"notes":[{"id":"note_demo_1","text":"Örnek not: Salı öğleden sonra aranacak.","createdAt":"2026-12-10T10:00:00.000Z"}],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Keçiören","webYok":false,"telefonVar":true},{"placeId":"DEMO_002","name":"Çınar Berber (örnek)","categories":["Berber"],"address":"Park Mah. Örnek Sk. No:2, 06420 Çankaya/Ankara, Türkiye","city":"Çankaya","district":"","neighborhood":"Park","latitude":39.928502,"longitude":32.848652,"phone":"+90 555 000 00 02","website":"","googleMapsUrl":"","rating":4.6,"reviewCount":155,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Çankaya","webYok":true,"telefonVar":true},{"placeId":"DEMO_003","name":"Lale Lokanta (örnek)","categories":["Restoran"],"address":"Deneme Mah. Örnek Sk. No:3, 06370 Yenimahalle/Ankara, Türkiye","city":"Yenimahalle","district":"","neighborhood":"Deneme","latitude":39.962784,"longitude":32.739212,"phone":"+90 312 000 00 03","website":"","googleMapsUrl":"","rating":4.6,"reviewCount":15,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Yenimahalle","webYok":true,"telefonVar":true},{"placeId":"DEMO_004","name":"Mavi Kafe (örnek)","categories":["Kafe"],"address":"Örnek Mah. Örnek Sk. No:4, 06300 Keçiören/Ankara, Türkiye","city":"Keçiören","district":"","neighborhood":"Örnek","latitude":40.032417,"longitude":32.895043,"phone":"+90 312 000 00 04","website":"","googleMapsUrl":"","rating":3.8,"reviewCount":126,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Keçiören","webYok":true,"telefonVar":true},{"placeId":"DEMO_005","name":"Güneş Diş Kliniği (örnek)","categories":["Diş Kliniği"],"address":"Park Mah. Örnek Sk. No:5, 06420 Çankaya/Ankara, Türkiye","city":"Çankaya","district":"","neighborhood":"Park","latitude":39.916995,"longitude":32.863538,"phone":"+90 555 000 00 05","website":"","googleMapsUrl":"","rating":4.9,"reviewCount":221,"status":"contacted","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Çankaya","webYok":true,"telefonVar":true},{"placeId":"DEMO_006","name":"Nar Emlak (örnek)","categories":["Emlak Ofisi"],"address":"Deneme Mah. Örnek Sk. No:6, 06370 Yenimahalle/Ankara, Türkiye","city":"Yenimahalle","district":"","neighborhood":"Deneme","latitude":39.970209,"longitude":32.732467,"phone":"+90 555 000 00 06","website":"","googleMapsUrl":"","rating":3.8,"reviewCount":74,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Yenimahalle","webYok":true,"telefonVar":true},{"placeId":"DEMO_007","name":"Defne Veteriner Kliniği (örnek)","categories":["Veteriner"],"address":"Örnek Mah. Örnek Sk. No:7, 06300 Keçiören/Ankara, Türkiye","city":"Keçiören","district":"","neighborhood":"Örnek","latitude":40.040122,"longitude":32.892851,"phone":"+90 555 000 00 07","website":"","googleMapsUrl":"","rating":4.6,"reviewCount":213,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Keçiören","webYok":true,"telefonVar":true},{"placeId":"DEMO_008","name":"Ada Güzellik Salonu (örnek)","categories":["Güzellik Salonu"],"address":"Park Mah. Örnek Sk. No:8, 06420 Çankaya/Ankara, Türkiye","city":"Çankaya","district":"","neighborhood":"Park","latitude":39.922406,"longitude":32.859511,"phone":"+90 555 000 00 08","website":"","googleMapsUrl":"","rating":4.2,"reviewCount":49,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Çankaya","webYok":true,"telefonVar":true},{"placeId":"DEMO_009","name":"Ilgaz Oto Yıkama (örnek)","categories":["Oto Yıkama"],"address":"Deneme Mah. Örnek Sk. No:9, 06370 Yenimahalle/Ankara, Türkiye","city":"Yenimahalle","district":"","neighborhood":"Deneme","latitude":39.96525,"longitude":32.739726,"phone":"+90 555 000 00 09","website":"","googleMapsUrl":"","rating":4.5,"reviewCount":224,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Yenimahalle","webYok":true,"telefonVar":true},{"placeId":"DEMO_010","name":"Papatya Pastane (örnek)","categories":["Pastane"],"address":"Örnek Mah. Örnek Sk. No:10, 06300 Keçiören/Ankara, Türkiye","city":"Keçiören","district":"","neighborhood":"Örnek","latitude":40.037775,"longitude":32.893783,"phone":"+90 555 000 01 10","website":"","googleMapsUrl":"","rating":4.1,"reviewCount":104,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Keçiören","webYok":true,"telefonVar":true},{"placeId":"DEMO_011","name":"Ekin Petshop (örnek)","categories":["Petshop"],"address":"Park Mah. Örnek Sk. No:11, 06420 Çankaya/Ankara, Türkiye","city":"Çankaya","district":"","neighborhood":"Park","latitude":39.926692,"longitude":32.849726,"phone":"+90 555 000 01 11","website":"","googleMapsUrl":"","rating":4.9,"reviewCount":112,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Çankaya","webYok":true,"telefonVar":true},{"placeId":"DEMO_012","name":"Sedir Terzi (örnek)","categories":["Terzi"],"address":"Deneme Mah. Örnek Sk. No:12, 06370 Yenimahalle/Ankara, Türkiye","city":"Yenimahalle","district":"","neighborhood":"Deneme","latitude":39.960749,"longitude":32.743539,"phone":"+90 555 000 01 12","website":"","googleMapsUrl":"","rating":4.3,"reviewCount":168,"status":"new","favorite":false,"hidden":false,"notes":[],"aiAnalysis":null,"firstDiscoveredAt":"2026-12-10T10:00:00.000Z","lastDiscoveredAt":"2026-12-10T10:00:00.000Z","discoveryCount":1,"ilceTahmini":"Yenimahalle","webYok":true,"telefonVar":true}]</script>
+
+<!-- Client-side Map Handler -->
+<script src="js/map.js"></script>
+
+    </main> <!-- /main-content -->
+  </div> <!-- /app-container -->
+
+  <div class="toast-container" id="toastContainer"></div>
+
+</body>
+</html>
+

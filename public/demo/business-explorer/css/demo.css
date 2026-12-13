@@ -1,0 +1,34 @@
+/* bugra.site demo şeridi */
+.demo-bar { flex-shrink: 0; position: relative; z-index: 1200; background: #0f1a12; border-bottom: 1px solid rgba(0,255,102,0.35); color: var(--text-primary); font-size: 0.85rem; }
+.demo-bar-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.9rem; flex-wrap: wrap; }
+.demo-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; color: #000; background: var(--accent-color); padding: 0.15rem 0.45rem; border-radius: 4px; white-space: nowrap; }
+.demo-text { color: var(--text-secondary); flex: 1 1 260px; min-width: 0; }
+.demo-gh { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--accent-color); color: #000; font-weight: 700; text-decoration: none; padding: 0.55rem 0.95rem; border-radius: 8px; white-space: nowrap; min-height: 40px; box-shadow: 0 0 14px var(--accent-glow); }
+.demo-gh:hover, .demo-gh:focus-visible { background: var(--accent-hover); }
+.demo-help-btn { background: transparent; color: var(--text-primary); border: 1px solid var(--border-hover); border-radius: 8px; padding: 0.5rem 0.8rem; min-height: 40px; font: inherit; cursor: pointer; white-space: nowrap; }
+.demo-help { padding: 0 0.9rem 0.7rem; color: var(--text-secondary); max-height: 45vh; overflow-y: auto; }
+.demo-help ol { margin: 0 0 0.4rem 1.1rem; padding: 0; display: grid; gap: 0.25rem; }
+.demo-help code { font-family: var(--font-mono); font-size: 0.78rem; background: #000; color: var(--accent-color); padding: 0.05rem 0.3rem; border-radius: 4px; word-break: break-all; }
+.demo-help b { color: var(--text-primary); }
+.demo-try { margin: 0.3rem 0; }
+.demo-legal { margin: 0.3rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
+.empty-notes { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.85rem; }
+#demoMapCsvBtn { align-self: flex-start; }
+
+@media (max-width: 768px) {
+  /* Mobil (Instagram uygulama içi tarayıcı dahil): sayfa doğal kaydırılır, harita sabit yükseklikte */
+  html, body { height: auto; overflow-x: hidden; }
+  .app-container { min-height: 100vh; height: auto; }
+  .main-content { height: auto; min-height: calc(100vh - 110px); overflow: visible; }
+  .sidebar-header { padding: 0.6rem 1rem; }
+  .demo-bar { font-size: 0.8rem; }
+  .demo-text { flex-basis: 100%; order: 3; }
+  .demo-gh { flex: 1 1 auto; justify-content: center; font-size: 0.95rem; }
+  .map-container-wrapper { flex: none; height: 78vh; min-height: 460px; }
+  #map { height: 100% !important; }
+  .map-filter-panel { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; gap: 0.35rem; padding: 0.5rem; }
+  .map-filter-panel .select-field { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+}
+
+/* Açılır pencereler harita filtresinin üstünde */
+.modal-overlay, #discoveryLoadingOverlay { z-index: 3000 !important; }

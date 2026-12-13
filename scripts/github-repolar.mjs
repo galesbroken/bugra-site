@@ -19,6 +19,8 @@ const eskiAd = new Map(eski.map((r) => [r.ad, r]));
 
 const yeni = repolar
   .filter((r) => !r.fork && !r.archived && r.name !== KULLANICI)
+  // Elle eklenmiş (yerel) kaydı olan depo iki kez listelenmesin.
+  .filter((r) => !eski.some((e) => e.yerel && e.ad === r.name))
   .map((r) => {
     const onceki = eskiAd.get(r.name) ?? {};
     const elle = Object.fromEntries(ELLE.filter((k) => k in onceki).map((k) => [k, onceki[k]]));

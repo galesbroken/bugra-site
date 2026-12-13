@@ -24,6 +24,36 @@
     "seoAciklama": "Ürün linkini ekle, bot fiyatı birden çok platformda izlesin; hedef fiyatın altına inince Telegram mesajı gelsin. Tarayıcıda çalışan demosunu dene."
   },
   {
+    "ad": "bugra-logs-business-explorer",
+    "slug": "business-explorer",
+    "baslik": "Business Explorer",
+    "yerel": true,
+    "ozet": "Haritada web sitesi olmayan işletmeleri bulan, müşteri adaylarını CRM gibi takip eden açık kaynak araç.",
+    "video": null,
+    "demo": "/demo/business-explorer/",
+    "aciklama": "Haritada bir nokta ve yarıçap seçersin; araç o bölgedeki işletmeleri tarar ve web sitesi olmayanları ayırır. Her işletme için telefon, adres ve kategori kaydedilir; durum, favori ve not ekleyerek adayları bir CRM gibi takip edersin. Geçmiş taramalar saklanır, veriler CSV ya da JSON olarak dışa aktarılır. Bu sitedeki demo tarayıcıda örnek veriyle çalışır: işletmelerin hepsi uydurmadır, harita OpenStreetMap'ten gelir ve yaptığın değişiklikler yalnız tarayıcında kalır.",
+    "teknoloji": [
+      "Harita üzerinde bölge taraması",
+      "Web sitesi olmayan işletme filtresi",
+      "CRM durumu, favori ve not",
+      "CSV / JSON dışa aktarma"
+    ],
+    "kurulum": [
+      {
+        "baslik": "Depoyu indir",
+        "komut": "git clone https://github.com/bugrahvn/bugra-logs-business-explorer.git"
+      }
+    ],
+    "github": "https://github.com/bugrahvn/bugra-logs-business-explorer",
+    "api_aciklama": "",
+    "dil": null,
+    "lisans": null,
+    "konular": [],
+    "guncelleme": "2026-12-13T12:00:00Z",
+    "seoBaslik": "Business Explorer: web sitesi olmayan işletmeleri bul",
+    "seoAciklama": "Haritada bölge seç, web sitesi olmayan işletmeleri listele ve müşteri adaylarını CRM gibi takip et. Örnek veriyle çalışan tarayıcı demosunu dene."
+  },
+  {
     "ad": "Burn-Note",
     "slug": "burn-note",
     "baslik": "BurnNote",
